@@ -295,7 +295,8 @@
         "label_fr": "Bilan de l’évaluation",
         "label_cn": "评测摘要",
         "href": "https://cv.paytonpei.top/research/gaokaotutor"
-      }
+      },
+      "repositoryUrl": "https://github.com/mammut001/gaokaotutor-demo"
     },
     {
       "index": 2,

@@ -202,10 +202,13 @@ const renderProjects = (language) => {
       const localizedDescription = getLocalizedText(entry, "description", language);
       const descriptions = splitSentences(localizedDescription);
       const urlLine = entry.link?.href ? `\n  url: ${typstString(stripProtocol(entry.link.href))},` : "";
+      const repositoryLink = entry.repositoryUrl
+        ? `#block(above: 0.22em, below: 0.22em)[#link(${typstString(entry.repositoryUrl)})[#text(size: 0.92em, ${typstString(entry.repositoryUrl)})]]\n`
+        : "";
       // Explicit inter-block spacing keeps project blocks from running together
       // now that heading rules no longer provide implicit vertical rhythm.
       const leadSpace = index === 0 ? "" : "#v(0.32em)\n";
-      return `${leadSpace}#project(\n  name: ${typstString(getLocalizedText(entry, "title", language))},${urlLine}\n)\n${renderBulletList(descriptions)}\n#v(0.3em)`;
+      return `${leadSpace}#project(\n  name: ${typstString(getLocalizedText(entry, "title", language))},${urlLine}\n)\n${repositoryLink}${renderBulletList(descriptions)}\n#v(0.3em)`;
     })
     .join("\n");
 };
@@ -297,7 +300,7 @@ const renderResume = (language) => {
     '  font: ("Noto Sans", "Noto Sans CJK SC"),',
     '  paper: "a4",',
     `  lang: ${typstString({ english: "en", french: "fr", chinese: "zh" }[language])},`,
-    "  font-size: 10.5pt,",
+    `  font-size: ${language === "french" ? 10.25 : 10.5}pt,`,
     "  author-position: left,",
     "  personal-info-position: left,",
     ")",

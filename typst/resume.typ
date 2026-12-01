@@ -101,6 +101,7 @@ Former Nokia and Ford intern building AI applications and developer tools with P
   name: "GaokaoTutor — LLM Fine-Tuning & Evaluation",
   url: "cv.paytonpei.top/research/gaokaotutor",
 )
+#block(above: 0.22em, below: 0.22em)[#link("https://github.com/mammut001/gaokaotutor-demo")[#text(size: 0.92em, "https://github.com/mammut001/gaokaotutor-demo")]]
 #align(left)[
 - Fine-tuned Spark X2.5-4B with QLoRA on 161 tutoring traces.
 - Cut unsolicited full solutions from 52/52 to 7/52 on hint and diagnosis cases in a frozen 80-case suite.

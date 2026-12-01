@@ -17,7 +17,7 @@
   font: ("Noto Sans", "Noto Sans CJK SC"),
   paper: "a4",
   lang: "fr",
-  font-size: 10.5pt,
+  font-size: 10.25pt,
   author-position: left,
   personal-info-position: left,
 )
@@ -101,6 +101,7 @@ Ancien stagiaire chez Nokia et Ford, je développe des applications d’IA et de
   name: "GaokaoTutor — adaptation et évaluation de LLM",
   url: "cv.paytonpei.top/research/gaokaotutor",
 )
+#block(above: 0.22em, below: 0.22em)[#link("https://github.com/mammut001/gaokaotutor-demo")[#text(size: 0.92em, "https://github.com/mammut001/gaokaotutor-demo")]]
 #align(left)[
 - Adaptation de Spark X2.5-4B par QLoRA sur 161 traces de tutorat.
 - Les solutions complètes non sollicitées passent de 52/52 à 7/52 sur les cas d’indice et de diagnostic d’une suite de 80 cas figée.

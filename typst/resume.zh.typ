@@ -101,6 +101,7 @@
   name: "GaokaoTutor — 大模型微调与评测",
   url: "cv.paytonpei.top/research/gaokaotutor",
 )
+#block(above: 0.22em, below: 0.22em)[#link("https://github.com/mammut001/gaokaotutor-demo")[#text(size: 0.92em, "https://github.com/mammut001/gaokaotutor-demo")]]
 #align(left)[
 - 用 QLoRA 在 161 条教学轨迹上微调 Spark X2.5-4B。
 - 在 80 个固定盲测案例中，提示和诊断子集直接给出完整答案的次数从 52/52 降到 7/52。
