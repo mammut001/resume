@@ -19,7 +19,7 @@ export const APP_STORE_URL = 'https://apps.apple.com/app/id6838622854';
  * False until PhotoAgent is on sale. While false, every App Store button reads "Coming soon" and is not a link.
  * Flip this one flag to true on release day.
  */
-export const APP_STORE_LIVE = false;
+export const APP_STORE_LIVE = true;
 
 export const LIFEMINT_URL = '/lifemint';
 export const DOGETHER_URL = '/dogether';
