@@ -49,8 +49,8 @@ export const Header = () => {
 
     const navItems = [
         { href: '#about', label: labels.about },
-        { href: '#projects', label: labels.projects },
         { href: '#experience', label: labels.workExperience },
+        { href: '#projects', label: labels.projects },
         { href: '#education', label: labels.education },
         { href: '#skills', label: labels.skills },
         ...(hasTokenUsage ? [{ href: '#ai-usage', label: labels.aiUsage }] : []),
