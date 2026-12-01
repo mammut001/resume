@@ -20,8 +20,8 @@ export default function Page() {
         <div className="mx-auto w-full space-y-12 bg-background md:space-y-14 print:space-y-6">
           <Hero />
           <About />
-          <Projects />
           <Experience />
+          <Projects />
           <Education />
           <Research />
           <Skills />

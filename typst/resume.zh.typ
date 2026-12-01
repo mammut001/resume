@@ -17,12 +17,12 @@
   font: ("Noto Sans", "Noto Sans CJK SC"),
   paper: "a4",
   lang: "zh",
-  font-size: 9.5pt,
+  font-size: 10.5pt,
   author-position: left,
   personal-info-position: left,
 )
 
-#set par(leading: 0.42em, spacing: 0.44em)
+#set par(justify: false, leading: 0.44em, spacing: 0.48em)
 // basic-resume pulls the section rule up with pad(bottom: -10pt), which collides with CJK.
 #let section(title) = block(above: 0.85em, below: 0.5em)[
   #text(weight: "bold", size: 1.05em)[#title]
@@ -33,7 +33,7 @@
 
 #section("概述")
 
-渥太华大学系统科学与工程硕士在读，预计 2026 年 12 月毕业，求职杭州 / 上海 AI 应用与开发者工具方向的应届软件工程岗位。使用 Python/PyTorch、Rust/Tauri 与 TypeScript/React 开发并微调 AI 系统；LifeMint 已在 App Store 发布。曾在 Nokia、Ford 实习。
+曾在 Nokia 和 Ford 实习，使用 Python 和 TypeScript 开发 AI 应用与开发者工具。渥太华大学系统科学与工程硕士在读，预计 2026 年 12 月毕业。求职意向：杭州 / 上海，应届软件工程岗位。
 
 #section("教育经历")
 
@@ -41,79 +41,18 @@
   institution: "渥太华大学",
   location: "",
   dates: dates-helper(start-date: "2024", end-date: "2026 年 12 月（预计）"),
-  degree: "系统科学与工程硕士 · GPA 9.0/10（约 3.9/4.0）",
+  degree: "系统科学与工程硕士 · GPA 9.0/10",
 )
 
 #edu(
   institution: "卡尔顿大学",
   location: "",
   dates: dates-helper(start-date: "2017", end-date: "2023"),
-  degree: "计算机科学学士 · GPA 3.75/4.0",
+  degree: "计算机科学学士",
 )
-
-#section("项目")
-
-#project(
-  name: "GaokaoTutor — 大模型微调与评测",
-)
-#align(left)[
-- 使用 4-bit QLoRA 在 161 条教学轨迹上微调 Spark X2.5-4B，配合数据溯源与污染检测，在 80 题冻结未见集上将未经请求的完整解答率从 100% 降至 13.5%。
-- 改用 Qwen2.5-Math-1.5B + MLX LoRA：三票表决在 497 道留出的 GAOKAO-Bench 高考数学真题上答对 454 题，超过 Qwen3.5-4B（449 题），算力仅约其 58%，并接入带确定性步骤校验的 Python/Expo 应用。
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "桌面 AI Agent（pipi-shrimp-agent）",
-  url: "github.com/mammut001/pipi-shrimp-agent",
-)
-#align(left)[
-- 使用 Rust/Tauri、React/TypeScript 与 SQLite 构建本地优先桌面 AI Agent，集成多模型接入、结构化工具调用与项目记忆。
-- 实现供应商适配、SSE 缓冲解析与取消机制，并支持 CDP 浏览器自动化、失败恢复和长会话上下文压缩。
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "Conveyor 编码任务服务",
-  url: "github.com/mammut001/Conveyor",
-)
-#align(left)[
-- 开发 Python 服务，将 Telegram、飞书接入 Codex CLI，每个任务隔离在独立 Git worktree 中。
-- 实现可重启恢复的 SQLite 任务队列，并加入操作员白名单、操作确认与审计日志。
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "Parlemiao 喵说法语（原 Réussir en français）",
-  url: "french.paytonpei.top",
-)
-#align(left)[
-- 将开源打字练习项目的分支发展为全栈 TCF Canada 法语备考平台：A1–B2 背词（法国与魁北克双口音）、26 周自适应计划，以及听说读写四科计时模考。
-- 加入句子级同步精听、经校准的大模型写作与口语评分（可切换模型供应商）、OAuth 与通行密钥登录、Stripe 与支付宝订阅，并以 Next.js + Docker 自托管部署。
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "LifeMint（原 Focus Mint）",
-  url: "apps.apple.com/us/app/lifemint/id6759029810",
-)
-#align(left)[
-- 在 App Store 发布面向 iPhone、iPad 和 Apple Watch 的 SwiftUI 应用，提供专注会话、收益追踪及中英法三语支持。
-- 实现 StoreKit 内购、桌面组件、实时活动，以及基于 WatchConnectivity 的手机与手表双向同步。
-]
-#v(0.3em)
 
 #section("工作经历")
 
-#work(
-  title: "助教（兼职）",
-  location: "加拿大渥太华",
-  company: "Carleton University",
-  dates: "2021",
-)
-#align(left)[
-- 2021 年 1–4 月担任 Python 3 助教；9–12 月担任 JOUR 4401 助教，课程涉及关系型数据库、网络爬虫与数据分析。
-]
-#v(0.28em)
 #work(
   title: "软件测试实习生",
   location: "加拿大渥太华",
@@ -121,8 +60,8 @@
   dates: dates-helper(start-date: "Sep 2020", end-date: "Aug 2021"),
 )
 #align(left)[
-- 围绕 7750 Service Router，使用 JavaScript、XML 与 Mocha 测试框架测试旧版 NFM-P 客户端。
-- 编写 Confluence 设计文档，记录系统架构与数据流。
+- 使用 JavaScript、XML 和 Mocha 测试 Nokia 7750 Service Router 的旧版 NFM-P 网络管理客户端。
+- 在 Confluence 中记录客户端架构和数据流。
 ]
 #v(0.28em)
 #work(
@@ -135,6 +74,49 @@
 - 参与车载与云连接软件子系统开发，在 QNX/Linux 环境下使用 C++11 编写 GoogleTest 单元测试、修复缺陷并维护技术文档；在 CI/CD 工作流中使用 Jenkins。
 ]
 #v(0.28em)
+#work(
+  title: "助教（兼职）",
+  location: "加拿大渥太华",
+  company: "Carleton University",
+  dates: "2021",
+)
+#align(left)[
+- 2021 年 1–4 月担任 Python 3 助教；9–12 月担任 JOUR 4401 助教，课程涉及关系型数据库、网络爬虫与数据分析。
+]
+#v(0.28em)
+
+#section("精选项目")
+
+#project(
+  name: "Conveyor 编码任务服务",
+  url: "github.com/mammut001/Conveyor",
+)
+#align(left)[
+- 开发 Python 服务，将 Telegram、飞书接入 Codex CLI，每个任务隔离在独立 Git worktree 中。
+- 实现可重启恢复的 SQLite 任务队列，并加入操作员白名单、操作确认与审计日志。
+]
+#v(0.3em)
+#v(0.32em)
+#project(
+  name: "GaokaoTutor — 大模型微调与评测",
+  url: "cv.paytonpei.top/research/gaokaotutor",
+)
+#align(left)[
+- 用 QLoRA 在 161 条教学轨迹上微调 Spark X2.5-4B。
+- 在 80 个固定盲测案例中，提示和诊断子集直接给出完整答案的次数从 52/52 降到 7/52。
+- 另一项测试中，Qwen2.5-Math-1.5B 基础模型三票表决在 GAOKAO-Bench（2010–2022）答对 454/497 题；Qwen3.5-4B 单次作答答对 449/497 题，前者估算计算量约为后者的 58%。
+]
+#v(0.3em)
+#v(0.32em)
+#project(
+  name: "Parlemiao 喵说法语（原 Réussir en français）",
+  url: "french.paytonpei.top",
+)
+#align(left)[
+- 搭建并自托管 TCF Canada 备考平台，提供听说读写四科计时模考和 26 周自适应学习计划。
+- 实现可切换模型供应商的法语写作与口语反馈，以及 OAuth 和通行密钥登录。
+]
+#v(0.3em)
 
 #section("研究")
 

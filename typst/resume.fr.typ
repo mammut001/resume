@@ -17,12 +17,12 @@
   font: ("Noto Sans", "Noto Sans CJK SC"),
   paper: "a4",
   lang: "fr",
-  font-size: 9.5pt,
+  font-size: 10.5pt,
   author-position: left,
   personal-info-position: left,
 )
 
-#set par(leading: 0.42em, spacing: 0.44em)
+#set par(justify: false, leading: 0.44em, spacing: 0.48em)
 // basic-resume pulls the section rule up with pad(bottom: -10pt), which collides with CJK.
 #let section(title) = block(above: 0.85em, below: 0.5em)[
   #text(weight: "bold", size: 1.05em)[#title]
@@ -33,7 +33,7 @@
 
 #section("Résumé")
 
-Étudiant à la maîtrise en science et génie des systèmes à l’Université d’Ottawa, diplomation prévue en déc. 2026. Développement et adaptation de systèmes IA avec Python, PyTorch, Rust/Tauri et TypeScript/React ; LifeMint publiée sur l’App Store. Stages chez Nokia et Ford ; recherche un poste junior en IA et outils de développement à Ottawa.
+Ancien stagiaire chez Nokia et Ford, je développe des applications d’IA et des outils de développement en Python et TypeScript. Maîtrise en science et génie des systèmes à l’Université d’Ottawa (déc. 2026 prévu). Je recherche un poste junior en développement logiciel à Ottawa.
 
 #section("Formation")
 
@@ -41,79 +41,18 @@
   institution: "Université d'Ottawa",
   location: "",
   dates: dates-helper(start-date: "2024", end-date: "Déc. 2026 (prévu)"),
-  degree: "Maîtrise en science et génie des systèmes · GPA 9,0/10 (≈3,9/4,0)",
+  degree: "Maîtrise en science et génie des systèmes · GPA 9,0/10",
 )
 
 #edu(
   institution: "Université Carleton",
   location: "",
   dates: dates-helper(start-date: "2017", end-date: "2023"),
-  degree: "Baccalauréat en informatique · GPA 3,75/4,0",
+  degree: "Baccalauréat en informatique",
 )
-
-#section("Projets")
-
-#project(
-  name: "GaokaoTutor — adaptation et évaluation de LLM",
-)
-#align(left)[
-- Adaptation de Spark X2.5-4B par QLoRA 4 bits sur 161 traces pédagogiques, avec provenance des données et contrôles anti-contamination : solutions non sollicitées réduites de 100 % à 13,5 % sur 80 cas inédits gelés.
-- Passage à Qwen2.5-Math-1.5B avec un LoRA MLX : trois votes donnent 454/497 sur GAOKAO-Bench (hors entraînement), devant Qwen3.5-4B (449) pour 58 % de son calcul ; app Python/Expo à vérification déterministe.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "Pipi Shrimp Agent",
-  url: "github.com/mammut001/pipi-shrimp-agent",
-)
-#align(left)[
-- Développement d'un agent IA de bureau local-first avec Rust/Tauri, React/TypeScript et SQLite : plusieurs fournisseurs LLM, appels d'outils structurés et mémoire par projet.
-- Adaptateurs fournisseurs, analyse SSE tamponnée avec annulation, automatisation CDP avec reprise après échec et compression du contexte.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "Conveyor",
-  url: "github.com/mammut001/Conveyor",
-)
-#align(left)[
-- Service Python reliant Telegram et Feishu à Codex CLI, chaque tâche isolée dans son propre worktree Git.
-- File SQLite avec reprise au redémarrage, opérateurs autorisés, validations et journal d'audit.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "Parlemiao (anciennement Réussir en français)",
-  url: "french.paytonpei.top",
-)
-#align(left)[
-- Fork open source d'entraîneur de frappe devenu une plateforme complète de préparation au TCF Canada : vocabulaire A1–B2 avec accents français et québécois, plan adaptatif de 26 semaines et examens blancs chronométrés dans les quatre compétences.
-- Ajout de la dictée synchronisée phrase par phrase, d'une rétroaction LLM calibrée sur l'écrit et l'oral avec fournisseurs interchangeables, de la connexion OAuth et passkey, des paiements Stripe et Alipay, et d'un déploiement Next.js et Docker auto-hébergé.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "LifeMint (anciennement Focus Mint)",
-  url: "apps.apple.com/us/app/lifemint/id6759029810",
-)
-#align(left)[
-- Publication d'une app SwiftUI pour iPhone, iPad et Apple Watch : concentration, suivi des gains, trois langues.
-- Achats StoreKit, widgets, Live Activities et synchronisation iPhone–Watch via WatchConnectivity.
-]
-#v(0.3em)
 
 #section("Expérience")
 
-#work(
-  title: "Auxiliaire d’enseignement",
-  location: "Ottawa, Canada",
-  company: "Carleton University",
-  dates: "2021",
-)
-#align(left)[
-- Auxiliaire pour Python 3 et JOUR 4401 (2021) : bases de données relationnelles, collecte web, analyse de données.
-]
-#v(0.28em)
 #work(
   title: "Stagiaire en test de logiciels",
   location: "Ottawa, Canada",
@@ -121,8 +60,8 @@
   dates: dates-helper(start-date: "Sep 2020", end-date: "Aug 2021"),
 )
 #align(left)[
-- Test du client NFM-P historique du 7750 Service Router avec JavaScript, XML et Mocha.
-- Documentation de l’architecture système et des flux de données dans Confluence.
+- Vérification du client historique de gestion réseau NFM-P pour le routeur Nokia 7750 Service Router, avec JavaScript, XML et Mocha.
+- Documentation de l’architecture du client et de ses flux de données dans Confluence.
 ]
 #v(0.28em)
 #work(
@@ -135,6 +74,49 @@
 - Code C++11 de connectivité véhicule-cloud sous QNX/Linux, tests GoogleTest, corrections et CI/CD Jenkins.
 ]
 #v(0.28em)
+#work(
+  title: "Auxiliaire d’enseignement",
+  location: "Ottawa, Canada",
+  company: "Carleton University",
+  dates: "2021",
+)
+#align(left)[
+- Auxiliaire pour Python 3 et JOUR 4401 (2021) : bases de données relationnelles, collecte web, analyse de données.
+]
+#v(0.28em)
+
+#section("Projets sélectionnés")
+
+#project(
+  name: "Conveyor",
+  url: "github.com/mammut001/Conveyor",
+)
+#align(left)[
+- Service Python reliant Telegram et Feishu à Codex CLI, chaque tâche isolée dans son propre worktree Git.
+- File SQLite avec reprise au redémarrage, opérateurs autorisés, validations et journal d'audit.
+]
+#v(0.3em)
+#v(0.32em)
+#project(
+  name: "GaokaoTutor — adaptation et évaluation de LLM",
+  url: "cv.paytonpei.top/research/gaokaotutor",
+)
+#align(left)[
+- Adaptation de Spark X2.5-4B par QLoRA sur 161 traces de tutorat.
+- Les solutions complètes non sollicitées passent de 52/52 à 7/52 sur les cas d’indice et de diagnostic d’une suite de 80 cas figée.
+- À part, trois réponses du modèle de base Qwen2.5-Math-1.5B, combinées par vote, donnent 454/497 sur GAOKAO-Bench (2010–22), contre 449/497 avec une réponse de Qwen3.5-4B, pour environ 58 % du calcul estimé.
+]
+#v(0.3em)
+#v(0.32em)
+#project(
+  name: "Parlemiao (anciennement Réussir en français)",
+  url: "french.paytonpei.top",
+)
+#align(left)[
+- Création et auto-hébergement d’une plateforme de préparation au TCF Canada, avec examens blancs chronométrés dans les quatre compétences et programme adaptatif de 26 semaines.
+- Rétroaction sur l’écrit et l’oral avec modèles interchangeables, connexion OAuth et clés d’accès.
+]
+#v(0.3em)
 
 #section("Recherche")
 

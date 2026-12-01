@@ -17,12 +17,12 @@
   font: ("Noto Sans", "Noto Sans CJK SC"),
   paper: "a4",
   lang: "en",
-  font-size: 9.5pt,
+  font-size: 10.5pt,
   author-position: left,
   personal-info-position: left,
 )
 
-#set par(leading: 0.42em, spacing: 0.44em)
+#set par(justify: false, leading: 0.44em, spacing: 0.48em)
 // basic-resume pulls the section rule up with pad(bottom: -10pt), which collides with CJK.
 #let section(title) = block(above: 0.85em, below: 0.5em)[
   #text(weight: "bold", size: 1.05em)[#title]
@@ -33,7 +33,7 @@
 
 #section("Summary")
 
-Systems Science and Engineering master's student at the University of Ottawa, graduating December 2026. Software engineer building and fine-tuning AI systems with Python, PyTorch, Rust/Tauri and TypeScript/React; published LifeMint on the App Store. Former Nokia and Ford intern seeking new-grad AI and developer-tools roles in Ottawa.
+Former Nokia and Ford intern building AI applications and developer tools with Python and TypeScript. Master’s in Systems Science and Engineering, University of Ottawa (expected Dec 2026). Seeking new-grad software engineering roles in Ottawa.
 
 #section("Education")
 
@@ -41,79 +41,18 @@ Systems Science and Engineering master's student at the University of Ottawa, gr
   institution: "University of Ottawa",
   location: "",
   dates: dates-helper(start-date: "2024", end-date: "Dec 2026 (expected)"),
-  degree: "Master of Systems Science and Engineering · GPA 9.0/10 (≈3.9/4.0)",
+  degree: "Master of Systems Science and Engineering · GPA 9.0/10",
 )
 
 #edu(
   institution: "Carleton University",
   location: "",
   dates: dates-helper(start-date: "2017", end-date: "2023"),
-  degree: "Bachelor of Computer Science · GPA 3.75/4.0",
+  degree: "Bachelor of Computer Science",
 )
-
-#section("Projects")
-
-#project(
-  name: "GaokaoTutor — LLM Fine-Tuning & Evaluation",
-)
-#align(left)[
-- Fine-tuned Spark X2.5-4B with 4-bit QLoRA on 161 tutoring traces with data provenance and contamination checks, cutting unsolicited solution dumps from 100% to 13.5% on a frozen 80-case holdout.
-- Moved to Qwen2.5-Math-1.5B with an MLX LoRA: three-vote solutions score 454/497 on held-out GAOKAO-Bench math, beating Qwen3.5-4B (449) at 58% of its compute, in a Python/Expo app with deterministic step checks.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "pipi-shrimp-agent",
-  url: "github.com/mammut001/pipi-shrimp-agent",
-)
-#align(left)[
-- Built a local-first desktop AI agent with Rust/Tauri, React/TypeScript and SQLite, integrating multiple LLM providers, structured tool calls and project memory.
-- Implemented provider adapters, buffered SSE parsing and cancellation, plus CDP browser automation with failure recovery and context compression for long-running sessions.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "Conveyor",
-  url: "github.com/mammut001/Conveyor",
-)
-#align(left)[
-- Built a Python service linking Telegram and Feishu to Codex CLI, isolating each task in its own Git worktree.
-- Added a SQLite task queue with restart recovery, operator allowlists, approval gates and audit logs.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "Parlemiao (formerly Réussir en français)",
-  url: "french.paytonpei.top",
-)
-#align(left)[
-- Grew an open-source typing-trainer fork into a full-stack TCF Canada prep platform with A1–B2 vocabulary drills in France and Québec accents, a 26-week adaptive study plan and timed mock exams in all four skills.
-- Added sentence-synced dictation, calibrated LLM writing and speaking feedback with swappable providers, OAuth and passkey sign-in, Stripe and Alipay billing, and a self-hosted Next.js and Docker deployment.
-]
-#v(0.3em)
-#v(0.32em)
-#project(
-  name: "LifeMint (formerly Focus Mint)",
-  url: "apps.apple.com/us/app/lifemint/id6759029810",
-)
-#align(left)[
-- Published a SwiftUI app for iPhone, iPad and Apple Watch with focus sessions, earnings tracking and 3 languages.
-- Built StoreKit purchases, widgets, Live Activities and two-way iPhone–Watch sync with WatchConnectivity.
-]
-#v(0.3em)
 
 #section("Work Experience")
 
-#work(
-  title: "Teaching Assistant",
-  location: "Ottawa, Canada",
-  company: "Carleton University",
-  dates: "2021",
-)
-#align(left)[
-- Teaching assistant for Python 3 (2021) and JOUR 4401 (2021): relational databases, web crawling and data analysis.
-]
-#v(0.28em)
 #work(
   title: "Software Tester Intern",
   location: "Ottawa, Canada",
@@ -121,8 +60,8 @@ Systems Science and Engineering master's student at the University of Ottawa, gr
   dates: dates-helper(start-date: "Sep 2020", end-date: "Aug 2021"),
 )
 #align(left)[
-- Tested the legacy NFM-P client for the 7750 Service Router with JavaScript, XML and Mocha.
-- Documented system architecture and data flows in Confluence.
+- Validated Nokia’s legacy NFM-P network management client for the 7750 Service Router using JavaScript, XML and Mocha.
+- Documented the client’s architecture and data flows in Confluence.
 ]
 #v(0.28em)
 #work(
@@ -135,6 +74,49 @@ Systems Science and Engineering master's student at the University of Ottawa, gr
 - Wrote C++11 vehicle-cloud connectivity code on QNX/Linux with GoogleTest unit tests, bug fixes and Jenkins CI/CD.
 ]
 #v(0.28em)
+#work(
+  title: "Teaching Assistant",
+  location: "Ottawa, Canada",
+  company: "Carleton University",
+  dates: "2021",
+)
+#align(left)[
+- Supported Python 3 and JOUR 4401 courses covering relational databases, web crawling and data analysis.
+]
+#v(0.28em)
+
+#section("Selected Projects")
+
+#project(
+  name: "Conveyor",
+  url: "github.com/mammut001/Conveyor",
+)
+#align(left)[
+- Built a Python service linking Telegram and Feishu to Codex CLI, isolating each task in its own Git worktree.
+- Added a SQLite task queue with restart recovery, operator allowlists, approval gates and audit logs.
+]
+#v(0.3em)
+#v(0.32em)
+#project(
+  name: "GaokaoTutor — LLM Fine-Tuning & Evaluation",
+  url: "cv.paytonpei.top/research/gaokaotutor",
+)
+#align(left)[
+- Fine-tuned Spark X2.5-4B with QLoRA on 161 tutoring traces.
+- Cut unsolicited full solutions from 52/52 to 7/52 on hint and diagnosis cases in a frozen 80-case suite.
+- Separately, three votes from base Qwen2.5-Math-1.5B scored 454/497 on GAOKAO-Bench (2010–22), vs 449/497 with one Qwen3.5-4B answer, at about 58% of the estimated compute.
+]
+#v(0.3em)
+#v(0.32em)
+#project(
+  name: "Parlemiao (formerly Réussir en français)",
+  url: "french.paytonpei.top",
+)
+#align(left)[
+- Built and self-hosted a TCF Canada prep platform with timed mock exams in all four skills and an adaptive 26-week study plan.
+- Implemented French writing and speaking feedback with interchangeable model providers, plus OAuth and passkey sign-in.
+]
+#v(0.3em)
 
 #section("Research")
 

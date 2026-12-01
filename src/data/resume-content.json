@@ -10,9 +10,9 @@
   "about": "AI applications and developer tools · Master’s expected Dec 2026 · Seeking roles in Ottawa",
   "about_fr": "Applications IA et outils de développement · Maîtrise prévue en déc. 2026 · Recherche à Ottawa",
   "about_cn": "AI 应用与开发者工具方向 · 硕士预计 2026 年 12 月毕业 · 求职意向：杭州 / 上海",
-  "summary": "Systems Science and Engineering master's student at the University of Ottawa, graduating December 2026. Software engineer building and fine-tuning AI systems with Python, PyTorch, Rust/Tauri and TypeScript/React; published LifeMint on the App Store. Former Nokia and Ford intern seeking new-grad AI and developer-tools roles in Ottawa.",
-  "summary_fr": "Étudiant à la maîtrise en science et génie des systèmes à l’Université d’Ottawa, diplomation prévue en déc. 2026. Développement et adaptation de systèmes IA avec Python, PyTorch, Rust/Tauri et TypeScript/React ; LifeMint publiée sur l’App Store. Stages chez Nokia et Ford ; recherche un poste junior en IA et outils de développement à Ottawa.",
-  "summary_cn": "渥太华大学系统科学与工程硕士在读，预计 2026 年 12 月毕业，求职杭州 / 上海 AI 应用与开发者工具方向的应届软件工程岗位。使用 Python/PyTorch、Rust/Tauri 与 TypeScript/React 开发并微调 AI 系统；LifeMint 已在 App Store 发布。曾在 Nokia、Ford 实习。",
+  "summary": "Former Nokia and Ford intern building AI applications and developer tools with Python and TypeScript. Master’s in Systems Science and Engineering, University of Ottawa (expected Dec 2026). Seeking new-grad software engineering roles in Ottawa.",
+  "summary_fr": "Ancien stagiaire chez Nokia et Ford, je développe des applications d’IA et des outils de développement en Python et TypeScript. Maîtrise en science et génie des systèmes à l’Université d’Ottawa (déc. 2026 prévu). Je recherche un poste junior en développement logiciel à Ottawa.",
+  "summary_cn": "曾在 Nokia 和 Ford 实习，使用 Python 和 TypeScript 开发 AI 应用与开发者工具。渥太华大学系统科学与工程硕士在读，预计 2026 年 12 月毕业。求职意向：杭州 / 上海，应届软件工程岗位。",
   "avatarUrl": "https://avatars.githubusercontent.com/u/141458085?v=4",
   "personalWebsiteUrl": "https://cv.paytonpei.top",
   "contact": {
@@ -34,9 +34,9 @@
       "school": "University of Ottawa",
       "school_fr": "Université d'Ottawa",
       "school_cn": "渥太华大学",
-      "degree": "Master of Systems Science and Engineering · GPA 9.0/10 (≈3.9/4.0)",
-      "degree_fr": "Maîtrise en science et génie des systèmes · GPA 9,0/10 (≈3,9/4,0)",
-      "degree_cn": "系统科学与工程硕士 · GPA 9.0/10（约 3.9/4.0）",
+      "degree": "Master of Systems Science and Engineering · GPA 9.0/10",
+      "degree_fr": "Maîtrise en science et génie des systèmes · GPA 9,0/10",
+      "degree_cn": "系统科学与工程硕士 · GPA 9.0/10",
       "start": "2024",
       "end": "Dec 2026 (expected)",
       "location": "",
@@ -47,9 +47,9 @@
       "school": "Carleton University",
       "school_fr": "Université Carleton",
       "school_cn": "卡尔顿大学",
-      "degree": "Bachelor of Computer Science · GPA 3.75/4.0",
-      "degree_fr": "Baccalauréat en informatique · GPA 3,75/4,0",
-      "degree_cn": "计算机科学学士 · GPA 3.75/4.0",
+      "degree": "Bachelor of Computer Science",
+      "degree_fr": "Baccalauréat en informatique",
+      "degree_cn": "计算机科学学士",
       "start": "2017",
       "end": "2023",
       "location": ""
@@ -163,24 +163,6 @@
   ],
   "work": [
     {
-      "company": "Carleton University",
-      "link": "https://carleton.ca",
-      "badges": [
-        "Part-time"
-      ],
-      "title": "Teaching Assistant",
-      "title_cn": "助教（兼职）",
-      "title_fr": "Auxiliaire d’enseignement",
-      "start": "2021",
-      "end": "",
-      "location": "Ottawa, Canada",
-      "location_cn": "加拿大渥太华",
-      "location_fr": "Ottawa, Canada",
-      "description": "Teaching assistant for Python 3 (2021) and JOUR 4401 (2021): relational databases, web crawling and data analysis.",
-      "description_cn": "2021 年 1–4 月担任 Python 3 助教；9–12 月担任 JOUR 4401 助教，课程涉及关系型数据库、网络爬虫与数据分析。",
-      "description_fr": "Auxiliaire pour Python 3 et JOUR 4401 (2021) : bases de données relationnelles, collecte web, analyse de données."
-    },
-    {
       "company": "Nokia Canada",
       "link": "https://www.nokia.com",
       "badges": [
@@ -191,9 +173,9 @@
       "title_cn": "软件测试实习生",
       "start": "Sep 2020",
       "end": "Aug 2021",
-      "description": "Tested the legacy NFM-P client for the 7750 Service Router with JavaScript, XML and Mocha. Documented system architecture and data flows in Confluence.",
-      "description_fr": "Test du client NFM-P historique du 7750 Service Router avec JavaScript, XML et Mocha. Documentation de l’architecture système et des flux de données dans Confluence.",
-      "description_cn": "围绕 7750 Service Router，使用 JavaScript、XML 与 Mocha 测试框架测试旧版 NFM-P 客户端。编写 Confluence 设计文档，记录系统架构与数据流。",
+      "description": "Validated Nokia’s legacy NFM-P network management client for the 7750 Service Router using JavaScript, XML and Mocha. Documented the client’s architecture and data flows in Confluence.",
+      "description_fr": "Vérification du client historique de gestion réseau NFM-P pour le routeur Nokia 7750 Service Router, avec JavaScript, XML et Mocha. Documentation de l’architecture du client et de ses flux de données dans Confluence.",
+      "description_cn": "使用 JavaScript、XML 和 Mocha 测试 Nokia 7750 Service Router 的旧版 NFM-P 网络管理客户端。在 Confluence 中记录客户端架构和数据流。",
       "location": "Ottawa, Canada",
       "location_cn": "加拿大渥太华",
       "location_fr": "Ottawa, Canada"
@@ -215,6 +197,24 @@
       "location": "Ottawa, Canada",
       "location_cn": "加拿大渥太华",
       "location_fr": "Ottawa, Canada"
+    },
+    {
+      "company": "Carleton University",
+      "link": "https://carleton.ca",
+      "badges": [
+        "Part-time"
+      ],
+      "title": "Teaching Assistant",
+      "title_cn": "助教（兼职）",
+      "title_fr": "Auxiliaire d’enseignement",
+      "start": "2021",
+      "end": "",
+      "location": "Ottawa, Canada",
+      "location_cn": "加拿大渥太华",
+      "location_fr": "Ottawa, Canada",
+      "description": "Supported Python 3 and JOUR 4401 courses covering relational databases, web crawling and data analysis.",
+      "description_cn": "2021 年 1–4 月担任 Python 3 助教；9–12 月担任 JOUR 4401 助教，课程涉及关系型数据库、网络爬虫与数据分析。",
+      "description_fr": "Auxiliaire pour Python 3 et JOUR 4401 (2021) : bases de données relationnelles, collecte web, analyse de données."
     }
   ],
   "skills": [
@@ -250,50 +250,6 @@
   "projects": [
     {
       "index": 0,
-      "title": "GaokaoTutor — LLM Fine-Tuning & Evaluation",
-      "title_fr": "GaokaoTutor — adaptation et évaluation de LLM",
-      "title_cn": "GaokaoTutor — 大模型微调与评测",
-      "status": 1,
-      "techStack": [
-        "Python",
-        "PyTorch",
-        "Transformers",
-        "PEFT/TRL",
-        "QLoRA",
-        "MLX",
-        "React Native"
-      ],
-      "description": "Fine-tuned Spark X2.5-4B with 4-bit QLoRA on 161 tutoring traces with data provenance and contamination checks, cutting unsolicited solution dumps from 100% to 13.5% on a frozen 80-case holdout. Moved to Qwen2.5-Math-1.5B with an MLX LoRA: three-vote solutions score 454/497 on held-out GAOKAO-Bench math, beating Qwen3.5-4B (449) at 58% of its compute, in a Python/Expo app with deterministic step checks.",
-      "description_fr": "Adaptation de Spark X2.5-4B par QLoRA 4 bits sur 161 traces pédagogiques, avec provenance des données et contrôles anti-contamination : solutions non sollicitées réduites de 100 % à 13,5 % sur 80 cas inédits gelés. Passage à Qwen2.5-Math-1.5B avec un LoRA MLX : trois votes donnent 454/497 sur GAOKAO-Bench (hors entraînement), devant Qwen3.5-4B (449) pour 58 % de son calcul ; app Python/Expo à vérification déterministe.",
-      "description_cn": "使用 4-bit QLoRA 在 161 条教学轨迹上微调 Spark X2.5-4B，配合数据溯源与污染检测，在 80 题冻结未见集上将未经请求的完整解答率从 100% 降至 13.5%。改用 Qwen2.5-Math-1.5B + MLX LoRA：三票表决在 497 道留出的 GAOKAO-Bench 高考数学真题上答对 454 题，超过 Qwen3.5-4B（449 题），算力仅约其 58%，并接入带确定性步骤校验的 Python/Expo 应用。"
-    },
-    {
-      "index": 1,
-      "title": "pipi-shrimp-agent",
-      "title_fr": "Pipi Shrimp Agent",
-      "title_cn": "桌面 AI Agent（pipi-shrimp-agent）",
-      "status": 1,
-      "techStack": [
-        "Rust",
-        "Tauri 2",
-        "React",
-        "TypeScript",
-        "SQLite",
-        "Tool Calling",
-        "CDP"
-      ],
-      "description": "Built a local-first desktop AI agent with Rust/Tauri, React/TypeScript and SQLite, integrating multiple LLM providers, structured tool calls and project memory. Implemented provider adapters, buffered SSE parsing and cancellation, plus CDP browser automation with failure recovery and context compression for long-running sessions.",
-      "description_fr": "Développement d'un agent IA de bureau local-first avec Rust/Tauri, React/TypeScript et SQLite : plusieurs fournisseurs LLM, appels d'outils structurés et mémoire par projet. Adaptateurs fournisseurs, analyse SSE tamponnée avec annulation, automatisation CDP avec reprise après échec et compression du contexte.",
-      "description_cn": "使用 Rust/Tauri、React/TypeScript 与 SQLite 构建本地优先桌面 AI Agent，集成多模型接入、结构化工具调用与项目记忆。实现供应商适配、SSE 缓冲解析与取消机制，并支持 CDP 浏览器自动化、失败恢复和长会话上下文压缩。",
-      "link": {
-        "label": "GitHub",
-        "label_fr": "GitHub",
-        "label_cn": "GitHub",
-        "href": "https://github.com/mammut001/pipi-shrimp-agent"
-      }
-    },
-    {
-      "index": 2,
       "title": "Conveyor",
       "title_fr": "Conveyor",
       "title_cn": "Conveyor 编码任务服务",
@@ -317,7 +273,32 @@
       }
     },
     {
-      "index": 3,
+      "index": 1,
+      "title": "GaokaoTutor — LLM Fine-Tuning & Evaluation",
+      "title_fr": "GaokaoTutor — adaptation et évaluation de LLM",
+      "title_cn": "GaokaoTutor — 大模型微调与评测",
+      "status": 1,
+      "techStack": [
+        "Python",
+        "PyTorch",
+        "Transformers",
+        "PEFT/TRL",
+        "QLoRA",
+        "MLX",
+        "React Native"
+      ],
+      "description": "Fine-tuned Spark X2.5-4B with QLoRA on 161 tutoring traces. Cut unsolicited full solutions from 52/52 to 7/52 on hint and diagnosis cases in a frozen 80-case suite. Separately, three votes from base Qwen2.5-Math-1.5B scored 454/497 on GAOKAO-Bench (2010–22), vs 449/497 with one Qwen3.5-4B answer, at about 58% of the estimated compute.",
+      "description_fr": "Adaptation de Spark X2.5-4B par QLoRA sur 161 traces de tutorat. Les solutions complètes non sollicitées passent de 52/52 à 7/52 sur les cas d’indice et de diagnostic d’une suite de 80 cas figée. À part, trois réponses du modèle de base Qwen2.5-Math-1.5B, combinées par vote, donnent 454/497 sur GAOKAO-Bench (2010–22), contre 449/497 avec une réponse de Qwen3.5-4B, pour environ 58 % du calcul estimé.",
+      "description_cn": "用 QLoRA 在 161 条教学轨迹上微调 Spark X2.5-4B。在 80 个固定盲测案例中，提示和诊断子集直接给出完整答案的次数从 52/52 降到 7/52。另一项测试中，Qwen2.5-Math-1.5B 基础模型三票表决在 GAOKAO-Bench（2010–2022）答对 454/497 题；Qwen3.5-4B 单次作答答对 449/497 题，前者估算计算量约为后者的 58%。",
+      "link": {
+        "label": "Evaluation summary",
+        "label_fr": "Bilan de l’évaluation",
+        "label_cn": "评测摘要",
+        "href": "https://cv.paytonpei.top/research/gaokaotutor"
+      }
+    },
+    {
+      "index": 2,
       "title": "Parlemiao (formerly Réussir en français)",
       "title_fr": "Parlemiao (anciennement Réussir en français)",
       "title_cn": "Parlemiao 喵说法语（原 Réussir en français）",
@@ -332,9 +313,9 @@
         "Stripe",
         "Docker"
       ],
-      "description": "Grew an open-source typing-trainer fork into a full-stack TCF Canada prep platform with A1–B2 vocabulary drills in France and Québec accents, a 26-week adaptive study plan and timed mock exams in all four skills. Added sentence-synced dictation, calibrated LLM writing and speaking feedback with swappable providers, OAuth and passkey sign-in, Stripe and Alipay billing, and a self-hosted Next.js and Docker deployment.",
-      "description_fr": "Fork open source d'entraîneur de frappe devenu une plateforme complète de préparation au TCF Canada : vocabulaire A1–B2 avec accents français et québécois, plan adaptatif de 26 semaines et examens blancs chronométrés dans les quatre compétences. Ajout de la dictée synchronisée phrase par phrase, d'une rétroaction LLM calibrée sur l'écrit et l'oral avec fournisseurs interchangeables, de la connexion OAuth et passkey, des paiements Stripe et Alipay, et d'un déploiement Next.js et Docker auto-hébergé.",
-      "description_cn": "将开源打字练习项目的分支发展为全栈 TCF Canada 法语备考平台：A1–B2 背词（法国与魁北克双口音）、26 周自适应计划，以及听说读写四科计时模考。加入句子级同步精听、经校准的大模型写作与口语评分（可切换模型供应商）、OAuth 与通行密钥登录、Stripe 与支付宝订阅，并以 Next.js + Docker 自托管部署。",
+      "description": "Built and self-hosted a TCF Canada prep platform with timed mock exams in all four skills and an adaptive 26-week study plan. Implemented French writing and speaking feedback with interchangeable model providers, plus OAuth and passkey sign-in.",
+      "description_fr": "Création et auto-hébergement d’une plateforme de préparation au TCF Canada, avec examens blancs chronométrés dans les quatre compétences et programme adaptatif de 26 semaines. Rétroaction sur l’écrit et l’oral avec modèles interchangeables, connexion OAuth et clés d’accès.",
+      "description_cn": "搭建并自托管 TCF Canada 备考平台，提供听说读写四科计时模考和 26 周自适应学习计划。实现可切换模型供应商的法语写作与口语反馈，以及 OAuth 和通行密钥登录。",
       "link": {
         "label": "Website",
         "label_fr": "Site web",
@@ -343,7 +324,7 @@
       }
     },
     {
-      "index": 4,
+      "index": 3,
       "title": "LifeMint (formerly Focus Mint)",
       "title_fr": "LifeMint (anciennement Focus Mint)",
       "title_cn": "LifeMint（原 Focus Mint）",
@@ -357,18 +338,68 @@
         "WatchConnectivity",
         "Localization"
       ],
-      "description": "Published a SwiftUI app for iPhone, iPad and Apple Watch with focus sessions, earnings tracking and 3 languages. Built StoreKit purchases, widgets, Live Activities and two-way iPhone–Watch sync with WatchConnectivity.",
-      "description_fr": "Publication d'une app SwiftUI pour iPhone, iPad et Apple Watch : concentration, suivi des gains, trois langues. Achats StoreKit, widgets, Live Activities et synchronisation iPhone–Watch via WatchConnectivity.",
-      "description_cn": "在 App Store 发布面向 iPhone、iPad 和 Apple Watch 的 SwiftUI 应用，提供专注会话、收益追踪及中英法三语支持。实现 StoreKit 内购、桌面组件、实时活动，以及基于 WatchConnectivity 的手机与手表双向同步。",
+      "description": "Published a SwiftUI app for iPhone, iPad and Apple Watch with focus sessions, shift logging and tip tracking. Built StoreKit purchases, widgets, Live Activities and two-way iPhone–Watch sync with WatchConnectivity.",
+      "description_fr": "Publication d’une app SwiftUI pour iPhone, iPad et Apple Watch : séances de concentration, suivi des quarts de travail et des pourboires. Achats StoreKit, widgets, activités en direct et synchronisation bidirectionnelle iPhone–Watch avec WatchConnectivity.",
+      "description_cn": "在 App Store 发布面向 iPhone、iPad 和 Apple Watch 的 SwiftUI 应用，支持专注计时、班次记录和小费追踪。实现 StoreKit 内购、桌面组件、实时活动，以及基于 WatchConnectivity 的手机与手表双向同步。",
       "link": {
         "label": "App Store",
         "label_fr": "App Store",
         "label_cn": "App Store",
         "href": "https://apps.apple.com/us/app/lifemint/id6759029810"
-      }
+      },
+      "includeInPdf": false
+    },
+    {
+      "index": 4,
+      "title": "PhotoAgent",
+      "title_fr": "PhotoAgent",
+      "title_cn": "PhotoAgent 相册助手",
+      "status": 1,
+      "techStack": [
+        "Swift",
+        "SwiftUI",
+        "PhotoKit",
+        "Vision"
+      ],
+      "description": "Published an on-device photo search and cleanup app for iPhone and iPad. Added text search for photos such as receipts and optimized search and thumbnails in Low Power Mode.",
+      "description_fr": "Application iPhone et iPad de recherche et de tri de photos sur l’appareil. Recherche de texte dans les photos, par exemple dans les reçus, et optimisation de la recherche et des vignettes en mode économie d’énergie.",
+      "description_cn": "在 App Store 发布面向 iPhone 和 iPad 的本地照片搜索与整理应用。加入小票等照片的文字搜索，并优化低电量模式下的搜索与缩略图加载。",
+      "link": {
+        "label": "Product page",
+        "label_fr": "Page produit",
+        "label_cn": "产品页",
+        "href": "https://cv.paytonpei.top/photoagent"
+      },
+      "includeInPdf": false
     },
     {
       "index": 5,
+      "title": "pipi-shrimp-agent",
+      "title_fr": "Pipi Shrimp Agent",
+      "title_cn": "桌面 AI Agent（pipi-shrimp-agent）",
+      "status": 1,
+      "techStack": [
+        "Rust",
+        "Tauri 2",
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Tool Calling",
+        "CDP"
+      ],
+      "description": "Built a local-first desktop AI agent with Rust/Tauri, React/TypeScript and SQLite, integrating multiple LLM providers, structured tool calls and project memory. Implemented provider adapters, buffered SSE parsing and cancellation, plus CDP browser automation with failure recovery and context compression for long-running sessions.",
+      "description_fr": "Développement d'un agent IA de bureau local-first avec Rust/Tauri, React/TypeScript et SQLite : plusieurs fournisseurs LLM, appels d'outils structurés et mémoire par projet. Adaptateurs fournisseurs, analyse SSE tamponnée avec annulation, automatisation CDP avec reprise après échec et compression du contexte.",
+      "description_cn": "使用 Rust/Tauri、React/TypeScript 与 SQLite 构建本地优先桌面 AI Agent，集成多模型接入、结构化工具调用与项目记忆。实现供应商适配、SSE 缓冲解析与取消机制，并支持 CDP 浏览器自动化、失败恢复和长会话上下文压缩。",
+      "link": {
+        "label": "GitHub",
+        "label_fr": "GitHub",
+        "label_cn": "GitHub",
+        "href": "https://github.com/mammut001/pipi-shrimp-agent"
+      },
+      "includeInPdf": false
+    },
+    {
+      "index": 6,
       "title": "Resume Generator",
       "title_fr": "Resume Generator",
       "title_cn": "Resume Generator 简历生成器",
@@ -416,7 +447,7 @@
         "href": "https://github.com/mammut001/kanjo"
       },
       "includeInPdf": false,
-      "index": 6
+      "index": 7
     }
   ],
   "research": [

@@ -103,6 +103,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.4,
     },
+    {
+      url: `${baseUrl}/research/gaokaotutor`,
+      lastModified: new Date("2026-12-01"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
     ...photoAgentEntries,
     {
       url: `${baseUrl}/photoagent/privacy`,
