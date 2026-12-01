@@ -27,18 +27,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // The PhotoAgent page in each of its six languages, each listing the others as alternates.
-  const photoAgentEntries: MetadataRoute.Sitemap = LOCALES.map((lang) => ({
-    url: `${baseUrl}${pageUrl(lang)}`,
-    lastModified: new Date("2026-11-25"),
-    changeFrequency: "monthly",
-    priority: 0.6,
-    alternates: {
-      languages: Object.fromEntries(
-        LOCALES.map((l) => [HREFLANG[l], `${baseUrl}${pageUrl(l)}`]),
-      ),
-    },
-  }));
+  // The PhotoAgent page and changelog in each of its six languages.
+  const photoAgentEntries: MetadataRoute.Sitemap = [
+    { subpath: "", priority: 0.6 },
+    { subpath: "/changelog", priority: 0.4 },
+  ].flatMap(({ subpath, priority }) =>
+    LOCALES.map((lang) => ({
+      url: `${baseUrl}${pageUrl(lang, subpath)}`,
+      lastModified: new Date("2026-12-01"),
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: {
+        languages: Object.fromEntries(
+          LOCALES.map((l) => [HREFLANG[l], `${baseUrl}${pageUrl(l, subpath)}`]),
+        ),
+      },
+    })),
+  );
 
   // The Dogether page in English and Chinese.
   const dogetherEntries: MetadataRoute.Sitemap = DOGETHER_LOCALES.map((lang) => ({
@@ -62,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ).flatMap(({ subpath, priority }) =>
     LIFEMINT_LOCALES.map((lang) => ({
       url: `${baseUrl}${lifemintPageUrl(lang, subpath)}`,
-      lastModified: new Date("2026-11-25"),
+      lastModified: new Date(subpath === "/changelog" ? "2026-12-01" : "2026-11-25"),
       changeFrequency: "monthly" as const,
       priority,
       alternates: {

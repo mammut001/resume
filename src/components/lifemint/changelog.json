@@ -1,5 +1,65 @@
 [
   {
+    "id": 171,
+    "name": "LifeMint 1.7.1",
+    "tag_name": "1.7.1",
+    "published_at": "2026-11-30T07:44:06Z",
+    "body": "• Log tips by day or by week from Home. For weekly tips, select the days on the calendar.\n• See your average tip per shift in earnings changes. Unreconciled earnings include shifts and tips not covered by a pay stub.\n• In Study, tap Lights Off for a full-screen pendulum. Choose the Wood or Deep tick, or turn it Off.\n• CSV backups better restore work profiles and custom modes. Widgets, Apple Watch and Live Activities stay in sync with the app.\n• Large text is easier to read.",
+    "localized_bodies": {
+      "zh": "• 在首页按天或按周记小费。按周记录时，可在日历上选中对应日期。\n• 收入变化里可查看每班平均小费。未核对收入会计入工资单尚未覆盖的班次和小费。\n• 学习模式点「关灯」即可进入全屏摆钟，滴答声可选木质、低沉或关闭。\n• CSV 备份能更完整地恢复工作档案和自定义模式。小组件、Apple Watch 和实时活动与 App 显示更一致。\n• 大字号下更容易阅读。",
+      "fr": "• Saisissez vos pourboires par jour ou par semaine depuis l’accueil. Pour une semaine, choisissez les jours dans le calendrier.\n• Consultez le pourboire moyen par quart dans l’évolution des gains. Les gains non rapprochés incluent les quarts et les pourboires qui ne figurent pas sur une fiche de paie.\n• En mode Étude, affichez le pendule en plein écran et choisissez le tic-tac Bois, Grave ou Désactivé.\n• Les sauvegardes CSV restaurent mieux les profils de travail et les modes personnalisés. Les widgets, l’Apple Watch et les activités en direct affichent les mêmes données que l’app.\n• Le texte de grande taille est plus lisible.",
+      "ja": "• ホームから日別・週別にチップを記録できます。週別の記録では、カレンダーで対象日を選びます。\n• 収入の変化で、シフトあたりの平均チップを確認できます。未照合の収入には、給与明細に含まれないシフトとチップが集計されます。\n• 学習モードで振り子時計を全画面表示できます。音は木の音、低い音、オフから選べます。\n• CSVのバックアップから仕事プロフィールやカスタムモードをより正確に復元できます。ウィジェット、Apple Watch、ライブアクティビティの表示がアプリと揃います。\n• 文字サイズを大きくしたときの読みやすさが向上しました。",
+      "ko": "• 홈에서 팁을 일별 또는 주별로 기록할 수 있습니다. 주별로 기록할 때는 캘린더에서 해당 날짜를 선택하세요.\n• 수입 변화에서 근무당 평균 팁을 확인할 수 있습니다. 아직 대조하지 않은 수입에는 급여 명세서에 포함되지 않은 근무와 팁이 반영됩니다.\n• 공부 모드에서 진자 시계를 전체 화면으로 볼 수 있습니다. 나무 소리, 낮은 소리, 끄기 중에서 선택할 수 있습니다.\n• CSV 백업에서 직장 프로필과 사용자 지정 모드가 더 정확하게 복원됩니다. 위젯, Apple Watch, 실시간 현황의 표시가 앱과 일치합니다.\n• 큰 글자 설정에서 읽기 쉬워졌습니다.",
+      "es": "• Registra propinas por día o por semana desde Inicio. Para las semanales, selecciona los días en el calendario.\n• Consulta la propina media por turno en la evolución de tus ingresos. Los ingresos sin conciliar incluyen turnos y propinas no cubiertos por un recibo de nómina.\n• En el modo Estudio, muestra el reloj de péndulo a pantalla completa y elige un tic-tac de madera, grave o desactivado.\n• Las copias CSV restauran mejor los perfiles de trabajo y los modos personalizados. Los widgets, el Apple Watch y las actividades en directo muestran los mismos datos que la app.\n• El texto grande es más fácil de leer."
+    },
+    "html_url": "https://apps.apple.com/app/id6759029810"
+  },
+  {
+    "id": 170,
+    "name": "LifeMint 1.7.0",
+    "tag_name": "1.7.0",
+    "published_at": "2026-11-23T18:41:44Z",
+    "body": "• Scheduled shifts remember unpaid breaks. Overnight shifts count on the day they start, including on widgets and Apple Watch.\n• Duration units follow your language; earnings goals and bonuses use your currency. Clocking out no longer prompts for tips.\n• Apple Watch follows the iPhone more closely and adds Japanese and Korean. VoiceOver support on key screens is improved.",
+    "localized_bodies": {
+      "zh": "• 从排班开始上班时会记住无薪休息。跨午夜的班次按开始当天计入，小组件和 Apple Watch 也一样。\n• 时长单位按语言显示，收入目标和奖金使用你的货币。下班打卡后不再询问小费。\n• Apple Watch 与 iPhone 的显示更一致，并新增日语和韩语。主要页面的旁白支持也有改善。",
+      "fr": "• Les quarts planifiés mémorisent les pauses non payées. Les quarts de nuit sont comptés le jour où ils commencent, y compris dans les widgets et sur l’Apple Watch.\n• Les unités de durée suivent votre langue, et les objectifs de gains et les primes utilisent votre devise. L’app ne demande plus de pourboire à la fin du quart.\n• L’app Apple Watch s’aligne mieux sur celle de l’iPhone et ajoute le japonais et le coréen. VoiceOver fonctionne mieux sur les écrans principaux.",
+      "ja": "• 予定からシフトを始めても無給の休憩時間が引き継がれます。日付をまたぐシフトは、ウィジェットやApple Watchでも開始日に集計されます。\n• 時間の単位は言語に合わせ、収入目標とボーナスは設定した通貨で表示されます。退勤時にチップ入力を求めなくなりました。\n• Apple Watchの画面がiPhone版に近づき、日本語と韓国語が加わりました。主要画面でのVoiceOver対応も改善しました。",
+      "ko": "• 예정된 근무를 시작할 때 무급 휴게 시간이 유지됩니다. 자정을 넘긴 근무는 위젯과 Apple Watch에서도 시작일에 집계됩니다.\n• 시간 단위는 언어에 맞춰 표시되며 수입 목표와 보너스에는 설정한 통화가 적용됩니다. 퇴근 시 팁 입력을 요청하지 않습니다.\n• Apple Watch 앱을 iPhone과 더 비슷하게 정리하고 일본어와 한국어를 추가했습니다. 주요 화면의 VoiceOver 지원도 개선했습니다.",
+      "es": "• Los turnos programados conservan las pausas no pagadas. Los que cruzan la medianoche cuentan en la fecha de inicio, también en los widgets y el Apple Watch.\n• Las unidades de tiempo se adaptan al idioma; los objetivos de ingresos y las bonificaciones usan tu moneda. Al fichar la salida ya no se solicitan propinas.\n• El Apple Watch se parece más a la app del iPhone e incorpora japonés y coreano. Mejor asistencia de VoiceOver en las pantallas principales."
+    },
+    "html_url": "https://apps.apple.com/app/id6759029810"
+  },
+  {
+    "id": 160,
+    "name": "LifeMint 1.6.0",
+    "tag_name": "1.6.0",
+    "published_at": "2026-11-20T18:46:02Z",
+    "body": "• Home and My Pay show earnings not yet checked against a paycheck. Checking a paycheck uses one calendar for the start and end dates, with tips entered during the check.\n• The income screens have clearer formatting. Pay schedules, the payday countdown, and the payday widget were removed.\n• Improved large-text and Dark Mode layouts.",
+    "localized_bodies": {
+      "zh": "• 首页和「我的收入」可查看尚未与工资单核对的收入。核对时用同一日历选起止日期，并录入小费。\n• 收入界面更清晰。移除了发薪计划、发薪日倒计时和发薪日小组件。\n• 改善了大字号和深色模式的布局。",
+      "fr": "• L’accueil et la page Ma paie indiquent les gains qui n’ont pas encore été rapprochés. Choisissez les dates de début et de fin sur un seul calendrier et saisissez les pourboires pendant le rapprochement.\n• La présentation des revenus est plus claire. Le calendrier de paie, le compte à rebours et le widget du jour de paie ont été retirés.\n• La mise en page s’adapte mieux au texte agrandi et au mode sombre.",
+      "ja": "• ホームと給与画面で照合前の収入を確認できます。照合では一つのカレンダーで期間の開始日と終了日を選び、チップを入力します。\n• 収入画面の表記を見やすくしました。給与スケジュール、給料日までのカウントダウン、給料日ウィジェットを廃止しました。\n• 大きな文字とダークモードでのレイアウトを改善しました。",
+      "ko": "• 홈과 내 급여에서 아직 급여 명세서와 대조하지 않은 수입을 볼 수 있습니다. 한 캘린더에서 기간을 선택하고 대조 중에 팁을 입력하세요.\n• 수입 화면의 형식을 정리했습니다. 급여 일정, 급여일 카운트다운, 급여일 위젯을 제거했습니다.\n• 큰 글자와 다크 모드 레이아웃을 개선했습니다.",
+      "es": "• Inicio y Mi paga muestran los ingresos aún sin conciliar. Al revisar una nómina, elige el inicio y el fin en un único calendario e introduce las propinas.\n• Las pantallas de ingresos son más claras. Se eliminaron el calendario de pagos, la cuenta atrás y el widget del día de cobro.\n• Mejoras de diseño con texto grande y en modo oscuro."
+    },
+    "html_url": "https://apps.apple.com/app/id6759029810"
+  },
+  {
+    "id": 150,
+    "name": "LifeMint 1.5.0",
+    "tag_name": "1.5.0",
+    "published_at": "2026-11-20T00:04:54Z",
+    "body": "• Start, time or add a shift from Home. Timed shifts show a planned clock-out time and estimated pay.\n• My Pay brings wages, shifts, tips and forecasts together. Compare base pay and hourly rates with and without tips when reconciling a paycheck.\n• Records make it easier to explore your week and open weekly or monthly reviews.",
+    "localized_bodies": {
+      "zh": "• 从首页开始计时、上下班打卡或补录班次。计时班次会显示预计下班时间和预计收入。\n• 「我的收入」汇总工资、班次、小费和收入预测。核对工资单时可对比基本时薪和含或不含小费的时薪。\n• 在记录页更容易查看本周详情，也能打开周回顾或月回顾。",
+      "fr": "• Pointez, minutez ou ajoutez un quart directement depuis l’accueil. Les quarts minutés affichent l’heure de fin prévue et le salaire estimé.\n• Ma paie regroupe salaires, quarts, pourboires et prévisions. Lors du rapprochement, comparez le taux de base et les taux horaires avec ou sans pourboires.\n• L’historique facilite la consultation de la semaine et l’ouverture des bilans hebdomadaires et mensuels.",
+      "ja": "• ホームから出勤、タイマー付きシフトの開始、過去のシフトの追加ができます。タイマーには予定の退勤時刻と見込み給与を表示します。\n• 給与画面に賃金、シフト、チップ、予測がまとまりました。給与明細の照合時に基本時給やチップ込み・なしの時給を比較できます。\n• 記録から週の詳細や週次・月次の振り返りを開きやすくなりました。",
+      "ko": "• 홈에서 출근을 기록하거나 근무 타이머를 시작하거나 지난 근무를 추가할 수 있습니다. 타이머에는 예정 퇴근 시각과 예상 급여가 표시됩니다.\n• 내 급여에서 임금, 근무, 팁, 예상 수입을 함께 볼 수 있습니다. 급여를 대조할 때 기본 시급과 팁 포함·미포함 시급을 비교할 수 있습니다.\n• 기록에서 주간 세부 내역과 주간·월간 리뷰를 쉽게 열 수 있습니다.",
+      "es": "• Ficha, cronometra o añade un turno desde Inicio. Los turnos cronometrados muestran la hora prevista de salida y el sueldo estimado.\n• Mi paga reúne salarios, turnos, propinas y previsiones. Al conciliar una nómina, compara la tarifa base y el sueldo por hora con y sin propinas.\n• Los registros facilitan explorar la semana y abrir los resúmenes semanales o mensuales."
+    },
+    "html_url": "https://apps.apple.com/app/id6759029810"
+  },
+  {
     "id": 148,
     "name": "LifeMint 1.4.8",
     "tag_name": "1.4.8",

@@ -23,7 +23,7 @@ export const fr: Dictionary = {
         noReleases: "Aucune version trouvée.",
         releases: "Versions",
         commits: "Commits",
-        viewOnGitHub: "Voir sur l'App Store",
+        viewOnAppStore: "Voir sur l'App Store",
     },
     hero: {
         badge: "Vivez votre vie, pas seulement votre minuteur",

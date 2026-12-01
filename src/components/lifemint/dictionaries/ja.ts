@@ -23,7 +23,7 @@ export const ja: Dictionary = {
         noReleases: "バージョンが見つかりません。",
         releases: "バージョン",
         commits: "コミット",
-        viewOnGitHub: "App Store で見る",
+        viewOnAppStore: "App Store で見る",
     },
     hero: {
         badge: "タイマーだけでなく、生活を整える",

@@ -33,8 +33,8 @@ export function supportUrl(lang: Locale) {
   return `/photoagent/support${lang === 'zh' ? '#zh' : ''}`;
 }
 
-export function pageUrl(lang: Locale) {
-  return `${PAGE_PATH}/${lang}`;
+export function pageUrl(lang: Locale, subpath = '') {
+  return `${PAGE_PATH}/${lang}${subpath}`;
 }
 
 export const HREFLANG: Record<Locale, string> = {
@@ -66,11 +66,11 @@ export const LANGUAGE_NAMES: Record<Locale, string> = {
 };
 
 /** Canonical + hreflang alternates for each language's page. */
-export function localeAlternates(lang: Locale) {
+export function localeAlternates(lang: Locale, subpath = '') {
   const languages: Record<string, string> = {};
-  for (const l of LOCALES) languages[HREFLANG[l]] = pageUrl(l);
-  languages['x-default'] = pageUrl('en');
-  return { canonical: pageUrl(lang), languages };
+  for (const l of LOCALES) languages[HREFLANG[l]] = pageUrl(l, subpath);
+  languages['x-default'] = pageUrl('en', subpath);
+  return { canonical: pageUrl(lang, subpath), languages };
 }
 
 export function ogLocale(lang: Locale) {
