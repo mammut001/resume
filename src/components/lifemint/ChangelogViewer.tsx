@@ -13,6 +13,7 @@ type Release = {
     tag_name: string;
     published_at: string;
     body: string;
+    localized_bodies?: Partial<Record<Locale, string>>;
     html_url: string;
 };
 
@@ -92,7 +93,7 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
                                                             </span>
                                                         </div>
                                                         <p className="text-sm text-[color:var(--lm-text-secondary)] whitespace-pre-wrap leading-relaxed">
-                                                            {release.body}
+                                                            {release.localized_bodies?.[lang] ?? release.body}
                                                         </p>
                                                     </>
                                                 ) : (
@@ -115,7 +116,7 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
                                             </div>
 
                                             <div className="flex flex-col items-start md:items-end gap-2 min-w-fit">
-                                                <time className="text-sm text-[color:var(--lm-text-tertiary)]">
+                                                <time dateTime={isRelease ? release.published_at : commit.commit.author.date} className="text-sm text-[color:var(--lm-text-tertiary)]">
                                                     {formatDate(isRelease ? release.published_at : commit.commit.author.date)}
                                                 </time>
                                                 <a
@@ -124,7 +125,7 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
                                                     rel="noopener noreferrer"
                                                     className="px-3 py-1 text-xs font-medium text-[color:var(--lm-text-secondary)] hover:text-[color:var(--lm-text-primary)] bg-[color:var(--lm-tint-5)] hover:bg-[color:var(--lm-tint-10)] rounded-lg transition-colors"
                                                 >
-                                                    {dict.viewOnGitHub}
+                                                    {dict.viewOnAppStore}
                                                 </a>
                                             </div>
                                         </div>

@@ -23,7 +23,7 @@ export const ko: Dictionary = {
         noReleases: "버전을 찾을 수 없습니다.",
         releases: "버전",
         commits: "커밋",
-        viewOnGitHub: "App Store에서 보기",
+        viewOnAppStore: "App Store에서 보기",
     },
     hero: {
         badge: "타이머만이 아니라 삶을 운영하세요",

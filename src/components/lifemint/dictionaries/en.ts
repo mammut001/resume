@@ -22,7 +22,7 @@ export type Dictionary = {
         noReleases: string;
         releases: string;
         commits: string;
-        viewOnGitHub: string;
+        viewOnAppStore: string;
     };
     hero: {
         badge: string;
@@ -221,7 +221,7 @@ export const en: Dictionary = {
         noReleases: "No releases found.",
         releases: "Releases",
         commits: "Commits",
-        viewOnGitHub: "View on App Store",
+        viewOnAppStore: "View on App Store",
     },
     hero: {
         badge: "Run your life, not just your timer",

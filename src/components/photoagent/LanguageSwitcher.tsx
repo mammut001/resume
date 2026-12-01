@@ -9,11 +9,13 @@ export default function LanguageSwitcher({
   label,
   placement = 'below',
   tone = 'page',
+  subpath = '',
 }: {
   current: Locale;
   label: string;
   placement?: 'below' | 'above';
   tone?: 'page' | 'dark';
+  subpath?: string;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -69,7 +71,7 @@ export default function LanguageSwitcher({
           {LOCALES.map((l) => (
             <li key={l}>
               <Link
-                href={pageUrl(l)}
+                href={pageUrl(l, subpath)}
                 hrefLang={l === 'zh' ? 'zh-CN' : l}
                 lang={l === 'zh' ? 'zh-CN' : l}
                 aria-current={l === current ? 'page' : undefined}

@@ -23,7 +23,7 @@ export const zh: Dictionary = {
         noReleases: "未找到版本。",
         releases: "版本",
         commits: "提交",
-        viewOnGitHub: "在 App Store 查看",
+        viewOnAppStore: "在 App Store 查看",
     },
     hero: {
         badge: "经营生活，而不只是计时",
