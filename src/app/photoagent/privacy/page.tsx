@@ -9,7 +9,7 @@ import {
 } from "@/components/app-docs";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const EFFECTIVE_DATE = "2026-11-25";
+const EFFECTIVE_DATE = "2026-12-07";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Privacy Policy",
@@ -39,10 +39,11 @@ export default function PhotoAgentPrivacyPage() {
               items={[
                 "应用在获得你的授权后，在设备本地读取照片。",
                 "缩略图生成与照片分析均在设备本地运行（使用 Apple Vision，以及在受支持设备上使用 Apple Intelligence 本地模型）。",
-                "“画面理解”使用 SigLIP 图像模型（约 172 MB）。该模型以 Apple 托管资源包（Background Assets）的形式从 Apple 的服务器下载，下载过程不包含你的任何照片。照片的图像向量在设备上生成，并且只保存在设备上。",
+                "“画面理解”和可选的“精准描述”使用在设备上运行的图像和文字模型。这些模型以 Apple 托管资源包（Background Assets）的形式从 Apple 的服务器下载，下载过程不包含你的任何照片或文字。照片的图像向量在设备上生成，并且只保存在设备上。",
                 "为了能按照片描述搜索，PhotoAgent 可能会一次性下载 Apple 的英文或中文本机语言模型。下载来自 Apple，不包含你的任何照片或文字。",
                 "只有开启了 Apple Intelligence 的 iPhone 才会生成照片描述；可在“设置”中关闭，关闭后会删除这些描述。",
                 "照片内容、缩略图和分析结果绝不会上传。",
+                "主屏幕小组件（例如“回忆”）要显示的照片缩略图，保存在本机上只有 PhotoAgent 和它的小组件能读取的共享存储里，同样不会上传。",
                 "分析结果（如“截图”或“猫”等标签、简短描述和搜索向量）仅保存在设备上的应用本地存储中。你可以在“设置”中删除这些数据，卸载应用时它们也会被一并移除。",
               ]}
             />
@@ -132,10 +133,11 @@ export default function PhotoAgentPrivacyPage() {
           items={[
             "Photos are read on your device with your permission.",
             "Thumbnails and analysis run on your device using Apple Vision and, where available, Apple Intelligence's on-device model.",
-            '"Image understanding" uses the SigLIP image model (about 172 MB). It is downloaded from Apple\'s servers as an Apple-hosted asset pack (Background Assets), and the download carries none of your photos. Image embeddings of your photos are made and stored only on your device.',
+            '"Image understanding" and the optional "Precise descriptions" use image and text models that run on your device. They are downloaded from Apple\'s servers as Apple-hosted asset packs (Background Assets), and the download carries none of your photos or text. Image embeddings of your photos are made and stored only on your device.',
             "To make photo descriptions searchable, PhotoAgent may download Apple's on-device language model for English or Chinese once. The download comes from Apple and carries none of your photos or text.",
             "Photo descriptions are written only on iPhones with Apple Intelligence turned on, and can be turned off in Settings, which deletes them.",
             "Photo content, thumbnails and analysis results are never uploaded.",
+            "Thumbnails shown by Home Screen widgets, such as Memories, are kept on your device in storage that only PhotoAgent and its widgets can read, and are never uploaded.",
             'Analysis results (labels such as "screenshot" or "cat", short descriptions, and search vectors) are stored only in the app\'s own storage on your device. You can delete them in Settings, and they are removed when the app is deleted.',
           ]}
         />
