@@ -6,7 +6,7 @@ import AppStoreButton from '@/components/photoagent/AppStoreButton';
 import HtmlLang from '@/components/photoagent/HtmlLang';
 import LanguageSwitcher from '@/components/photoagent/LanguageSwitcher';
 import ThemeToggle from '@/components/photoagent/ThemeToggle';
-import { changelog, initialReleaseDate, latestReleaseDate, latestVersion } from '@/components/photoagent/changelog';
+import { changelog, initialReleaseDate, releases } from '@/components/photoagent/changelog';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
 import { HREFLANG, LOCALES, OG_IMAGE, isLocale, localeAlternates, ogLocale, pageUrl } from '@/components/photoagent/site';
 
@@ -71,15 +71,23 @@ export default async function PhotoAgentChangelogPage({ params }: { params: Para
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[color:var(--pa-title)]">{copy.title}</h1>
         <p className="mt-3 text-base text-[color:var(--pa-secondary)]">{copy.description}</p>
         <div className="mt-8 space-y-4">
-          <article className="pa-clay p-5 sm:p-7">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-2xl font-bold text-[color:var(--pa-title)]">{latestVersion}</h2>
-              <time dateTime={latestReleaseDate} className="text-sm text-[color:var(--pa-secondary)]">{dateFormatter.format(new Date(latestReleaseDate))}</time>
-            </div>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed">
-              {copy.updates.map((update) => <li key={update}>{update}</li>)}
-            </ul>
-          </article>
+          {releases.map((release) => (
+            <article key={release.version} className="pa-clay p-5 sm:p-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-2xl font-bold text-[color:var(--pa-title)]">{release.version}</h2>
+                {release.date ? (
+                  <time dateTime={release.date} className="text-sm text-[color:var(--pa-secondary)]">
+                    {dateFormatter.format(new Date(release.date))}
+                  </time>
+                ) : (
+                  <span className="text-sm font-semibold text-[color:var(--pa-accent-text)]">{copy.upcoming}</span>
+                )}
+              </div>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed">
+                {release.notes[lang].map((note) => <li key={note}>{note}</li>)}
+              </ul>
+            </article>
+          ))}
           <article className="pa-clay p-5 sm:p-7">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-2xl font-bold text-[color:var(--pa-title)]">1.0</h2>
