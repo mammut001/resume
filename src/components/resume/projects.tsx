@@ -1,6 +1,8 @@
 "use client"
 
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import AppleLogo from "@/components/photoagent/AppleLogo";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { RESUME_DATA } from "@/data/resume-data";
@@ -76,6 +78,17 @@ export const Projects = () => {
     return (
         <Section id="projects">
             <SectionHeading>{labels.projects}</SectionHeading>
+            <Link
+                href="/apps"
+                className="group -mt-2 mb-4 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline print:hidden"
+            >
+                <AppleLogo className="size-4 -translate-y-px" />
+                {labels.appsLink}
+                <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                />
+            </Link>
             <div className="space-y-4">{featured.map(renderProject)}</div>
             {additional.length > 0 ? (
                 <details className="mt-4 print:hidden">

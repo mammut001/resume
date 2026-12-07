@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useResumeLocale } from '@/data/resume-locale';
 import { hasTokenUsage } from '@/data/token-usage';
 import { ModeToggle } from '@/components/mode-toggle';
+import AppleLogo from '@/components/photoagent/AppleLogo';
 import { Button } from '@/components/ui/button';
 import { useLanguageStore, type Lang } from '@/store/useLanguageStore';
 import { Check, Languages } from 'lucide-react';
@@ -74,6 +75,13 @@ export const Header = () => {
                         </a>
                     ))}
                     <Link
+                        href="/apps"
+                        className="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    >
+                        <AppleLogo className="size-3.5 -translate-y-px" />
+                        {labels.apps}
+                    </Link>
+                    <Link
                         href="/posts"
                         className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
@@ -82,6 +90,13 @@ export const Header = () => {
                 </nav>
 
                 <div className="flex items-center gap-1">
+                    <Link
+                        href="/apps"
+                        className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
+                    >
+                        <AppleLogo className="size-3.5 -translate-y-px" />
+                        {labels.apps}
+                    </Link>
                     <Link
                         href="/posts"
                         className="rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
