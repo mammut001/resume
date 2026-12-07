@@ -74,6 +74,12 @@ export const Header = () => {
                         </a>
                     ))}
                     <Link
+                        href="/apps"
+                        className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    >
+                        {labels.apps}
+                    </Link>
+                    <Link
                         href="/posts"
                         className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
@@ -82,6 +88,12 @@ export const Header = () => {
                 </nav>
 
                 <div className="flex items-center gap-1">
+                    <Link
+                        href="/apps"
+                        className="rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
+                    >
+                        {labels.apps}
+                    </Link>
                     <Link
                         href="/posts"
                         className="rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
