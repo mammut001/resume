@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link";
+import AppleLogo from "@/components/photoagent/AppleLogo";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -81,6 +82,7 @@ export const Projects = () => {
                 href="/apps"
                 className="group -mt-2 mb-4 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline print:hidden"
             >
+                <AppleLogo className="size-4 -translate-y-px" />
                 {labels.appsLink}
                 <ArrowRight
                     aria-hidden="true"

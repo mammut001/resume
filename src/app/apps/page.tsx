@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { TextLink } from "@/components/app-docs";
+import AppleLogo from "@/components/photoagent/AppleLogo";
 import { RESUME_DATA } from "@/data/resume-data";
 
 export const metadata: Metadata = {
@@ -204,6 +205,7 @@ function AppCard({ app }: { app: ShowcaseApp }) {
       </ul>
 
       <p className="text-sm sm:text-base">
+        <AppleLogo className="mr-1 inline size-4 -translate-y-0.5" />
         <TextLink href={app.appStore}>App Store</TextLink>
         {" · "}
         <TextLink href={app.site}>Website · 介绍页</TextLink>
