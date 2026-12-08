@@ -7,14 +7,11 @@ export function ChangelogIntro() {
   const { t } = useLanguage();
 
   return (
-    <Section variant="hero-muted">
+    <Section variant="hero">
       <Container>
-        <h1 className="mb-4 text-4xl font-bold text-[var(--ps-text)] md:text-5xl">
-          {t.changelog.title}
-        </h1>
-        <p className="max-w-2xl text-lg text-[var(--ps-muted)]">
-          {t.changelog.subtitle}
-        </p>
+        <p className="ps-label mb-4">{t.nav.changelog}</p>
+        <h1 className="ps-h1 mb-5">{t.changelog.title}</h1>
+        <p className="ps-lead">{t.changelog.subtitle}</p>
       </Container>
     </Section>
   );

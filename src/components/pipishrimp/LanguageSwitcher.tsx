@@ -10,14 +10,12 @@ import {
 import { useLanguage } from "@/components/pipishrimp/LanguageContext";
 import { Language } from "@/components/pipishrimp/translations";
 
-const languages: { code: Language; name: string; flag: string }[] = [
-  // EN and FR use 🇨🇦 because the project and primary author are
-  // Canadian. Other languages use their country's flag.
-  { code: "en", name: "English", flag: "🇨🇦" },
-  { code: "fr", name: "Français", flag: "🇨🇦" },
-  { code: "zh", name: "中文", flag: "🇨🇳" },
-  { code: "ko", name: "한국어", flag: "🇰🇷" },
-  { code: "vi", name: "Tiếng Việt", flag: "🇻🇳" },
+const languages: { code: Language; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "fr", name: "Français" },
+  { code: "zh", name: "中文" },
+  { code: "ko", name: "한국어" },
+  { code: "vi", name: "Tiếng Việt" },
 ];
 
 interface LanguageSwitcherProps {
@@ -177,36 +175,28 @@ export function LanguageSwitcher({
         aria-haspopup="menu"
         aria-expanded={open}
         className={[
-          "inline-flex items-center gap-1.5 rounded-lg border transition-colors",
-          compact ? "h-9 px-2 text-sm" : "h-9 px-3 text-sm",
+          "inline-flex h-8 items-center gap-1.5 rounded border px-2 text-sm transition-colors",
           open
-            ? "border-[var(--ps-border)] bg-[var(--ps-surface)] text-[var(--ps-text)]"
-            : "border-transparent text-[var(--ps-muted)] hover:border-[var(--ps-border)] hover:bg-[var(--ps-surface)] hover:text-[var(--ps-text)]",
+            ? "border-[var(--ps-border-strong)] text-[var(--ps-text)]"
+            : "border-transparent text-[var(--ps-muted)] hover:border-[var(--ps-border)] hover:text-[var(--ps-text)]",
         ].join(" ")}
       >
-        <span className="text-base leading-none" aria-hidden="true">
-          {current?.flag}
-        </span>
+        <span className="uppercase">{current?.code}</span>
         {!compact && (
-          <span className="font-medium text-[var(--ps-text)]">
+          <span className="hidden text-[var(--ps-dim)] sm:inline">
             {current?.name}
           </span>
         )}
         <svg
-          width={14}
-          height={14}
+          width={12}
+          height={12}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
           aria-hidden="true"
           className={`transition-transform ${open ? "rotate-180" : "rotate-0"}`}
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
 
@@ -214,7 +204,7 @@ export function LanguageSwitcher({
         <div
           role="menu"
           aria-label="Language options"
-          className="absolute right-0 z-50 mt-1.5 min-w-[160px] overflow-hidden rounded-xl border border-[var(--ps-border)] bg-white shadow-lg"
+          className="absolute right-0 z-50 mt-1.5 min-w-[180px] overflow-hidden rounded-md border border-[var(--ps-border-strong)] bg-[var(--ps-surface)]"
         >
           {languages.map((lang, idx) => {
             const selected = language === lang.code;
@@ -232,15 +222,13 @@ export function LanguageSwitcher({
                 onKeyDown={(e) => onListKey(e, idx)}
                 onFocus={() => setActiveIndex(idx)}
                 className={[
-                  "flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm transition-colors focus-visible:bg-[var(--ps-surface)] focus-visible:outline-none",
+                  "flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition-colors focus-visible:bg-[var(--ps-raised)] focus-visible:outline-none",
                   selected
-                    ? "bg-[var(--ps-accent)]/10 font-semibold text-[var(--ps-accent)]"
-                    : "text-[var(--ps-text)] hover:bg-[var(--ps-surface)]",
+                    ? "text-[var(--ps-accent)]"
+                    : "text-[var(--ps-text)] hover:bg-[var(--ps-raised)]",
                 ].join(" ")}
               >
-                <span className="text-base" aria-hidden="true">
-                  {lang.flag}
-                </span>
+                <span className="w-6 uppercase text-[var(--ps-dim)]">{lang.code}</span>
                 <span className="flex-1">{lang.name}</span>
                 {selected && (
                   <svg

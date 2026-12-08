@@ -18,46 +18,31 @@ export default async function NotFound() {
 
   return (
     <div className="ps-enter">
-      <Section variant="hero-muted">
+      <Section variant="hero">
         <Container>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--ps-accent)]">
-            404
-          </p>
-          <h1 className="mb-4 text-4xl font-bold text-[var(--ps-text)] md:text-5xl">
-            {t.title}
-          </h1>
-          <p className="max-w-2xl text-lg text-[var(--ps-muted)]">
-            {t.description}
-          </p>
+          <p className="ps-label mb-4">404</p>
+          <h1 className="ps-h1 mb-5">{t.title}</h1>
+          <p className="ps-lead">{t.description}</p>
         </Container>
       </Section>
 
-      <Section>
+      <Section className="pt-0">
         <Container>
           <div className="flex flex-wrap gap-3">
-            <Link
-              href={PAGE_PATH}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--ps-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--ps-accent-hover)]"
-            >
+            <Link href={PAGE_PATH} className="ps-btn ps-btn-primary">
               {t.goHome}
             </Link>
-            <Link
-              href={`${PAGE_PATH}/features`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--ps-border)] bg-[var(--ps-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ps-text)] transition-colors hover:border-[var(--ps-accent)] hover:text-[var(--ps-accent)]"
-            >
+            <Link href={`${PAGE_PATH}/features`} className="ps-btn">
               {t.seeFeatures}
             </Link>
-            <Link
-              href={`${PAGE_PATH}/changelog`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--ps-border)] bg-[var(--ps-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ps-text)] transition-colors hover:border-[var(--ps-accent)] hover:text-[var(--ps-accent)]"
-            >
+            <Link href={`${PAGE_PATH}/changelog`} className="ps-btn">
               {t.readChangelog}
             </Link>
             <a
               href={githubRepoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--ps-border)] bg-[var(--ps-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ps-text)] transition-colors hover:border-[var(--ps-accent)] hover:text-[var(--ps-accent)]"
+              className="ps-btn"
             >
               {t.openGithub} →
             </a>

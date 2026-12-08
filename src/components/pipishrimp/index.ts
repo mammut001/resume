@@ -3,5 +3,8 @@ export { Footer } from "./Footer";
 export { LanguageSwitcher } from "./LanguageSwitcher";
 export { Container } from "./Container";
 export { Section } from "./Section";
+export { SpecRows } from "./SpecRows";
+export { TerminalDemo } from "./TerminalDemo";
+export { CopyCommand } from "./CopyCommand";
 export { ChangelogList, ChangelogSkeleton } from "./ChangelogList";
 export { ArchitectureContent } from "./ArchitectureContent";

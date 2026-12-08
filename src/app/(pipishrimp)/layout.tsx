@@ -26,7 +26,8 @@ export const metadata: Metadata = {
     canonical: "/pipishrimp",
   },
   icons: {
-    icon: "/pipishrimp/shrimp-avatar-256.png",
+    icon: "/pipishrimp/shrimp-mark-256.png",
+    apple: "/pipishrimp/shrimp-mark-256.png",
   },
   openGraph: {
     type: "website",
@@ -37,17 +38,19 @@ export const metadata: Metadata = {
       "A local-first agent core with a terminal UI and a desktop client.",
     images: [
       {
-        url: "/pipishrimp/shrimp-avatar-256.png",
+        url: "/pipishrimp/og.png",
+        width: 1200,
+        height: 630,
         alt: "PipiShrimp",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "PipiShrimp",
     description:
       "A local-first agent core with a terminal UI and a desktop client.",
-    images: ["/pipishrimp/shrimp-avatar-256.png"],
+    images: ["/pipishrimp/og.png"],
   },
 };
 
