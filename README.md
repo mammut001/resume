@@ -9,6 +9,7 @@ This repository is the single maintained source for my public resume, portfolio 
 - Responsive portfolio site built with Next.js, React, TypeScript, Tailwind CSS, and shadcn/ui.
 - English, French, and Chinese content from one source file: [`src/data/resume-content.json`](src/data/resume-content.json).
 - Current flagship projects, published products, GitHub repositories, coursework, work experience, and research.
+- Product sites on the same deployment, including [PipiShrimp](https://cv.paytonpei.top/pipishrimp).
 - Print-friendly layouts and generated PDF resumes for all three languages.
 - Vercel Analytics and production deployment at [`cv.paytonpei.top`](https://cv.paytonpei.top/).
 

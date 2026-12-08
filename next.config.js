@@ -6,6 +6,17 @@ const nextConfig = {
   experimental: {
     // The app has several root layouts, so unmatched URLs need their own document.
     globalNotFound: true,
+    // `next dev` otherwise writes an AGENTS.md into the repo.
+    agentUpgrade: false,
+  },
+  agentRules: false,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
+      },
+    ],
   },
   async headers() {
     return [

@@ -375,27 +375,26 @@
     },
     {
       "index": 5,
-      "title": "pipi-shrimp-agent",
-      "title_fr": "Pipi Shrimp Agent",
-      "title_cn": "桌面 AI Agent（pipi-shrimp-agent）",
+      "title": "PipiShrimp",
+      "title_fr": "PipiShrimp",
+      "title_cn": "PipiShrimp（本地 Agent）",
       "status": 1,
       "techStack": [
         "Rust",
+        "CLI",
         "Tauri 2",
         "React",
         "TypeScript",
-        "SQLite",
-        "Tool Calling",
-        "CDP"
+        "SQLite"
       ],
-      "description": "Built a local-first desktop AI agent with Rust/Tauri, React/TypeScript and SQLite, integrating multiple LLM providers, structured tool calls and project memory. Implemented provider adapters, buffered SSE parsing and cancellation, plus CDP browser automation with failure recovery and context compression for long-running sessions.",
-      "description_fr": "Développement d'un agent IA de bureau local-first avec Rust/Tauri, React/TypeScript et SQLite : plusieurs fournisseurs LLM, appels d'outils structurés et mémoire par projet. Adaptateurs fournisseurs, analyse SSE tamponnée avec annulation, automatisation CDP avec reprise après échec et compression du contexte.",
-      "description_cn": "使用 Rust/Tauri、React/TypeScript 与 SQLite 构建本地优先桌面 AI Agent，集成多模型接入、结构化工具调用与项目记忆。实现供应商适配、SSE 缓冲解析与取消机制，并支持 CDP 浏览器自动化、失败恢复和长会话上下文压缩。",
+      "description": "Built a local-first agent whose Rust core (pipishrimp) serves both a terminal UI and a Tauri desktop client over one protocol. The core talks to several LLM providers, runs local tools, and keeps sessions in SQLite.",
+      "description_fr": "Agent local-first dont le cœur Rust (pipishrimp) sert à la fois un terminal et un client de bureau Tauri, sur un même protocole. Le cœur parle à plusieurs fournisseurs LLM, exécute des outils locaux et garde les sessions dans SQLite.",
+      "description_cn": "做了一个本地优先的 Agent：Rust 核心 pipishrimp 同时给终端界面和 Tauri 桌面客户端提供同一套协议。核心接入多个模型供应商，在本机执行工具，会话存在 SQLite。",
       "link": {
-        "label": "GitHub",
-        "label_fr": "GitHub",
-        "label_cn": "GitHub",
-        "href": "https://github.com/mammut001/pipi-shrimp-agent"
+        "label": "Product page",
+        "label_fr": "Page produit",
+        "label_cn": "产品页",
+        "href": "https://cv.paytonpei.top/pipishrimp"
       },
       "includeInPdf": false
     },

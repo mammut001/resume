@@ -15,6 +15,7 @@ import {
   LOCALES as LIFEMINT_LOCALES,
   pageUrl as lifemintPageUrl,
 } from "@/components/lifemint/site";
+import { PAGE_PATH as PIPISHRIMP_PATH } from "@/components/pipishrimp/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPosts();
@@ -170,6 +171,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    ...["", "/about", "/features", "/architecture", "/changelog"].map((subpath) => ({
+      url: `${baseUrl}${PIPISHRIMP_PATH}${subpath}`,
+      lastModified: new Date("2026-12-08"),
+      changeFrequency: "monthly" as const,
+      priority: subpath === "" ? 0.7 : 0.5,
+    })),
     ...dogetherEntries,
     {
       url: `${baseUrl}/dogether/privacy`,
