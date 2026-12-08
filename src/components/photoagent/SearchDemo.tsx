@@ -42,7 +42,7 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
   const [lit, setLit] = useState<number[]>(matchIndices('cats'));
   const [showsFound, setShowsFound] = useState(true);
   const [playing, setPlaying] = useState(false);
-  const [year, setYear] = useState(() => new Date().getFullYear() - 1);
+  const [year] = useState(() => new Date().getFullYear() - 1);
   const timers = useRef<number[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
   const started = useRef(false);
@@ -92,7 +92,6 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
   );
 
   useEffect(() => {
-    setYear(new Date().getFullYear() - 1);
     const el = sectionRef.current;
     if (!el || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
@@ -120,11 +119,11 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
     <section ref={sectionRef} id="search" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <Reveal>
-          <p className="text-sm font-semibold tracking-wide uppercase text-[color:var(--pa-accent-text)] mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-[color:var(--pa-title)] mb-4 text-balance">
+          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
+          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
             {dict.title}
           </h2>
-          <p className="text-base sm:text-lg text-[color:var(--pa-secondary)] leading-relaxed max-w-lg mb-8">{dict.description}</p>
+          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-lg mb-8">{dict.description}</p>
           <div role="group" aria-label={dict.examplesLabel} className="flex flex-wrap gap-2.5">
             {EXAMPLES.map((id) => (
               <button
@@ -138,7 +137,7 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
               </button>
             ))}
           </div>
-          <p className="text-sm text-[color:var(--pa-secondary)] mt-6">{dict.note}</p>
+          <p className="text-sm text-(--pa-secondary) mt-6">{dict.note}</p>
         </Reveal>
 
         <Reveal delay={120} className="flex justify-center">
@@ -146,19 +145,19 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
             <div className="px-4 pt-8 pb-5 min-h-[460px] flex flex-col">
               <div className="flex items-center gap-3 mb-5">
                 <PhotoBuddy className="w-11 h-11" />
-                <span className="text-lg font-bold text-[color:var(--pa-title)]">PhotoAgent</span>
+                <span className="text-lg font-bold text-(--pa-title)">PhotoAgent</span>
               </div>
               <div className="pa-clay p-3.5">
                 <div
-                  className="flex items-center gap-2 rounded-2xl px-3 py-2.5 min-h-[46px] text-[15px] text-[color:var(--pa-title)]"
+                  className="flex items-center gap-2 rounded-2xl px-3 py-2.5 min-h-[46px] text-[15px] text-(--pa-title)"
                   style={{ background: 'var(--pa-page)' }}
                 >
-                  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 text-[color:var(--pa-secondary)]" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 text-(--pa-secondary)" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
                     <circle cx="10.5" cy="10.5" r="6" />
                     <path d="M15 15 L20 20" strokeLinecap="round" />
                   </svg>
                   <span className="sr-only">{dict.fieldLabel}: </span>
-                  <span className="min-w-0 break-words">{typed}</span>
+                  <span className="min-w-0 wrap-break-word">{typed}</span>
                   {playing && <span className="pa-caret" aria-hidden="true" />}
                 </div>
                 <div className="grid grid-cols-4 gap-1.5 mt-3" aria-hidden="true">
@@ -177,7 +176,7 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
                     );
                   })}
                 </div>
-                <p className="text-[13px] font-semibold text-[color:var(--pa-accent-text)] mt-3 min-h-[20px]" aria-live="polite" aria-atomic="true">
+                <p className="text-[13px] font-semibold text-(--pa-accent-text) mt-3 min-h-[20px]" aria-live="polite" aria-atomic="true">
                   {showsFound ? <span suppressHydrationWarning>{found}</span> : ''}
                 </p>
               </div>
@@ -185,7 +184,7 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
                 {fill(dict.demoLabel, { request: current.request, found })}
               </p>
               <div className="mt-auto pt-6 flex justify-center">
-                <button type="button" className="pa-btn-secondary !min-h-[44px] !py-2.5" onClick={() => play(example)}>
+                <button type="button" className="pa-btn-secondary min-h-[44px]! py-2.5!" onClick={() => play(example)}>
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
                     <path d="M4 12 A8 8 0 1 0 7 5.8 M4 4 L4 9 L9 9" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

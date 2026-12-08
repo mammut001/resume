@@ -28,6 +28,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
   const startTimeRef = useRef(0);
   const accruedRef = useRef(30);
   const rafRef = useRef(0);
+  const tabListRef = useRef<HTMLDivElement>(null);
   const accent = ACCENT[domain as DomainId];
 
   const formatTime = (seconds: number) => {
@@ -37,60 +38,52 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
-  const stopTimer = useCallback(() => {
+  const applyIdleState = useCallback((mode: TimerMode) => {
     cancelAnimationFrame(rafRef.current);
     startTimeRef.current = 0;
-    accruedRef.current = timerMode === 'countdown' ? TOTAL : 0;
+    accruedRef.current = mode === 'countdown' ? TOTAL : 0;
     setPhase('idle');
-    setDisplay(timerMode === 'countdown' ? formatTime(TOTAL) : '00:00');
-    setProgress(timerMode === 'countdown' ? 1 : 0);
-  }, [timerMode]);
+    setDisplay(mode === 'countdown' ? formatTime(TOTAL) : '00:00');
+    setProgress(mode === 'countdown' ? 1 : 0);
+  }, []);
 
-  const tick = useCallback((timestamp: number) => {
-    if (!startTimeRef.current) startTimeRef.current = timestamp;
-    const elapsed = (timestamp - startTimeRef.current) / 1000;
+  useEffect(() => {
+    if (phase !== 'running') return;
+    startTimeRef.current = 0;
 
-    if (timerMode === 'countdown') {
-      const left = Math.max(0, accruedRef.current - elapsed);
-      setDisplay(formatTime(left));
-      setProgress(left / TOTAL);
-      if (left <= 0) {
-        setPhase('done');
-        setDisplay('00:00');
-        setProgress(0);
-        accruedRef.current = 0;
-        return;
+    const tick = (timestamp: number) => {
+      if (!startTimeRef.current) startTimeRef.current = timestamp;
+      const elapsed = (timestamp - startTimeRef.current) / 1000;
+
+      if (timerMode === 'countdown') {
+        const left = Math.max(0, accruedRef.current - elapsed);
+        setDisplay(formatTime(left));
+        setProgress(left / TOTAL);
+        if (left <= 0) {
+          setPhase('done');
+          setDisplay('00:00');
+          setProgress(0);
+          accruedRef.current = 0;
+          return;
+        }
+      } else {
+        const total = accruedRef.current + elapsed;
+        setDisplay(formatTime(total));
+        setProgress(Math.min(total / TOTAL, 1));
+        if (total >= TOTAL) {
+          setPhase('done');
+          setDisplay(formatTime(TOTAL));
+          setProgress(1);
+          accruedRef.current = TOTAL;
+          return;
+        }
       }
-    } else {
-      const total = accruedRef.current + elapsed;
-      setDisplay(formatTime(total));
-      setProgress(Math.min(total / TOTAL, 1));
-      if (total >= TOTAL) {
-        setPhase('done');
-        setDisplay(formatTime(TOTAL));
-        setProgress(1);
-        accruedRef.current = TOTAL;
-        return;
-      }
-    }
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
 
     rafRef.current = requestAnimationFrame(tick);
-  }, [timerMode]);
-
-  useEffect(() => {
-    if (phase === 'running') {
-      startTimeRef.current = 0;
-      rafRef.current = requestAnimationFrame(tick);
-    }
     return () => cancelAnimationFrame(rafRef.current);
-  }, [phase, tick]);
-
-  useEffect(() => {
-    if (phase === 'idle') {
-      accruedRef.current = timerMode === 'countdown' ? TOTAL : 0;
-      setDisplay(timerMode === 'countdown' ? formatTime(TOTAL) : '00:00');
-      setProgress(timerMode === 'countdown' ? 1 : 0);
-    }
   }, [phase, timerMode]);
 
   const start = () => {
@@ -117,19 +110,18 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
   };
 
   const reset = () => {
-    cancelAnimationFrame(rafRef.current);
-    setPhase('idle');
+    applyIdleState(timerMode);
   };
 
   const selectTimerMode = (mode: TimerMode) => {
     if (phase === 'running' || phase === 'paused') return;
     setTimerMode(mode);
-    setPhase('idle');
+    applyIdleState(mode);
   };
 
   const selectDomain = (next: DemoDomain) => {
     if (next === domain) return;
-    if (phase === 'running' || phase === 'paused') stopTimer();
+    if (phase === 'running' || phase === 'paused') applyIdleState(timerMode);
     setDomain(next);
   };
 
@@ -141,24 +133,49 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
   const category = dict.spendCategories[spendIndex];
   const domains: DemoDomain[] = ['focus', 'spend', 'move'];
 
+  const handleTabKeyDown = (e: React.KeyboardEvent) => {
+    const currentIdx = domains.indexOf(domain);
+    let newIdx = currentIdx;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      newIdx = (currentIdx + 1) % domains.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      newIdx = (currentIdx - 1 + domains.length) % domains.length;
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      newIdx = 0;
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      newIdx = domains.length - 1;
+    }
+    if (newIdx !== currentIdx) {
+      selectDomain(domains[newIdx]);
+      const btn = tabListRef.current?.querySelectorAll('[role="tab"]')[newIdx] as HTMLButtonElement;
+      btn?.focus();
+    }
+  };
+
   return (
     <Reveal>
       <section id="interactive-demo" className="py-20 md:py-28 px-6 scroll-mt-20" style={{ background: 'var(--lm-brand-softer)' }}>
         <div className="max-w-[1280px] mx-auto">
           <div className="text-center mb-10">
-            <p className="text-sm font-medium text-[color:var(--lm-brand-dark-text)] mb-2">{dict.eyebrow}</p>
-            <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.1] tracking-tight text-[color:var(--lm-text-primary)] mb-3">
+            <p className="text-sm font-medium text-(--lm-brand-dark-text) mb-2">{dict.eyebrow}</p>
+            <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.1] tracking-tight text-(--lm-text-primary) mb-3">
               {dict.title}
             </h2>
-            <p className="text-base text-[color:var(--lm-text-secondary)] max-w-lg mx-auto">
+            <p className="text-base text-(--lm-text-secondary) max-w-lg mx-auto">
               {dict.description}
             </p>
           </div>
 
           <div
-            className="flex gap-1 p-1 rounded-2xl bg-[color:var(--lm-tint-4)] max-w-lg mx-auto mb-8"
+            className="flex gap-1 p-1 rounded-2xl bg-(--lm-tint-4) max-w-lg mx-auto mb-8"
             role="tablist"
             aria-label={dict.title}
+            ref={tabListRef}
+            onKeyDown={handleTabKeyDown}
           >
             {domains.map((id) => {
               const selected = domain === id;
@@ -167,7 +184,10 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                 <button
                   key={id}
                   role="tab"
+                  id={`timer-tab-${id}`}
                   aria-selected={selected}
+                  aria-controls={`timer-panel-${id}`}
+                  tabIndex={selected ? 0 : -1}
                   onClick={() => selectDomain(id)}
                   className="flex-1 px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors"
                   style={{
@@ -181,9 +201,14 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
             })}
           </div>
 
-          <div className="max-w-[360px] mx-auto bg-[color:var(--lm-surface)] rounded-2xl border border-[color:var(--lm-border)] p-8">
+          <div
+            id={`timer-panel-${domain}`}
+            role="tabpanel"
+            aria-labelledby={`timer-tab-${domain}`}
+            className="max-w-[360px] mx-auto bg-(--lm-surface) rounded-2xl border border-(--lm-border) p-8"
+          >
             <div className="relative w-40 h-40 mx-auto mb-5">
-              <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <svg aria-hidden="true" className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="52" fill="none" strokeWidth="6" style={{ stroke: 'var(--lm-ring-track)' }} />
                 <circle
                   cx="60" cy="60" r="52" fill="none"
@@ -196,10 +221,10 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 {domain === 'focus' && (
                   <>
-                    <span className="text-3xl font-semibold text-[color:var(--lm-text-primary)] tabular-nums" aria-live="polite" aria-atomic="true">
+                    <span className="text-3xl font-semibold text-(--lm-text-primary) tabular-nums">
                       {display}
                     </span>
-                    <span className="text-xs text-[color:var(--lm-text-tertiary)] mt-0.5">
+                    <span className="text-xs text-(--lm-text-tertiary) mt-0.5">
                       {focusMode === 'work' ? dict.work : dict.study}
                     </span>
                   </>
@@ -209,7 +234,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                     <span className="text-3xl font-semibold tabular-nums" style={{ color: accent.text }}>
                       {category.amount}
                     </span>
-                    <span className="text-xs text-[color:var(--lm-text-tertiary)] mt-0.5 px-3 text-center">
+                    <span className="text-xs text-(--lm-text-tertiary) mt-0.5 px-3 text-center">
                       {spendLogged ? category.cost : category.label}
                     </span>
                   </>
@@ -219,13 +244,13 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                     <span className="text-3xl font-semibold tabular-nums" style={{ color: accent.text }}>
                       {moveCount} / {TRAIN_TARGET}
                     </span>
-                    <span className="text-xs text-[color:var(--lm-text-tertiary)] mt-0.5">{dict.moveWeek}</span>
+                    <span className="text-xs text-(--lm-text-tertiary) mt-0.5">{dict.moveWeek}</span>
                   </>
                 )}
               </div>
             </div>
 
-            <p className="text-xs text-[color:var(--lm-text-secondary)] text-center mb-5 leading-relaxed">
+            <p className="text-xs text-(--lm-text-secondary) text-center mb-5 leading-relaxed">
               {domain === 'focus' && dict.focusHint}
               {domain === 'spend' && dict.spendHint}
               {domain === 'move' && dict.moveHint}
@@ -243,7 +268,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                   {phase === 'paused' && (
                     <>
                       <button onClick={resume} className="lm-btn-primary px-6 py-2.5 text-sm">{dict.resume}</button>
-                      <button onClick={reset} className="px-6 py-2.5 text-sm font-medium text-[color:var(--lm-text-secondary)] bg-[color:var(--lm-tint-5)] rounded-xl hover:bg-[color:var(--lm-tint-10)] transition-colors">{dict.reset}</button>
+                      <button onClick={reset} className="px-6 py-2.5 text-sm font-medium text-(--lm-text-secondary) bg-(--lm-tint-5) rounded-xl hover:bg-(--lm-tint-10) transition-colors">{dict.reset}</button>
                     </>
                   )}
                   {phase === 'done' && (
@@ -254,7 +279,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                   <button
                     onClick={() => selectTimerMode('countdown')}
                     disabled={isActive}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors disabled:opacity-50 ${timerMode === 'countdown' ? 'bg-[color:var(--lm-brand)] text-white' : 'bg-[color:var(--lm-tint-5)] text-[color:var(--lm-text-secondary)]'}`}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors disabled:opacity-50 ${timerMode === 'countdown' ? 'bg-(--lm-brand) text-white' : 'bg-(--lm-tint-5) text-(--lm-text-secondary)'}`}
                     aria-pressed={timerMode === 'countdown'}
                   >
                     {dict.countdown}
@@ -262,7 +287,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                   <button
                     onClick={() => selectTimerMode('countup')}
                     disabled={isActive}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors disabled:opacity-50 ${timerMode === 'countup' ? 'bg-[color:var(--lm-brand)] text-white' : 'bg-[color:var(--lm-tint-5)] text-[color:var(--lm-text-secondary)]'}`}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors disabled:opacity-50 ${timerMode === 'countup' ? 'bg-(--lm-brand) text-white' : 'bg-(--lm-tint-5) text-(--lm-text-secondary)'}`}
                     aria-pressed={timerMode === 'countup'}
                   >
                     {dict.countUp}
@@ -311,7 +336,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                   ) : (
                     <button
                       onClick={() => setSpendLogged(false)}
-                      className="px-6 py-2.5 text-sm font-medium text-[color:var(--lm-text-secondary)] bg-[color:var(--lm-tint-5)] rounded-xl hover:bg-[color:var(--lm-tint-10)] transition-colors"
+                      className="px-6 py-2.5 text-sm font-medium text-(--lm-text-secondary) bg-(--lm-tint-5) rounded-xl hover:bg-(--lm-tint-10) transition-colors"
                     >
                       {dict.reset}
                     </button>
@@ -344,7 +369,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
                   <div className="flex justify-center mt-3">
                     <button
                       onClick={() => setMoveCount(0)}
-                      className="px-6 py-2.5 text-sm font-medium text-[color:var(--lm-text-secondary)] bg-[color:var(--lm-tint-5)] rounded-xl hover:bg-[color:var(--lm-tint-10)] transition-colors"
+                      className="px-6 py-2.5 text-sm font-medium text-(--lm-text-secondary) bg-(--lm-tint-5) rounded-xl hover:bg-(--lm-tint-10) transition-colors"
                     >
                       {dict.reset}
                     </button>

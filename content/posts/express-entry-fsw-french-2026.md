@@ -3,7 +3,7 @@ title: 没有加拿大经验，法语可能是 Express Entry 最现实的那条�
 description: 用 IRCC 公开的抽签数据，看 FSW 申请人在 2026 年还能从哪里拿到邀请：全类别抽签已经停了两年半，法语类别拿走了四成邀请，分数线比 CEC 低一百多分。另附 FCIP 法语社区试点、法语工签、省提名、魁北克等全部法语路径，以及 CRS 算例和 TCF 分数对照。
 date: 2026-11-09
 lang: zh-CN
-cover: /posts/express-entry-fsw-french-2026/cover.png
+cover: /posts/express-entry-fsw-french-2026/cover.webp
 tags: [Express Entry, FSW, 法语, TCF Canada, 移民]
 ---
 
@@ -27,7 +27,7 @@ tags: [Express Entry, FSW, 法语, TCF Canada, 移民]
 
 ## 变化一：全类别抽签停了两年半
 
-![Express Entry 邀请按抽签类型的占比，2023 到 2026](/posts/express-entry-fsw-french-2026/ita-share.png)
+![Express Entry 邀请按抽签类型的占比，2023 到 2026](/posts/express-entry-fsw-french-2026/ita-share.webp)
 *图 1：每年的 ITA 按抽签类型的占比。粉色是所有项目都能参加的全类别抽签。*
 
 | 年份 | 全年 ITA | 全类别 | 法语类别 | CEC | 职业类别 | 省提名 |
@@ -51,7 +51,7 @@ tags: [Express Entry, FSW, 法语, TCF Canada, 移民]
 
 ## 变化二：法语类别的分数线比 CEC 低一百多分
 
-![法语类别和 CEC 的最低分走势，2024 年 7 月到 2026 年 10 月](/posts/express-entry-fsw-french-2026/cutoffs.png)
+![法语类别和 CEC 的最低分走势，2024 年 7 月到 2026 年 10 月](/posts/express-entry-fsw-french-2026/cutoffs.webp)
 *图 2：每个点是一次抽签的最低 CRS。橙色是 CEC，蓝色是法语类别。*
 
 | 2026 年（截至 10/28） | 抽签次数 | ITA | 最低分范围 | 平均最低分 |
@@ -119,7 +119,7 @@ IRCC 认可两种法语考试：TEF Canada 和 TCF Canada。下面是 TCF Canada
 
 Express Entry 的法语类别只是其中一条。下面是截至 2026 年 11 月，所有会因为你会法语而变得更容易的路径（魁北克单独说）。
 
-![每条法语路径的最低法语要求](/posts/express-entry-fsw-french-2026/paths.png)
+![每条法语路径的最低法语要求](/posts/express-entry-fsw-french-2026/paths.webp)
 *图 3：圆点是直接拿 PR 的路径，方块是先拿工签。越靠左，法语门槛越低。*
 
 | 路径 | 拿到的是 | 法语最低要求 | 关键条件 | 现状 |

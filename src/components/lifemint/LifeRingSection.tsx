@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import Reveal from './Reveal';
 import PhoneScreenshot from './DeviceFrame';
 import { screenshots } from './assets';
@@ -15,18 +15,45 @@ function domainShot(key: string): IPhoneShot {
 
 export default function LifeRingSection({ dict }: { dict: Dictionary['ring'] }) {
   const [active, setActive] = useState(0);
+  const tabListRef = useRef<HTMLDivElement>(null);
   const item = dict.items[active];
   const accent = DOMAIN_ACCENT[item.id as DomainId];
+  const itemCount = dict.items.length;
+
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      let newIdx = active;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        newIdx = (active + 1) % itemCount;
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        newIdx = (active - 1 + itemCount) % itemCount;
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        newIdx = 0;
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        newIdx = itemCount - 1;
+      }
+      if (newIdx !== active) {
+        setActive(newIdx);
+        const btn = tabListRef.current?.querySelectorAll('[role="tab"]')[newIdx] as HTMLButtonElement;
+        btn?.focus();
+      }
+    },
+    [active, itemCount],
+  );
 
   return (
-    <section id="pillars" className="py-20 md:py-28 px-6 scroll-mt-20 bg-[color:var(--lm-bg)]">
+    <section id="pillars" className="py-20 md:py-28 px-6 scroll-mt-20 bg-(--lm-bg)">
       <div className="max-w-[1280px] mx-auto">
         <Reveal>
           <div className="text-center mb-10 md:mb-12">
-            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-[color:var(--lm-text-primary)] mb-3">
+            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-(--lm-text-primary) mb-3">
               {dict.title}
             </h2>
-            <p className="text-base sm:text-lg text-[color:var(--lm-text-secondary)] max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-(--lm-text-secondary) max-w-2xl mx-auto">
               {dict.subtitle}
             </p>
           </div>
@@ -34,11 +61,13 @@ export default function LifeRingSection({ dict }: { dict: Dictionary['ring'] }) 
 
         <Reveal delay={80}>
           <div
-            className="sticky top-16 z-20 -mx-2 mb-8 md:mb-10 px-2 py-2 bg-[color:var(--lm-bg-90)] backdrop-blur-md"
+            className="sticky top-16 z-20 -mx-2 mb-8 md:mb-10 px-2 py-2 bg-(--lm-bg-90) backdrop-blur-md"
             role="tablist"
             aria-label={dict.title}
+            ref={tabListRef}
+            onKeyDown={handleKeyDown}
           >
-            <div className="flex gap-1 p-1 rounded-2xl bg-[color:var(--lm-tint-4)] max-w-xl mx-auto">
+            <div className="flex gap-1 p-1 rounded-2xl bg-(--lm-tint-4) max-w-xl mx-auto">
               {dict.items.map((domain, i) => {
                 const selected = active === i;
                 const color = DOMAIN_ACCENT[domain.id];
@@ -49,6 +78,7 @@ export default function LifeRingSection({ dict }: { dict: Dictionary['ring'] }) 
                     id={`domain-tab-${domain.id}`}
                     aria-selected={selected}
                     aria-controls={`domain-panel-${domain.id}`}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(i)}
                     className="flex-1 px-2 sm:px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors"
                     style={{
@@ -78,17 +108,18 @@ export default function LifeRingSection({ dict }: { dict: Dictionary['ring'] }) 
             >
               {item.caption}
             </span>
-            <h3 className="text-[26px] sm:text-[32px] font-semibold leading-[1.1] text-[color:var(--lm-text-primary)] mb-3">
+            <h3 className="text-[26px] sm:text-[32px] font-semibold leading-[1.1] text-(--lm-text-primary) mb-3">
               {item.title}
             </h3>
-            <p className="text-base text-[color:var(--lm-text-secondary)] leading-relaxed mb-6 max-w-md">
+            <p className="text-base text-(--lm-text-secondary) leading-relaxed mb-6 max-w-md">
               {item.description}
             </p>
             <ul className="space-y-2.5">
               {item.points.map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-sm text-[color:var(--lm-text-secondary)]">
+                <li key={point} className="flex items-start gap-2.5 text-sm text-(--lm-text-secondary)">
                   <svg
-                    className="w-4 h-4 mt-0.5 flex-shrink-0"
+                    aria-hidden="true"
+                    className="w-4 h-4 mt-0.5 shrink-0"
                     style={{ color: accent.text }}
                     fill="none"
                     viewBox="0 0 24 24"
@@ -111,7 +142,7 @@ export default function LifeRingSection({ dict }: { dict: Dictionary['ring'] }) 
         </div>
 
         <Reveal delay={120}>
-          <p className="mt-10 md:mt-14 text-center text-sm text-[color:var(--lm-text-tertiary)] max-w-lg mx-auto">
+          <p className="mt-10 md:mt-14 text-center text-sm text-(--lm-text-tertiary) max-w-lg mx-auto">
             {dict.explainer}
           </p>
         </Reveal>

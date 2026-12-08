@@ -204,18 +204,18 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
   const dialogOpen = step === 'appConfirm' || step === 'systemConfirm';
 
   return (
-    <section id="cleanup" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16 bg-[var(--pa-sunken)]">
+    <section id="cleanup" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16 bg-(--pa-sunken)">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <Reveal className="lg:order-2">
-          <p className="text-sm font-semibold tracking-wide uppercase text-[color:var(--pa-accent-text)] mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-[color:var(--pa-title)] mb-4 text-balance">
+          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
+          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
             {dict.title}
           </h2>
-          <p className="text-base sm:text-lg text-[color:var(--pa-secondary)] leading-relaxed max-w-lg mb-6">{dict.description}</p>
+          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-lg mb-6">{dict.description}</p>
           <ul className="space-y-3 max-w-lg">
             {dict.points.map((p) => (
-              <li key={p} className="flex gap-3 text-[color:var(--pa-body)]">
-                <span className="mt-1 shrink-0 w-5 h-5 rounded-full grid place-items-center bg-[var(--pa-leaf-bg)] text-[color:var(--pa-leaf-fg)]" aria-hidden="true">
+              <li key={p} className="flex gap-3 text-(--pa-body)">
+                <span className="mt-1 shrink-0 w-5 h-5 rounded-full grid place-items-center bg-(--pa-leaf-bg) text-(--pa-leaf-fg)" aria-hidden="true">
                   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={3}>
                     <path d="M5 12.5 L10 17 L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -230,7 +230,7 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
           <PhoneFrame className="w-full max-w-[340px]">
             <div className="relative px-4 pt-8 pb-5 min-h-[430px] flex flex-col" onKeyDown={onKeyDown}>
               <div className="pa-clay p-3.5" aria-hidden={dialogOpen || undefined}>
-                <p className="text-sm font-semibold text-[color:var(--pa-title)] mb-3">{fill(dict.groupLabel, { n: KINDS.length })}</p>
+                <p className="text-sm font-semibold text-(--pa-title) mb-3">{fill(dict.groupLabel, { n: KINDS.length })}</p>
                 <div
                   className="grid grid-cols-4 gap-1.5 select-none"
                   style={{ touchAction: 'pan-y', WebkitUserSelect: 'none' }}
@@ -288,7 +288,7 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
                   <p
                     ref={statusRef}
                     tabIndex={-1}
-                    className="text-[13px] font-semibold text-[color:var(--pa-title)] outline-none"
+                    className="text-[13px] font-semibold text-(--pa-title) outline-hidden"
                     aria-live="polite"
                     aria-atomic="true"
                   >
@@ -307,7 +307,7 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
                   </button>
                 </div>
               </div>
-              <p className="text-[12.5px] text-[color:var(--pa-secondary)] text-center mt-4" aria-hidden={dialogOpen || undefined}>
+              <p className="text-[12.5px] text-(--pa-secondary) text-center mt-4" aria-hidden={dialogOpen || undefined}>
                 {dict.justDemo}
               </p>
 
@@ -320,17 +320,17 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
                   aria-describedby="cleanup-app-body"
                   className="absolute inset-x-2.5 bottom-2.5 z-10 pa-clay p-4 pa-sheet-in"
                 >
-                  <h3 id="cleanup-app-title" className="text-base font-bold text-[color:var(--pa-title)] mb-1">
+                  <h3 id="cleanup-app-title" className="text-base font-bold text-(--pa-title) mb-1">
                     {count === 1 && dict.appConfirmTitleOne ? dict.appConfirmTitleOne : fill(dict.appConfirmTitle, { n: count })}
                   </h3>
-                  <p id="cleanup-app-body" className="text-[13px] text-[color:var(--pa-secondary)] mb-3">
+                  <p id="cleanup-app-body" className="text-[13px] text-(--pa-secondary) mb-3">
                     {dict.appConfirmBody}
                   </p>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={cancel}
-                      className="flex-1 min-h-[44px] rounded-full text-sm font-semibold text-[color:var(--pa-title)]"
+                      className="flex-1 min-h-[44px] rounded-full text-sm font-semibold text-(--pa-title)"
                       style={{ background: 'var(--pa-card-border)' }}
                     >
                       {dict.cancel}

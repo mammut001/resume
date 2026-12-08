@@ -3,10 +3,23 @@ const fsp = require("node:fs/promises");
 const https = require("node:https");
 const os = require("node:os");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 
 const TYPST_VERSION = process.env.TYPST_VERSION || "0.14.0";
 const CACHE_ROOT = path.join(__dirname, "..", ".tools", "typst", TYPST_VERSION);
+const MAX_REDIRECTS = 5;
+
+// sha256 of the official release tarballs, so a tampered or truncated download
+// never reaches the extraction step.
+const ARCHIVE_SHA256 = {
+  "0.14.0": {
+    "aarch64-apple-darwin": "a957bfbb657b9f272c2a99dc07fe4f28cceaf6d866db5dcd53cdbcc9ee168db9",
+    "x86_64-apple-darwin": "97f1015fb786634b4c6f86f5947fab125253d4cc14089afa0d6d2e7eb2681f83",
+    "aarch64-unknown-linux-musl": "3ad461772773256021ff38a0db3acf85f3ecdb00b93606a32f8c5ae043f6c62b",
+    "x86_64-unknown-linux-musl": "99816d2982de08d2b091bac56b59b2faa523a10e1378ad3cdd68e35b8eb74b3d",
+  },
+};
 
 const targetMap = {
   darwin: {
@@ -20,11 +33,33 @@ const targetMap = {
 };
 
 const resolveSystemTypst = () => {
+  let binaryPath;
+
   try {
-    return execFileSync("which", ["typst"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    binaryPath = execFileSync("which", ["typst"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   } catch {
     return null;
   }
+
+  try {
+    const versionOutput = execFileSync(binaryPath, ["--version"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    const version = /^typst\s+(\S+)/.exec(versionOutput);
+
+    if (version && version[1] === TYPST_VERSION) {
+      return binaryPath;
+    }
+
+    process.stderr.write(
+      `Ignoring system Typst ${version ? version[1] : "with an unknown version"} at ${binaryPath}; using pinned ${TYPST_VERSION}.${os.EOL}`,
+    );
+  } catch {
+    // An unrunnable system binary must not shadow the pinned download.
+  }
+
+  return null;
 };
 
 const getTargetTriple = () => {
@@ -43,7 +78,7 @@ const getTargetTriple = () => {
   return targetTriple;
 };
 
-const downloadFile = async (url, destinationPath) => {
+const downloadFile = async (url, destinationPath, redirectsLeft = MAX_REDIRECTS) => {
   await new Promise((resolve, reject) => {
     const request = https.get(url, (response) => {
       if (
@@ -53,7 +88,22 @@ const downloadFile = async (url, destinationPath) => {
         response.headers.location
       ) {
         response.resume();
-        downloadFile(response.headers.location, destinationPath).then(resolve).catch(reject);
+
+        if (redirectsLeft <= 0) {
+          reject(new Error(`Too many redirects while downloading Typst from ${url}`));
+          return;
+        }
+
+        let redirectUrl;
+
+        try {
+          redirectUrl = new URL(response.headers.location, url).toString();
+        } catch {
+          reject(new Error(`Invalid redirect location while downloading Typst from ${url}: ${response.headers.location}`));
+          return;
+        }
+
+        downloadFile(redirectUrl, destinationPath, redirectsLeft - 1).then(resolve).catch(reject);
         return;
       }
 
@@ -103,6 +153,16 @@ const findTypstBinary = (directoryPath) => {
   return null;
 };
 
+const computeSha256 = async (filePath) => {
+  const hash = createHash("sha256");
+
+  for await (const chunk of fs.createReadStream(filePath)) {
+    hash.update(chunk);
+  }
+
+  return hash.digest("hex");
+};
+
 const ensureTypst = async () => {
   const systemTypst = resolveSystemTypst();
 
@@ -115,6 +175,11 @@ const ensureTypst = async () => {
   const archivePath = path.join(installRoot, `typst-${targetTriple}.tar.xz`);
   const extractRoot = path.join(installRoot, "extract");
   const binaryPath = path.join(installRoot, "typst");
+  const expectedSha256 = (ARCHIVE_SHA256[TYPST_VERSION] || {})[targetTriple];
+
+  if (!expectedSha256) {
+    throw new Error(`No pinned sha256 for Typst ${TYPST_VERSION} on ${targetTriple}`);
+  }
 
   if (fs.existsSync(binaryPath)) {
     return binaryPath;
@@ -125,6 +190,15 @@ const ensureTypst = async () => {
   if (!fs.existsSync(archivePath)) {
     const downloadUrl = `https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${targetTriple}.tar.xz`;
     await downloadFile(downloadUrl, archivePath);
+  }
+
+  const actualSha256 = await computeSha256(archivePath);
+
+  if (actualSha256 !== expectedSha256) {
+    await fsp.rm(archivePath, { force: true });
+    throw new Error(
+      `Checksum mismatch for ${path.basename(archivePath)}: expected ${expectedSha256}, received ${actualSha256}`,
+    );
   }
 
   await fsp.rm(extractRoot, { recursive: true, force: true });

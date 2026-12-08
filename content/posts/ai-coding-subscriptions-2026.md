@@ -3,7 +3,7 @@ title: 562 亿 Token 实测：2026 年主流 AI 编程订阅到底值不值？
 description: 用 5 个月 562 亿 tokens、按公开 API 折算 $13,437 的本地账单数据，逐家拆解 Claude Code、Google Antigravity、OpenAI Codex / Computer Use、Grok、StepFun Step 5、MiniMax、Cursor 等主流 AI 编程订阅的真实倍率、撞墙上限与各自短板（截至 2026 年 11 月）。
 date: 2026-11-23
 lang: zh-CN
-cover: /posts/ai-coding-subscriptions-2026/cover.png
+cover: /posts/ai-coding-subscriptions-2026/cover.webp
 tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 ---
 
@@ -26,7 +26,7 @@ tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 
 先看四大主力 Agent 从 2026 年 7 月到 11 月的每周走势。这四家合计占了我总 token 的 **95.6%** 和总 API 等价金额的 **98.6%**。
 
-![四大主力 Agent 每周 API 等价费用走势，2026-W27 至 W47](/posts/ai-coding-subscriptions-2026/weekly-cost.png)
+![四大主力 Agent 每周 API 等价费用走势，2026-W27 至 W47](/posts/ai-coding-subscriptions-2026/weekly-cost.webp)
 *图 1：Kanjo 记录的四大主力 Agent 单周 API 等价费用。W43 那条几乎垂直的跳升，就是 Claude 从 Pro 升级到 Max 5x 的分界线。*
 
 按月汇总更直观（注意 11 月本地账本只截至 11 月 21 日，共 21 天）：
@@ -42,7 +42,7 @@ tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 
 把实际订阅月费摆上来，就能算出这篇文章最核心的一张图——**每 $1 订阅费，到底换回了多少 API 等价用量**。
 
-![每 $1 订阅费换来多少 API 等价用量（倍数）](/posts/ai-coding-subscriptions-2026/value-multiplier.png)
+![每 $1 订阅费换来多少 API 等价用量（倍数）](/posts/ai-coding-subscriptions-2026/value-multiplier.webp)
 *图 2：各家按近期稳态月或实际账单周期折算的"每 $1 换回倍数"。Antigravity 同时标出了我的学生实付价与美区官方原价参照；StepFun 虚线部分是同额度国外版 $9.99/月 对应的倍数。*
 
 汇总成一张主对照表，方便直接对照自己的档位：
@@ -86,13 +86,13 @@ tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 
 11 月 18 日 Google 发布 Gemini 4 Neon，宣传里最响的一句是"19 项跑分里 16 项领先 Opus 5.5 和 GPT-6.2 Sol"。我翻了一圈 model card 和第三方评测，结论是：**纸面上略胜，实际体验互有输赢，"打赢 Opus 5.5"并不成立。**
 
-![Gemini 4 Neon 与 Claude Opus 5.5 主要跑分对比](/posts/ai-coding-subscriptions-2026/neon-vs-opus-benchmarks.png)
+![Gemini 4 Neon 与 Claude Opus 5.5 主要跑分对比](/posts/ai-coding-subscriptions-2026/neon-vs-opus-benchmarks.webp)
 *图 4：最贴近 Coding Agent 日常的 Terminal-Bench 4.1，Opus 5.5 仍以 65.8% 对 65.2% 小幅领先。Neon 在 SWE-sweep 上的大比分，很大一部分来自 Google 自家工具链，换成中立工具链后差距明显缩小。*
 
 - **跑分**：Artificial Analysis 智能指数 Neon（最高档）61、Opus 5.5（最高档）58，Neon 确实高一点，但两者前面还有 GPT-6.2 Astra 和 Claude Fable 5.2。"16 项领先"是 Google 自己报的数字，目前没有第三方完整复现。
 - **价格**：API 单价 Neon $3/$15，Opus 5.5 $4/$20，便宜约 25%。但 Neon 默认思考得很"长"，Flavio Copes 拿同一个短编码任务实测，Neon 用了约 49 秒、$0.091，Opus 只用了约 12 秒、$0.029。
 
-![Neon 与 Opus 5.5 的单价、单任务耗时与幻觉率](/posts/ai-coding-subscriptions-2026/neon-cost-reality.png)
+![Neon 与 Opus 5.5 的单价、单任务耗时与幻觉率](/posts/ai-coding-subscriptions-2026/neon-cost-reality.webp)
 *图 5：单价便宜不等于每个任务更便宜。幻觉率一栏没有 Opus 同口径数据，用同门的 Argon 做对照。*
 
 - **幻觉**：eesel.ai 测到 Neon 高思考档的幻觉率约 14%，比 Argon 的 4% 高出不少。它更敢答，答对的多，编的也多，这对要连续改几十个文件的 Agent 是实打实的风险。
@@ -103,7 +103,7 @@ tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 
 我手上有两个 Google 账号，Antigravity CLI（`agy`）又一次只能登录一个，所以我在 Kanjo 里做了一键切换。下面是它的界面：点开 Google AI 订阅那一行，下面会列出这周用过 Antigravity 的每个账号，以及各自的用量、额度和切换按钮。
 
-![Kanjo 菜单栏里的 Antigravity 账号列表与切换按钮（示例数据）](/posts/ai-coding-subscriptions-2026/kanjo-agy-accounts.png)
+![Kanjo 菜单栏里的 Antigravity 账号列表与切换按钮（示例数据）](/posts/ai-coding-subscriptions-2026/kanjo-agy-accounts.webp)
 *图 6：Kanjo 的 Antigravity 账号面板（示例数据）。当前账号标着 Current；其他保存过登录的账号可以直接点 Switch；还没保存登录的账号会提示先用 agy 登录一次。*
 
 **切换是怎么做的。** `agy` 把登录信息存在 macOS 钥匙串里，而且只有一个位置（服务名 `gemini`、账号名 `antigravity`），所有 agy 进程共用。Kanjo 在钥匙串里另外给每个账号存一份登录副本。点 Switch 时，Kanjo 会：
@@ -116,7 +116,7 @@ tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 
 **为什么切了过一会儿又变回去。** 这是我自己踩了好几次的坑，就算重新 `agy login` 也一样：
 
-![agy 进程把旧账号写回钥匙串的过程](/posts/ai-coding-subscriptions-2026/agy-writeback.png)
+![agy 进程把旧账号写回钥匙串的过程](/posts/ai-coding-subscriptions-2026/agy-writeback.webp)
 *图 7：agy 只在启动时读一次钥匙串，之后一直用内存里的 token。切换之前就在跑的 agy，下次刷新 token 时会把旧账号写回那个唯一的位置。*
 
 关键在于：钥匙串里的登录位置只有一个，但每个正在跑的 agy 进程手里都各自记着一份。你切换或重新登录，只是改了钥匙串，改不了那些已经在跑的进程。等它们的 access token 快过期，会用旧账号的 refresh token 换一个新 token，再顺手写回钥匙串，把你刚换上的账号盖掉。之后新开的 agy 读到的又是旧账号，看起来就像"自己变回去了"。因为 token 刷新要隔一段时间才发生，所以总是"过一会儿"才变。
@@ -127,7 +127,7 @@ tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 
 前面说 Antigravity 最适合给 Claude 当执行层，具体做法是我写给 Claude Code 的一个技能（skill），叫 `agy-supervisor`。规则一句话就能说完：**agy 写代码；Claude 写提示词、监工、验收、发布。** Claude 自己不改产品代码，连小修小补也让 agy 用 `agy -c` 接着改。
 
-![agy-supervisor 工作流：Claude 当总控，agy 当执行层](/posts/ai-coding-subscriptions-2026/agy-supervisor-flow.png)
+![agy-supervisor 工作流：Claude 当总控，agy 当执行层](/posts/ai-coding-subscriptions-2026/agy-supervisor-flow.webp)
 *图 8：上面一排是 Claude Code 里规划模型的活（我用 Opus 5.5），下面一排是 agy 的活。验收不合格就打回去让 agy 返工，合格才开 PR。*
 
 一次完整的流程是这样的：
@@ -186,7 +186,7 @@ npx degit mammut001/resume/skills/code-supervisor ~/.claude/skills/code-supervis
 - **数据**：我买的是之前的年费订阅（Premium / 原 SuperGrok，$300/年，折合 **$25/月**）。Kanjo 记录显示，8 月 $260、9 月 $323、10 月 $424、11 月前 21 天 $348，算下来也有 **13x – 17x** 的倍率。主力是 `grok-4.7`（1.59B / $841）和 `grok-4.6`（0.80B / $498）。
 - **为什么数据看着 17 倍，用起来却觉得"额度太少"？** 把单价和周吞吐摊开一看就懂了：
 
-![每 10 亿 Token 的 API 折算单价，以及 Grok CLI 连续 14 周的单周 Token 柱状图](/posts/ai-coding-subscriptions-2026/grok-ceiling.png)
+![每 10 亿 Token 的 API 折算单价，以及 Grok CLI 连续 14 周的单周 Token 柱状图](/posts/ai-coding-subscriptions-2026/grok-ceiling.webp)
 *图 3：左图是各家按全周期总费用除以总 Token 算出的折算单价；右图是 Grok CLI 从 W34 到 W47 连续 14 周的真实周吞吐量，均值 1.69 亿/周。*
 
 - **数据直接印证了撞墙感**：Grok 4.7 的公开 API 单价偏高（$2/M 输入、$6/M 输出，长上下文还加倍），导致 Grok CLI 每 10 亿 token 的折算单价高达 **$560**，是 Codex（$140/B）的 **4 倍**、Antigravity（$169/B）的 **3.3 倍**。再加上 xAI 现在把 Grok Chat、Grok CLI 和 Cursor 全部合并进 **The X Subscription** 的**共享周额度池**里，折算下来我连续 14 周每周只能跑出 **1.04 亿 – 2.43 亿 tokens（均值 1.69 亿/周）**——和我记忆里"一周就一两亿 token"完全吻合。对动辄几十万上下文的 Coding Agent 来说，1–2 亿 token 真不够烧两天。

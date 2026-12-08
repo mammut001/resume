@@ -24,7 +24,7 @@ export default function Footer({ dict, lang }: { dict: Dictionary['footer']; lan
             <p className="text-sm text-white/50 max-w-xs">{dict.description}</p>
           </div>
           <div>
-            <h2 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-3">{dict.product}</h2>
+            <h2 className="text-xs font-semibold text-white/60 uppercase tracking-wider mb-3">{dict.product}</h2>
             <ul className="space-y-2">
               <li><Link href={`${pageUrl(lang)}#pillars`} className={linkClass}>{dict.features}</Link></li>
               <li><Link href={`${pageUrl(lang)}#paycheck`} className={linkClass}>{dict.paycheck}</Link></li>
@@ -33,7 +33,7 @@ export default function Footer({ dict, lang }: { dict: Dictionary['footer']; lan
             </ul>
           </div>
           <div>
-            <h2 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-3">{dict.support}</h2>
+            <h2 className="text-xs font-semibold text-white/60 uppercase tracking-wider mb-3">{dict.support}</h2>
             <ul className="space-y-2">
               <li><a href={supportUrl(lang)} className={linkClass} data-link="support">{dict.supportPage}</a></li>
               <li><a href={privacyUrl(lang)} className={linkClass} data-link="privacy">{dict.privacyPolicy}</a></li>
@@ -49,8 +49,8 @@ export default function Footer({ dict, lang }: { dict: Dictionary['footer']; lan
           </div>
         </div>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-10 pt-6 border-t border-white/10">
-          <div className="text-xs text-white/30">{dict.copyright}</div>
-          <LanguageSwitcher current={lang} label={dict.language} />
+          <div className="text-xs text-white/70">{dict.copyright}</div>
+          <LanguageSwitcher current={lang} label={dict.language} tone="dark" />
         </div>
       </div>
     </footer>

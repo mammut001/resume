@@ -28,19 +28,19 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
-        scrolled || menuOpen ? 'backdrop-blur-md border-b border-[color:var(--pa-card-border)]' : ''
+        scrolled || menuOpen ? 'backdrop-blur-md border-b border-(--pa-card-border)' : ''
       }`}
       style={{ background: scrolled || menuOpen ? 'color-mix(in srgb, var(--pa-page) 88%, transparent)' : 'transparent' }}
     >
       <nav className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2" aria-label="PhotoAgent">
         <a href="#top" className="flex min-w-0 items-center gap-2.5 min-h-[44px]" aria-label={dict.home}>
           <Image src={ICON_SRC} alt="" width={32} height={32} className="w-8 h-8 shrink-0 rounded-[9px]" />
-          <span className="hidden min-[360px]:inline truncate text-base font-bold text-[color:var(--pa-title)]">PhotoAgent</span>
+          <span className="hidden min-[360px]:inline truncate text-base font-bold text-(--pa-title)">PhotoAgent</span>
         </a>
         <ul className="hidden md:flex items-center gap-1">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="px-3 py-2 rounded-full text-sm font-semibold text-[color:var(--pa-secondary)] hover:text-[color:var(--pa-title)]">
+              <a href={l.href} className="px-3 py-2 rounded-full text-sm font-semibold text-(--pa-secondary) hover:text-(--pa-title)">
                 {l.label}
               </a>
             </li>
@@ -58,7 +58,7 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
           </a>
           <button
             type="button"
-            className="md:hidden w-11 h-11 grid place-items-center rounded-full text-[color:var(--pa-title)]"
+            className="md:hidden w-11 h-11 grid place-items-center rounded-full text-(--pa-title)"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={dict.menu}
@@ -77,7 +77,7 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
               <a
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="block px-3 py-3 rounded-xl text-base font-semibold text-[color:var(--pa-title)] hover:bg-[color:var(--pa-coral-bg)]"
+                className="block px-3 py-3 rounded-xl text-base font-semibold text-(--pa-title) hover:bg-(--pa-coral-bg)"
               >
                 {l.label}
               </a>

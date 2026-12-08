@@ -24,17 +24,17 @@ export default function VoiceSection({ dict, initial }: { dict: Dictionary['voic
   const current = VOICE_LANGUAGES[index];
 
   return (
-    <section id="voice" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16 bg-[var(--pa-sunken)]">
+    <section id="voice" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16 bg-(--pa-sunken)">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <Reveal>
-          <p className="text-sm font-semibold tracking-wide uppercase text-[color:var(--pa-accent-text)] mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-[color:var(--pa-title)] mb-4 text-balance">
+          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
+          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
             {dict.title}
           </h2>
-          <p className="text-base sm:text-lg text-[color:var(--pa-secondary)] leading-relaxed max-w-lg mb-6">{dict.description}</p>
+          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-lg mb-6">{dict.description}</p>
           <ul className="space-y-3 max-w-lg">
             {dict.points.map((p) => (
-              <li key={p} className="flex gap-3 text-[color:var(--pa-body)]">
+              <li key={p} className="flex gap-3 text-(--pa-body)">
                 <span className="mt-2 shrink-0 w-1.5 h-1.5 rounded-full" style={{ background: 'var(--pa-accent)' }} aria-hidden="true" />
                 <span>{p}</span>
               </li>
@@ -50,16 +50,16 @@ export default function VoiceSection({ dict, initial }: { dict: Dictionary['voic
                 <Glyph name="mic" className="w-11 h-11" />
               </span>
             </div>
-            <p className="text-sm font-semibold text-[color:var(--pa-secondary)] mb-2">{dict.exampleLabel}</p>
+            <p className="text-sm font-semibold text-(--pa-secondary) mb-2">{dict.exampleLabel}</p>
             <p
               lang={current.lang}
               aria-live="polite"
-              className="rounded-2xl px-4 py-3 text-lg font-semibold min-h-[56px] mb-6 break-words"
+              className="rounded-2xl px-4 py-3 text-lg font-semibold min-h-[56px] mb-6 wrap-break-word"
               style={{ background: 'var(--pa-leaf-bg)', color: 'var(--pa-leaf-fg)' }}
             >
               “{current.example}”
             </p>
-            <p id="voice-languages" className="text-sm font-semibold text-[color:var(--pa-secondary)] mb-3">
+            <p id="voice-languages" className="text-sm font-semibold text-(--pa-secondary) mb-3">
               {dict.languagesLabel}
             </p>
             <div role="group" aria-labelledby="voice-languages" className="flex flex-wrap justify-center gap-2">
@@ -68,7 +68,7 @@ export default function VoiceSection({ dict, initial }: { dict: Dictionary['voic
                   key={l.code}
                   type="button"
                   lang={l.lang}
-                  className="pa-chip !text-[13px] !min-h-[36px] !px-3"
+                  className="pa-chip text-[13px]! min-h-[36px]! px-3!"
                   aria-pressed={i === index}
                   onClick={() => setIndex(i)}
                 >

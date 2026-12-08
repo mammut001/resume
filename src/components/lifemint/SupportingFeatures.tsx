@@ -68,29 +68,29 @@ const iconMap: Record<string, React.ReactNode> = {
 export default function SupportingFeatures({ dict }: { dict: Dictionary['supporting'] }) {
   return (
     <Reveal>
-      <section id="features" className="py-20 md:py-28 px-6 bg-[color:var(--lm-white)] scroll-mt-20">
+      <section id="features" className="py-20 md:py-28 px-6 bg-(--lm-white) scroll-mt-20">
         <div className="max-w-[1280px] mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.05] text-[color:var(--lm-text-primary)] mb-3">
+            <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.05] text-(--lm-text-primary) mb-3">
               {dict.title}
             </h2>
-            <p className="text-base text-[color:var(--lm-text-secondary)] max-w-xl mx-auto">
+            <p className="text-base text-(--lm-text-secondary) max-w-xl mx-auto">
               {dict.subtitle}
             </p>
           </div>
 
-          <div className="max-w-3xl mx-auto divide-y divide-[color:var(--lm-border)]">
+          <div className="max-w-3xl mx-auto divide-y divide-(--lm-border)">
             {dict.items.map((item: { icon: string; title: string; desc: string }, i: number) => (
               <div
                 key={i}
-                className="flex items-start gap-4 py-5 hover:bg-[color:var(--lm-brand-softer-50)] transition-colors rounded-lg px-3 -mx-3"
+                className="flex items-start gap-4 py-5 hover:bg-(--lm-brand-softer-50) transition-colors rounded-lg px-3 -mx-3"
               >
-                <div className="text-[color:var(--lm-brand-text)] mt-0.5 flex-shrink-0">
+                <div className="text-(--lm-brand-text) mt-0.5 shrink-0">
                   {iconMap[item.icon] || iconMap.records}
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-[color:var(--lm-text-primary)] mb-0.5">{item.title}</h3>
-                  <p className="text-sm text-[color:var(--lm-text-secondary)]">{item.desc}</p>
+                  <h3 className="text-sm font-semibold text-(--lm-text-primary) mb-0.5">{item.title}</h3>
+                  <p className="text-sm text-(--lm-text-secondary)">{item.desc}</p>
                 </div>
               </div>
             ))}

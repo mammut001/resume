@@ -53,13 +53,13 @@ export default function FeatureExplorer({ dict }: { dict: Dictionary['explorer']
 
   return (
     <Reveal>
-      <section className="py-20 md:py-28 px-6 bg-[color:var(--lm-bg-warm)]">
+      <section className="py-20 md:py-28 px-6 bg-(--lm-bg-warm)">
         <div className="max-w-[1280px] mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-[color:var(--lm-text-primary)] mb-3">
+            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-(--lm-text-primary) mb-3">
               {dict.title}
             </h2>
-            <p className="text-base sm:text-lg text-[color:var(--lm-text-secondary)] max-w-xl mx-auto">
+            <p className="text-base sm:text-lg text-(--lm-text-secondary) max-w-xl mx-auto">
               {dict.subtitle}
             </p>
           </div>
@@ -98,8 +98,8 @@ export default function FeatureExplorer({ dict }: { dict: Dictionary['explorer']
                     onClick={() => setActiveTab(i)}
                     className={`px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-colors ${
                       activeTab === i
-                        ? 'bg-[color:var(--lm-brand)] text-white'
-                        : 'text-[color:var(--lm-text-secondary)] hover:text-[color:var(--lm-text-primary)] hover:bg-[color:var(--lm-tint-5)]'
+                        ? 'bg-(--lm-brand) text-white'
+                        : 'text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-5)'
                     }`}
                   >
                     {tab.title}
@@ -118,8 +118,8 @@ export default function FeatureExplorer({ dict }: { dict: Dictionary['explorer']
                 >
                   {activeTab === i && (
                     <div>
-                      <h3 className="text-xl font-semibold text-[color:var(--lm-text-primary)] mb-2">{tab.title}</h3>
-                      <p className="text-sm sm:text-base text-[color:var(--lm-text-secondary)] leading-relaxed">{tab.desc}</p>
+                      <h3 className="text-xl font-semibold text-(--lm-text-primary) mb-2">{tab.title}</h3>
+                      <p className="text-sm sm:text-base text-(--lm-text-secondary) leading-relaxed">{tab.desc}</p>
                     </div>
                   )}
                 </div>

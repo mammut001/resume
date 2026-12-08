@@ -31,15 +31,15 @@ export default function Hero({
               alt=""
               width={64}
               height={64}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-[16px] shadow-[var(--pa-shadow-soft)]"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-[16px] shadow-(--pa-shadow-soft)"
             />
             <div>
-              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[color:var(--pa-title)]">PhotoAgent</p>
-              <p className="text-sm font-semibold text-[color:var(--pa-accent-text)]">{dict.badge}</p>
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-(--pa-title)">PhotoAgent</p>
+              <p className="text-sm font-semibold text-(--pa-accent-text)">{dict.badge}</p>
             </div>
           </div>
 
-          <h1 className="text-[40px] sm:text-[56px] lg:text-[64px] font-bold leading-[1.05] tracking-tight text-[color:var(--pa-title)] mb-5 break-words">
+          <h1 className="text-[40px] sm:text-[56px] lg:text-[64px] font-bold leading-[1.05] tracking-tight text-(--pa-title) mb-5 wrap-break-word">
             {titleLines.map((line, i) => (
               <span key={i} className="block">
                 {line}
@@ -47,7 +47,7 @@ export default function Hero({
             ))}
           </h1>
 
-          <p className="text-base sm:text-lg text-[color:var(--pa-secondary)] leading-relaxed max-w-xl mb-8">{dict.description}</p>
+          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-xl mb-8">{dict.description}</p>
 
           <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center mb-8">
             <AppStoreButton dict={appStore} placement="hero" />

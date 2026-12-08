@@ -1,5 +1,3 @@
-import rawTokenUsage from "./token-usage.json";
-
 export interface TokenCounts {
   input: number;
   output: number;
@@ -63,13 +61,6 @@ export interface TokenUsageData {
   weeks: PeriodUsage[];
 }
 
-export const tokenUsage = rawTokenUsage as unknown as TokenUsageData;
-
-export const hasTokenUsage: boolean =
-  Boolean(tokenUsage) &&
-  Array.isArray(tokenUsage.months) &&
-  tokenUsage.months.length > 0;
-
 /**
  * Number of distinct models across the given periods. Uses `models_used` when every period
  * has it; older summaries only list the capped top models, so the fallback is a lower bound.
@@ -82,8 +73,8 @@ export function countDistinctModels(periods: PeriodUsage[]): number {
       p.models_used!.forEach((name) => names.add(name));
       continue;
     }
-    p.top_models.forEach((m) => names.add(m.model));
-    p.by_provider.forEach((pr) => pr.models?.forEach((m) => names.add(m.model)));
+    p.top_models?.forEach((m) => names.add(m.model));
+    p.by_provider?.forEach((pr) => pr.models?.forEach((m) => names.add(m.model)));
   }
   return names.size;
 }

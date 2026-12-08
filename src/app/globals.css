@@ -1,6 +1,186 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, PingFang SC,
+    Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility post-body {
+  @apply text-foreground leading-relaxed wrap-break-word;
+  & h1 {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-8 mb-4;
+  }
+  & h2 {
+    @apply text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-8 mb-3 pb-2 border-b border-border/50;
+  }
+  & h3 {
+    @apply text-lg sm:text-xl font-semibold tracking-tight text-foreground mt-6 mb-2;
+  }
+  & h4 {
+    @apply text-base font-semibold tracking-tight text-foreground mt-4 mb-2;
+  }
+  & p {
+    @apply leading-7 text-foreground/90 my-4;
+  }
+  & a {
+    @apply font-medium text-foreground underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors;
+  }
+  & strong {
+    @apply font-semibold text-foreground;
+  }
+  & ul {
+    @apply my-4 ml-6 list-disc space-y-1.5 text-foreground/90;
+  }
+  & ol {
+    @apply my-4 ml-6 list-decimal space-y-1.5 text-foreground/90;
+  }
+  & li {
+    @apply leading-7;
+  }
+  & blockquote {
+    @apply my-4 border-l-4 border-border pl-4 text-muted-foreground;
+  }
+  & hr {
+    @apply my-8 border-border;
+  }
+  & code {
+    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground;
+  }
+  & pre {
+    @apply my-6 max-w-full overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 font-mono text-sm leading-normal;
+  }
+  & pre code {
+    @apply bg-transparent p-0 border-0 text-inherit;
+  }
+  & table {
+    @apply my-6 block w-full max-w-full overflow-x-auto border-collapse text-sm;
+  }
+  & th {
+    @apply border border-border px-3.5 py-2 text-left;
+  }
+  & td {
+    @apply border border-border px-3.5 py-2 text-left;
+  }
+  & th {
+    @apply bg-muted/60 font-semibold text-foreground;
+  }
+  & tr:nth-child(even) {
+    @apply bg-muted/20;
+  }
+  & img {
+    @apply my-6 h-auto w-full max-w-full rounded-lg border border-border/50 object-cover;
+  }
+  & img + em {
+    @apply -mt-4 mb-6 block text-center text-xs sm:text-sm text-muted-foreground not-italic;
+  }
+  & p > img + em {
+    @apply -mt-4 mb-6 block text-center text-xs sm:text-sm text-muted-foreground not-italic;
+  }
+  & p:has(> img) + p:has(> em:only-child) {
+    @apply -mt-4 mb-6 text-center text-xs sm:text-sm text-muted-foreground not-italic;
+  }
+  & .post-embed {
+    @apply my-6 w-full max-w-full overflow-hidden rounded-lg border border-border;
+  }
+  & .post-embed iframe {
+    @apply block w-full border-0 min-h-[900px] bg-transparent;
+  }
+}
+
+@utility post-embed {
+  .post-body & {
+    @apply my-6 w-full max-w-full overflow-hidden rounded-lg border border-border;
+  }
+  .post-body & iframe {
+    @apply block w-full border-0 min-h-[900px] bg-transparent;
+  }
+}
 
 @layer base {
   :root {
@@ -75,86 +255,6 @@
   }
   html {
      scroll-behavior: smooth;
-  }
-}
-
-@layer components {
-  .post-body {
-    @apply text-foreground leading-relaxed break-words;
-  }
-  .post-body h1 {
-    @apply text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-8 mb-4;
-  }
-  .post-body h2 {
-    @apply text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-8 mb-3 pb-2 border-b border-border/50;
-  }
-  .post-body h3 {
-    @apply text-lg sm:text-xl font-semibold tracking-tight text-foreground mt-6 mb-2;
-  }
-  .post-body h4 {
-    @apply text-base font-semibold tracking-tight text-foreground mt-4 mb-2;
-  }
-  .post-body p {
-    @apply leading-7 text-foreground/90 my-4;
-  }
-  .post-body a {
-    @apply font-medium text-foreground underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors;
-  }
-  .post-body strong {
-    @apply font-semibold text-foreground;
-  }
-  .post-body ul {
-    @apply my-4 ml-6 list-disc space-y-1.5 text-foreground/90;
-  }
-  .post-body ol {
-    @apply my-4 ml-6 list-decimal space-y-1.5 text-foreground/90;
-  }
-  .post-body li {
-    @apply leading-7;
-  }
-  .post-body blockquote {
-    @apply my-4 border-l-4 border-border pl-4 text-muted-foreground;
-  }
-  .post-body hr {
-    @apply my-8 border-border;
-  }
-  .post-body code {
-    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground;
-  }
-  .post-body pre {
-    @apply my-6 max-w-full overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 font-mono text-sm leading-normal;
-  }
-  .post-body pre code {
-    @apply bg-transparent p-0 border-0 text-inherit;
-  }
-  .post-body table {
-    @apply my-6 block w-full max-w-full overflow-x-auto border-collapse text-sm;
-  }
-  .post-body th,
-  .post-body td {
-    @apply border border-border px-3.5 py-2 text-left;
-  }
-  .post-body th {
-    @apply bg-muted/60 font-semibold text-foreground;
-  }
-  .post-body tr:nth-child(even) {
-    @apply bg-muted/20;
-  }
-  .post-body img {
-    @apply my-6 h-auto w-full max-w-full rounded-lg border border-border/50 object-cover;
-  }
-  .post-body img + em,
-  .post-body p > img + em {
-    @apply -mt-4 mb-6 block text-center text-xs sm:text-sm text-muted-foreground not-italic;
-  }
-  .post-body p:has(> img) + p:has(> em:only-child) {
-    @apply -mt-4 mb-6 text-center text-xs sm:text-sm text-muted-foreground not-italic;
-  }
-  .post-body .post-embed {
-    @apply my-6 w-full max-w-full overflow-hidden rounded-lg border border-border;
-  }
-  .post-body .post-embed iframe {
-    @apply block w-full border-0 min-h-[900px] bg-transparent;
   }
 }
 

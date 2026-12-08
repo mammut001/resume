@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useId, useMemo, useState } from "react";
 import { Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -8,12 +8,10 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { useResumeLocale } from "@/data/resume-locale";
 import {
   countDistinctModels,
-  hasTokenUsage,
-  tokenUsage,
+  type ModelUsage,
   type PeriodUsage,
   type ProviderUsage,
-  type ProviderModelUsage,
-  type ModelUsage,
+  type TokenUsageData,
 } from "@/data/token-usage";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/store/useLanguageStore";
@@ -260,23 +258,31 @@ function CostInfoTooltip({
   ariaLabel: string;
 }) {
   const [open, setOpen] = useState(false);
+  const tooltipId = useId();
 
   return (
     <span
       className="relative inline-flex items-center ml-1"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
     >
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex size-4 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus:ring-1 focus:ring-ring"
+        onClick={() => setOpen(true)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        aria-describedby={open ? tooltipId : undefined}
+        className="inline-flex size-6 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors focus:outline-hidden focus:ring-1 focus:ring-ring"
         aria-label={ariaLabel}
       >
         <Info className="size-3.5" />
       </button>
       {open && (
         <span
+          id={tooltipId}
           role="tooltip"
           className="absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 rounded-md border bg-popover p-2.5 text-xs text-popover-foreground shadow-md transition-all pointer-events-none"
         >
@@ -364,11 +370,13 @@ function ProviderModelBadges({
 }
 
 function ProviderDetailPopover({
+  id,
   provider,
   topModelsMap,
   labels,
   language,
 }: {
+  id?: string;
   provider: ProviderUsage;
   topModelsMap: Record<string, ModelUsage[]>;
   labels: ReturnType<typeof useResumeLocale>["labels"];
@@ -387,6 +395,7 @@ function ProviderDetailPopover({
   const color = getProviderColor(provider.provider);
   return (
     <div
+      id={id}
       role="tooltip"
       className="absolute left-0 right-0 sm:left-auto sm:w-80 top-full mt-1 z-50 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg pointer-events-none animate-in fade-in-0 zoom-in-95"
     >
@@ -436,16 +445,18 @@ function ProviderDetailPopover({
   );
 }
 
-function TokenUsageContent() {
+function TokenUsageContent({ data }: { data: TokenUsageData }) {
   const { labels, language } = useResumeLocale();
+  const uid = useId();
   const [range, setRange] = useState<RangeOption>("this_month");
   const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
   const [hoveredProvider, setHoveredProvider] = useState<string | null>(null);
   const dimFor = (provider: string) =>
     hoveredProvider !== null && hoveredProvider !== provider;
 
-  const months = useMemo(() => tokenUsage.months ?? [], []);
-  const weeks = useMemo(() => tokenUsage.weeks ?? [], []);
+  const months = useMemo(() => data.months ?? [], [data]);
+  const weeks = useMemo(() => data.weeks ?? [], [data]);
+  const allTimePeriod = data.all_time ?? null;
   const latestMonth = months[months.length - 1];
   const previousMonth = months.length >= 2 ? months[months.length - 2] : null;
   const latestWeek = weeks[weeks.length - 1];
@@ -541,6 +552,37 @@ function TokenUsageContent() {
         uniqueModelsCount: countDistinctModels([current]),
         momPct: pctChange,
         previousDailyAvg: prevDailyAvg,
+      };
+    }
+
+    // The summary ships a real all-time period; aggregating months loses the
+    // per-provider input/output/cache breakdown the detail panel renders.
+    if (range === "all_time" && allTimePeriod) {
+      const p = allTimePeriod;
+      const allTimeModelsByProv: Record<string, ModelUsage[]> = {};
+      for (const m of p.top_models) {
+        if (!allTimeModelsByProv[m.provider]) allTimeModelsByProv[m.provider] = [];
+        allTimeModelsByProv[m.provider].push(m);
+      }
+      const start = new Date(p.first_day).getTime();
+      const end = new Date(p.last_day).getTime();
+      const spanDays =
+        !isNaN(start) && !isNaN(end) && end >= start
+          ? Math.max(1, Math.round((end - start) / (1000 * 3600 * 24)) + 1)
+          : 1;
+
+      return {
+        totalTokens: p.tokens.total,
+        inOutTokens: p.tokens.input + p.tokens.output,
+        totalCost: p.cost_usd,
+        providersList: p.by_provider,
+        topModelsMap: allTimeModelsByProv,
+        dailyAvg: Math.round(p.tokens.total / spanDays),
+        daysCount: spanDays,
+        uniqueProvidersCount: p.by_provider.length,
+        uniqueModelsCount: countDistinctModels([p]),
+        momPct: null,
+        previousDailyAvg: null,
       };
     }
 
@@ -690,6 +732,7 @@ function TokenUsageContent() {
     previousMonth,
     previousWeek,
     periodsForChart,
+    allTimePeriod,
   ]);
 
   const maxPeriodTokens = useMemo(() => {
@@ -700,11 +743,11 @@ function TokenUsageContent() {
   const thisMonthBtnLabel = useMemo(() => {
     return getThisMonthButtonLabel(
       latestMonth?.period,
-      tokenUsage.generated_at,
+      data.generated_at,
       labels.thisMonth,
       language
     );
-  }, [latestMonth?.period, labels.thisMonth, language]);
+  }, [latestMonth?.period, data.generated_at, labels.thisMonth, language]);
 
   const rangeButtons: { value: RangeOption; label: string }[] = [
     ...(latestWeek
@@ -716,7 +759,7 @@ function TokenUsageContent() {
     { value: "all_time", label: labels.allTime },
   ];
 
-  const updatedText = formatUpdatedDate(tokenUsage.generated_at, language);
+  const updatedText = formatUpdatedDate(data.generated_at, language);
 
   return (
     <Section id="ai-usage" className="print:hidden space-y-6">
@@ -738,6 +781,7 @@ function TokenUsageContent() {
             <button
               key={btn.value}
               type="button"
+              aria-pressed={range === btn.value}
               onClick={() => {
                 setRange(btn.value);
                 setHoveredBarIndex(null);
@@ -745,7 +789,7 @@ function TokenUsageContent() {
               className={cn(
                 "rounded-md px-2.5 py-1 transition-all duration-150",
                 range === btn.value
-                  ? "bg-background text-foreground shadow-sm font-semibold"
+                  ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -874,7 +918,7 @@ function TokenUsageContent() {
           </div>
 
           <div
-            role="img"
+            role="group"
             aria-label={`${
               range === "latest_week"
                 ? labels.weeklyDistribution
@@ -895,24 +939,26 @@ function TokenUsageContent() {
               .map((p) => {
                 const pct = (p.tokens.total / (totalTokens || 1)) * 100;
                 const color = getProviderColor(p.provider);
+                const segmentLabel = `${p.label}: ${formatTokens(
+                  p.tokens.total,
+                  language
+                )} (${pct.toFixed(1)}%) · ≈ ${formatCost(p.cost_usd, language)}`;
                 return (
-                  <div
+                  <button
                     key={p.provider}
+                    type="button"
+                    aria-label={segmentLabel}
                     className={cn(
-                      "h-full transition-all duration-200 cursor-pointer first:rounded-l-[3px] last:rounded-r-[3px]",
+                      "h-full transition-all duration-200 cursor-pointer first:rounded-l-[3px] last:rounded-r-[3px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
                       dimFor(p.provider) ? "opacity-30" : "opacity-100",
                       hoveredProvider === p.provider && "brightness-110"
                     )}
                     style={{ width: `${pct}%`, backgroundColor: color }}
                     onMouseEnter={() => setHoveredProvider(p.provider)}
                     onMouseLeave={() => setHoveredProvider(null)}
-                    title={`${p.label}: ${formatTokens(
-                      p.tokens.total,
-                      language
-                    )} (${pct.toFixed(1)}%) · ≈ ${formatCost(
-                      p.cost_usd,
-                      language
-                    )}`}
+                    onFocus={() => setHoveredProvider(p.provider)}
+                    onBlur={() => setHoveredProvider(null)}
+                    title={segmentLabel}
                   />
                 );
               })}
@@ -950,7 +996,7 @@ function TokenUsageContent() {
       ) : (
         <div className="rounded-lg border bg-card/40 p-4 sm:p-5">
           <div
-            role="img"
+            role="group"
             aria-label={`${labels.chartAriaLabel} (${labels.periodsCount.replace(
               "{count}",
               String(periodsForChart.length)
@@ -971,6 +1017,15 @@ function TokenUsageContent() {
                 Math.round((period.tokens.total / maxPeriodTokens) * 100)
               );
               const isHovered = hoveredBarIndex === idx;
+              const barTooltipId = `${uid}-bar-${idx}`;
+              const barLabel = `${formatPeriodFullTitle(
+                period,
+                labels.allTime,
+                language
+              )}: ${labels.tokensCount.replace(
+                "{amount}",
+                formatTokens(period.tokens.total, language)
+              )} · ≈ ${formatCost(period.cost_usd, language)}`;
 
               // Stable stacking order
               const sortedSegments = [...period.by_provider]
@@ -981,11 +1036,17 @@ function TokenUsageContent() {
                 );
 
               return (
-                <div
+                <button
                   key={period.period}
-                  className="relative flex flex-1 flex-col items-center justify-end h-full min-w-0 group cursor-pointer"
+                  type="button"
+                  aria-label={barLabel}
+                  aria-expanded={isHovered}
+                  aria-describedby={isHovered ? barTooltipId : undefined}
+                  className="relative flex flex-1 flex-col items-center justify-end h-full min-w-0 group cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                   onMouseEnter={() => setHoveredBarIndex(idx)}
                   onMouseLeave={() => setHoveredBarIndex(null)}
+                  onFocus={() => setHoveredBarIndex(idx)}
+                  onBlur={() => setHoveredBarIndex(null)}
                   onClick={() =>
                     setHoveredBarIndex(hoveredBarIndex === idx ? null : idx)
                   }
@@ -993,6 +1054,7 @@ function TokenUsageContent() {
                   {/* Tooltip on hover */}
                   {isHovered && (
                     <div
+                      id={barTooltipId}
                       role="tooltip"
                       className={cn(
                         "absolute bottom-full mb-2 z-50 w-56 sm:w-64 rounded-md border bg-popover p-2.5 text-xs text-popover-foreground shadow-lg pointer-events-none",
@@ -1095,7 +1157,7 @@ function TokenUsageContent() {
                   >
                     {formatPeriodLabel(period.period, period.start, language)}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -1108,30 +1170,29 @@ function TokenUsageContent() {
           {providersList.map((p) => {
             const pct = (p.tokens.total / (totalTokens || 1)) * 100;
             const color = getProviderColor(p.provider);
+            const isOpen = hoveredProvider === p.provider;
+            const popoverId = `${uid}-provider-${p.provider}`;
 
             return (
-              <div
-                key={p.provider}
-                className={cn(
-                  "relative py-2.5 first:pt-0 last:pb-0 flex flex-col gap-1.5 -mx-2 px-2 rounded-md transition-all duration-200",
-                  hoveredProvider === p.provider && "bg-muted/50",
-                  dimFor(p.provider) && "opacity-50"
-                )}
-                onMouseEnter={() => setHoveredProvider(p.provider)}
-                onMouseLeave={() => setHoveredProvider(null)}
-                onClick={() =>
-                  setHoveredProvider(hoveredProvider === p.provider ? null : p.provider)
-                }
-              >
-                {hoveredProvider === p.provider && (
-                  <ProviderDetailPopover
-                    provider={p}
-                    topModelsMap={topModelsMap}
-                    labels={labels}
-                    language={language}
-                  />
-                )}
-                <div className="flex items-center justify-between gap-2">
+              <div key={p.provider} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-describedby={isOpen ? popoverId : undefined}
+                  className={cn(
+                    "w-full text-left relative py-2.5 first:pt-0 last:pb-0 flex flex-col gap-1.5 -mx-2 px-2 rounded-md transition-all duration-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                    isOpen && "bg-muted/50",
+                    dimFor(p.provider) && "opacity-50"
+                  )}
+                  onMouseEnter={() => setHoveredProvider(p.provider)}
+                  onMouseLeave={() => setHoveredProvider(null)}
+                  onFocus={() => setHoveredProvider(p.provider)}
+                  onBlur={() => setHoveredProvider(null)}
+                  onClick={() =>
+                    setHoveredProvider(isOpen ? null : p.provider)
+                  }
+                >
+                  <div className="flex items-center justify-between gap-2">
                   {/* Left: Color dot, provider label, and top models badges on desktop */}
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     <span
@@ -1139,7 +1200,7 @@ function TokenUsageContent() {
                       style={{ backgroundColor: color }}
                       aria-hidden="true"
                     />
-                    <span className="text-sm font-medium text-foreground whitespace-nowrap shrink-0 min-w-[7rem] sm:min-w-[8.5rem]">
+                    <span className="text-sm font-medium text-foreground whitespace-nowrap shrink-0 min-w-28 sm:min-w-34">
                       {p.label}
                     </span>
                     <div className="hidden md:flex flex-wrap items-center gap-1.5 min-w-0">
@@ -1170,7 +1231,7 @@ function TokenUsageContent() {
                     <span className="text-xs sm:text-sm font-mono font-medium w-16 sm:w-20 text-right">
                       {formatTokens(p.tokens.total, language)}
                     </span>
-                    <span className="text-xs text-muted-foreground font-mono whitespace-nowrap shrink-0 w-16 sm:w-24 min-w-[4rem] sm:min-w-[6rem] text-right">
+                    <span className="text-xs text-muted-foreground font-mono whitespace-nowrap shrink-0 w-16 sm:w-24 min-w-16 sm:min-w-24 text-right">
                       ≈ {formatCost(p.cost_usd, language)}
                     </span>
                   </div>
@@ -1197,6 +1258,16 @@ function TokenUsageContent() {
                     />
                   </div>
                 </div>
+                </button>
+                {isOpen && (
+                  <ProviderDetailPopover
+                    id={popoverId}
+                    provider={p}
+                    topModelsMap={topModelsMap}
+                    labels={labels}
+                    language={language}
+                  />
+                )}
               </div>
             );
           })}
@@ -1211,9 +1282,36 @@ function TokenUsageContent() {
   );
 }
 
+function TokenUsagePlaceholder() {
+  const { labels } = useResumeLocale();
+  return (
+    <Section id="ai-usage" className="print:hidden space-y-6">
+      <SectionHeading className="border-b-0 pb-0">
+        {labels.aiUsage}
+      </SectionHeading>
+      <div className="min-h-[420px] rounded-lg border bg-card/40" />
+    </Section>
+  );
+}
+
 export function TokenUsage() {
-  if (!hasTokenUsage) {
+  const [data, setData] = useState<TokenUsageData | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    import("@/data/token-usage-data").then((module) => {
+      if (active) setData(module.tokenUsage);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!data) {
+    return <TokenUsagePlaceholder />;
+  }
+  if (!Array.isArray(data.months) || data.months.length === 0) {
     return null;
   }
-  return <TokenUsageContent />;
+  return <TokenUsageContent data={data} />;
 }

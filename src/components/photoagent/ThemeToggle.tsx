@@ -24,7 +24,7 @@ export default function ThemeToggle({ label }: { label: string }) {
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       aria-label={label}
       title={label}
-      className="w-10 h-10 grid place-items-center rounded-full text-[color:var(--pa-secondary)] hover:text-[color:var(--pa-title)] hover:bg-[color:var(--pa-coral-bg)] transition-colors"
+      className="w-10 h-10 grid place-items-center rounded-full text-(--pa-secondary) hover:text-(--pa-title) hover:bg-(--pa-coral-bg) transition-colors"
     >
       {/* Both icons are rendered; the theme class on <html> picks one, so the server and client markup match. */}
       <svg viewBox="0 0 24 24" className="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" strokeWidth={1.9} aria-hidden="true">

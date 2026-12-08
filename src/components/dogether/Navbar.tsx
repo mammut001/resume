@@ -18,13 +18,13 @@ export default function Navbar({ dict, lang }: { dict: Dictionary["nav"]; lang: 
   }, []);
 
   const close = () => setOpen(false);
-  const linkClass = "dg-focus rounded px-3 py-2 hover:text-[color:var(--dg-ink)]";
+  const linkClass = "dg-focus rounded px-3 py-2 hover:text-(--dg-ink)";
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors ${
         scrolled || open
-          ? "border-b border-[color:var(--dg-line)] bg-[color:color-mix(in_srgb,var(--dg-paper)_90%,transparent)] backdrop-blur"
+          ? "border-b border-(--dg-line) bg-[color-mix(in_srgb,var(--dg-paper)_90%,transparent)] backdrop-blur-sm"
           : "bg-transparent"
       }`}
     >
@@ -34,7 +34,7 @@ export default function Navbar({ dict, lang }: { dict: Dictionary["nav"]; lang: 
           <img src={ICON_SRC} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
           <span className="font-semibold tracking-tight">Dogether</span>
         </Link>
-        <nav className="hidden items-center gap-1 text-sm text-[color:var(--dg-muted)] md:flex">
+        <nav className="hidden items-center gap-1 text-sm text-(--dg-muted) md:flex">
           <a className={linkClass} href="#features">
             {dict.features}
           </a>
@@ -54,7 +54,7 @@ export default function Navbar({ dict, lang }: { dict: Dictionary["nav"]; lang: 
         </nav>
         <button
           type="button"
-          className="dg-focus rounded px-2 py-1 text-sm text-[color:var(--dg-muted)] md:hidden"
+          className="dg-focus rounded px-2 py-1 text-sm text-(--dg-muted) md:hidden min-h-[44px] min-w-[44px]"
           aria-expanded={open}
           aria-controls="dg-mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -65,7 +65,7 @@ export default function Navbar({ dict, lang }: { dict: Dictionary["nav"]; lang: 
       {open && (
         <div
           id="dg-mobile-menu"
-          className="flex flex-col gap-1 border-t border-[color:var(--dg-line)] bg-[color:var(--dg-paper)] px-6 py-3 text-sm md:hidden"
+          className="flex flex-col gap-1 border-t border-(--dg-line) bg-(--dg-paper) px-6 py-3 text-sm md:hidden"
         >
           <a className="dg-focus rounded py-2" href="#features" onClick={close}>
             {dict.features}

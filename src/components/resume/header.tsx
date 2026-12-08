@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useResumeLocale } from '@/data/resume-locale';
-import { hasTokenUsage } from '@/data/token-usage';
 import { ModeToggle } from '@/components/mode-toggle';
 import AppleLogo from '@/components/photoagent/AppleLogo';
 import { Button } from '@/components/ui/button';
@@ -16,10 +15,10 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-const LANGUAGE_OPTIONS: { value: Lang; label: string; htmlLang: string }[] = [
-    { value: 'english', label: 'English', htmlLang: 'en' },
-    { value: 'french', label: 'Français', htmlLang: 'fr' },
-    { value: 'chinese', label: '中文', htmlLang: 'zh-CN' },
+const LANGUAGE_OPTIONS: { value: Lang; label: string; htmlLang: string; href: string }[] = [
+    { value: 'english', label: 'English', htmlLang: 'en', href: '/' },
+    { value: 'french', label: 'Français', htmlLang: 'fr', href: '/fr' },
+    { value: 'chinese', label: '中文', htmlLang: 'zh-CN', href: '/zh' },
 ];
 
 const detectBrowserLanguage = (): Lang => {
@@ -29,23 +28,23 @@ const detectBrowserLanguage = (): Lang => {
     return 'english';
 };
 
-export const Header = () => {
+export const Header = ({ hasTokenUsage, pinnedLanguage = false }: { hasTokenUsage: boolean; pinnedLanguage?: boolean }) => {
     const { labels, language } = useResumeLocale();
     const updateLanguage = useLanguageStore(state => state.updateLang);
 
-    // Restore the saved language, falling back to the browser's preference on a first visit.
+    // The English page is the canonical one; a pinned route already has its language.
     useEffect(() => {
-        const persistApi = useLanguageStore.persist;
-        if (localStorage.getItem(persistApi.getOptions().name ?? '')) {
-            persistApi.rehydrate();
-        } else {
-            updateLanguage(detectBrowserLanguage());
-        }
-    }, [updateLanguage]);
+        if (!pinnedLanguage) updateLanguage(detectBrowserLanguage());
+    }, [pinnedLanguage, updateLanguage]);
 
     useEffect(() => {
         const option = LANGUAGE_OPTIONS.find((item) => item.value === language);
-        document.documentElement.lang = option?.htmlLang ?? 'en';
+        const root = document.documentElement;
+        const previous = root.lang;
+        root.lang = option?.htmlLang ?? 'en';
+        return () => {
+            root.lang = previous;
+        };
     }, [language]);
 
     const navItems = [
@@ -58,8 +57,8 @@ export const Header = () => {
     ];
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 print:hidden">
-            <div className="mx-auto flex h-14 max-w-screen-lg items-center justify-between gap-4 px-4 md:px-16">
+        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60 print:hidden">
+            <div className="mx-auto flex h-14 max-w-(--breakpoint-lg) items-center justify-between gap-4 px-4 md:px-16">
                 <a href="#top" className="text-lg font-bold tracking-tight">
                     DP
                 </a>
@@ -111,14 +110,17 @@ export const Header = () => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             {LANGUAGE_OPTIONS.map((option) => (
-                                <DropdownMenuItem
-                                    key={option.value}
-                                    lang={option.htmlLang}
-                                    onClick={() => updateLanguage(option.value)}
-                                    className="justify-between gap-4"
-                                >
-                                    {option.label}
-                                    {option.value === language ? <Check className="size-4" /> : null}
+                                <DropdownMenuItem key={option.value} asChild>
+                                    <Link
+                                        href={option.href}
+                                        lang={option.htmlLang}
+                                        hrefLang={option.htmlLang}
+                                        onClick={() => updateLanguage(option.value)}
+                                        className="justify-between gap-4"
+                                    >
+                                        {option.label}
+                                        {option.value === language ? <Check className="size-4" /> : null}
+                                    </Link>
                                 </DropdownMenuItem>
                             ))}
                         </DropdownMenuContent>

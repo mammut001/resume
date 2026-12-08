@@ -21,7 +21,7 @@ export const Coursework = () => {
       <p className="text-sm text-muted-foreground">{labels.courseworkIntro}</p>
 
       <details className="group">
-        <summary className="w-fit cursor-pointer rounded-md py-1 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+        <summary className="w-fit cursor-pointer rounded-md py-1 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4">
           {labels.coursework} ({RESUME_DATA.coursework.length})
         </summary>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
