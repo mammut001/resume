@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { Dictionary } from './dictionaries/en';
 import { fill } from './site';
 import Glyph, { type GlyphName } from './Glyph';
-import Reveal from './Reveal';
 import { PhoneFrame } from './DeviceFrame';
 
 /**
@@ -204,15 +203,13 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
   const dialogOpen = step === 'appConfirm' || step === 'systemConfirm';
 
   return (
-    <section id="cleanup" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16 bg-(--pa-sunken)">
+    <section id="cleanup" className="pa-section px-4 sm:px-6 scroll-mt-16">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <Reveal className="lg:order-2">
-          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
-            {dict.title}
-          </h2>
-          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-lg mb-6">{dict.description}</p>
-          <ul className="space-y-3 max-w-lg">
+        <div className="lg:order-2">
+          <p className="pa-kicker">{dict.eyebrow}</p>
+          <h2 className="pa-h2 mt-3 text-balance">{dict.title}</h2>
+          <p className="pa-lead mt-3">{dict.description}</p>
+          <ul className="space-y-3 max-w-lg mt-6">
             {dict.points.map((p) => (
               <li key={p} className="flex gap-3 text-(--pa-body)">
                 <span className="mt-1 shrink-0 w-5 h-5 rounded-full grid place-items-center bg-(--pa-leaf-bg) text-(--pa-leaf-fg)" aria-hidden="true">
@@ -224,9 +221,9 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
 
-        <Reveal delay={120} className="flex justify-center lg:order-1">
+        <div className="flex justify-center lg:order-1">
           <PhoneFrame className="w-full max-w-[340px]">
             <div className="relative px-4 pt-8 pb-5 min-h-[430px] flex flex-col" onKeyDown={onKeyDown}>
               <div className="pa-clay p-3.5" aria-hidden={dialogOpen || undefined}>
@@ -391,7 +388,7 @@ export default function CleanupDemo({ dict }: { dict: Dictionary['cleanupDemo'] 
               )}
             </div>
           </PhoneFrame>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

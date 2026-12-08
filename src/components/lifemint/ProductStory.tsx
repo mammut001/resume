@@ -72,26 +72,26 @@ export default function ProductStory({ dict }: { dict: Dictionary['story'] }) {
   };
 
   return (
-    <section id="product-story" className="relative bg-(--lm-bg-warm) scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
+    <section id="product-story" className="lm-section scroll-mt-20 px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px]">
         {/* Mobile: static card layout */}
-        <div className="lg:hidden py-16 md:py-20 space-y-16">
+        <div className="space-y-16 lg:hidden">
           {steps.map((step, i) => (
             <div key={i}>
-              <div className="max-w-[280px] mx-auto mb-8">
+              <div className="mx-auto mb-8 max-w-[280px]">
                 <PhoneScreenshot src={step.screenshots[0]} alt={step.title} />
               </div>
-              <div className="text-center max-w-md mx-auto">
-                <span className="text-sm font-semibold text-(--lm-brand-text) mb-2 block">0{i + 1}</span>
-                <h2 className="text-[24px] sm:text-[28px] font-semibold leading-[1.1] text-(--lm-text-primary) mb-3">{step.title}</h2>
-                <p className="text-sm sm:text-base text-(--lm-text-secondary) leading-relaxed">{step.description}</p>
+              <div className="mx-auto max-w-md">
+                <span className="lm-row-index mb-2 block">{String(i + 1).padStart(2, '0')}</span>
+                <h2 className="mb-3 text-[24px] font-semibold leading-[1.1] text-(--lm-text-primary) sm:text-[28px]">{step.title}</h2>
+                <p className="text-sm leading-relaxed text-(--lm-text-secondary) sm:text-base">{step.description}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Desktop: sticky scroll */}
-        <div className="hidden lg:grid lg:grid-cols-2 gap-16 py-24 items-start relative">
+        <div className="relative hidden items-start lg:grid lg:grid-cols-2 lg:gap-16">
           <div className="space-y-[8vh]">
             {steps.map((step, i) => (
               <article
@@ -108,7 +108,7 @@ export default function ProductStory({ dict }: { dict: Dictionary['story'] }) {
                   opacity: activeIndex === i ? 1 : 0.35,
                 }}
               >
-                <span className="text-sm font-semibold text-(--lm-brand-text) mb-3 block">
+                <span className="lm-row-index mb-3 block">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h2 className="text-[32px] lg:text-[40px] font-semibold leading-[1.05] text-(--lm-text-primary) mb-4">

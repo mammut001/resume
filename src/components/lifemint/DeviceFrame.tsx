@@ -9,11 +9,11 @@ interface PhoneScreenshotProps {
 }
 
 // The screenshots are small WebP files already, served as they are (unoptimized): the layout relies on their natural
-// 720 px width (the hero phone has no set width), as on the standalone site.
+// 720 px width, as on the standalone site. The frame around them is flat (lm-frame), with no drop shadow.
 export default function PhoneScreenshot({ src, alt = '', className = '', priority = false }: PhoneScreenshotProps) {
   return (
     <div className={`relative ${className}`}>
-      <div className="aspect-9/19.5 bg-[#121212] rounded-[28px] lg:rounded-[32px] shadow-[0_40px_90px_rgba(20,45,31,0.14),0_10px_30px_rgba(20,45,31,0.08)] overflow-hidden border border-black/30">
+      <div className="aspect-9/19.5 lm-frame overflow-hidden">
         <Image
           src={screenshots.iphone[src]}
           alt={alt}
@@ -21,7 +21,7 @@ export default function PhoneScreenshot({ src, alt = '', className = '', priorit
           height={1560}
           unoptimized
           priority={priority}
-          className="w-full h-full object-cover"
+          className="h-full w-full rounded-[28px] object-cover"
         />
       </div>
     </div>
@@ -37,14 +37,14 @@ interface WatchScreenshotProps {
 export function WatchScreenshot({ src, alt = '', className = '' }: WatchScreenshotProps) {
   return (
     <div className={`relative ${className}`}>
-      <div className="w-[90px] sm:w-[100px] lg:w-[110px] bg-[#111814] rounded-[1.6rem] lg:rounded-[1.8rem] border border-black/40 shadow-[0_20px_50px_rgba(20,45,31,0.18),0_6px_16px_rgba(20,45,31,0.08)] overflow-hidden">
+      <div className="lm-frame w-[90px] overflow-hidden rounded-[1.6rem] p-1.5 sm:w-[100px] lg:w-[110px] lg:rounded-[1.8rem]">
         <Image
           src={screenshots.watch[src]}
           alt={alt}
           width={416}
           height={496}
           unoptimized
-          className="w-full h-full object-cover"
+          className="h-full w-full rounded-[1.1rem] object-cover"
         />
       </div>
     </div>
@@ -59,8 +59,8 @@ interface PhoneFrameProps {
 export function PhoneFrame({ children, className = '' }: PhoneFrameProps) {
   return (
     <div className={`relative ${className}`}>
-      <div className="aspect-9/19.5 bg-(--lm-surface) rounded-[28px] lg:rounded-[32px] shadow-[0_40px_90px_rgba(20,45,31,0.14),0_10px_30px_rgba(20,45,31,0.08)] overflow-hidden border border-(--lm-border)">
-        {children}
+      <div className="aspect-9/19.5 lm-frame">
+        <div className="h-full w-full overflow-hidden rounded-[28px] bg-(--lm-surface)">{children}</div>
       </div>
     </div>
   );

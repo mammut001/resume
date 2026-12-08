@@ -94,9 +94,6 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
 
   return (
     <div className="pa-root relative min-h-screen" lang={HREFLANG[lang]}>
-      <noscript>
-        <style>{'.pa-root .pa-reveal{opacity:1!important;transform:none!important}'}</style>
-      </noscript>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="#top" className="pa-skip-link">
         {dict.navbar.skip}

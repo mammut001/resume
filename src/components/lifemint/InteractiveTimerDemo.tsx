@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
-import Reveal from './Reveal';
 import { DOMAIN_ACCENT, type DomainId } from './domains';
 import type { Dictionary } from './dictionaries/en';
 
@@ -157,56 +156,46 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
   };
 
   return (
-    <Reveal>
-      <section id="interactive-demo" className="py-20 md:py-28 px-6 scroll-mt-20" style={{ background: 'var(--lm-brand-softer)' }}>
-        <div className="max-w-[1280px] mx-auto">
-          <div className="text-center mb-10">
-            <p className="text-sm font-medium text-(--lm-brand-dark-text) mb-2">{dict.eyebrow}</p>
-            <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.1] tracking-tight text-(--lm-text-primary) mb-3">
-              {dict.title}
-            </h2>
-            <p className="text-base text-(--lm-text-secondary) max-w-lg mx-auto">
-              {dict.description}
-            </p>
-          </div>
+    <section id="interactive-demo" className="lm-section scroll-mt-20 px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px]">
+        <p className="lm-kicker">{dict.eyebrow}</p>
+        <h2 className="lm-h2 mt-3">{dict.title}</h2>
+        <p className="lm-lead mt-3">{dict.description}</p>
 
-          <div
-            className="flex gap-1 p-1 rounded-2xl bg-(--lm-tint-4) max-w-lg mx-auto mb-8"
-            role="tablist"
-            aria-label={dict.title}
-            ref={tabListRef}
-            onKeyDown={handleTabKeyDown}
-          >
-            {domains.map((id) => {
-              const selected = domain === id;
-              const color = ACCENT[id];
-              return (
-                <button
-                  key={id}
-                  role="tab"
-                  id={`timer-tab-${id}`}
-                  aria-selected={selected}
-                  aria-controls={`timer-panel-${id}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => selectDomain(id)}
-                  className="flex-1 px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors"
-                  style={{
-                    background: selected ? color.solid : 'transparent',
-                    color: selected ? '#fff' : 'var(--lm-text-secondary)',
-                  }}
-                >
-                  {dict[id]}
-                </button>
-              );
-            })}
-          </div>
+        <div
+          className="lm-tabs mt-8"
+          role="tablist"
+          aria-label={dict.title}
+          ref={tabListRef}
+          onKeyDown={handleTabKeyDown}
+        >
+          {domains.map((id) => {
+            const selected = domain === id;
+            const color = ACCENT[id];
+            return (
+              <button
+                key={id}
+                role="tab"
+                id={`timer-tab-${id}`}
+                aria-selected={selected}
+                aria-controls={`timer-panel-${id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => selectDomain(id)}
+                className="lm-tab"
+                style={selected ? { color: color.text, borderBottomColor: color.solid } : undefined}
+              >
+                {dict[id]}
+              </button>
+            );
+          })}
+        </div>
 
-          <div
-            id={`timer-panel-${domain}`}
-            role="tabpanel"
-            aria-labelledby={`timer-tab-${domain}`}
-            className="max-w-[360px] mx-auto bg-(--lm-surface) rounded-2xl border border-(--lm-border) p-8"
-          >
+        <div
+          id={`timer-panel-${domain}`}
+          role="tabpanel"
+          aria-labelledby={`timer-tab-${domain}`}
+          className="mt-10 max-w-[360px]"
+        >
             <div className="relative w-40 h-40 mx-auto mb-5">
               <svg aria-hidden="true" className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="52" fill="none" strokeWidth="6" style={{ stroke: 'var(--lm-ring-track)' }} />
@@ -378,8 +367,7 @@ export default function InteractiveTimerDemo({ dict }: { dict: Dictionary['timer
               </>
             )}
           </div>
-        </div>
-      </section>
-    </Reveal>
+      </div>
+    </section>
   );
 }

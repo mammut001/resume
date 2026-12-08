@@ -1,68 +1,38 @@
 import type { Dictionary } from './dictionaries/en';
 import { privacyUrl, type Locale } from './site';
-import Glyph, { type GlyphName } from './Glyph';
-import Reveal from './Reveal';
-
-const ICONS: { glyph: GlyphName; tint: string }[] = [
-  { glyph: 'lock', tint: 'leaf' },
-  { glyph: 'cloudOff', tint: 'sky' },
-  { glyph: 'user', tint: 'plum' },
-  { glyph: 'check2', tint: 'coral' },
-  { glyph: 'trash', tint: 'sun' },
-];
 
 export default function PrivacySection({ dict, lang }: { dict: Dictionary['privacy']; lang: Locale }) {
   return (
-    <section id="privacy" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16">
+    <section id="privacy" className="pa-section px-4 sm:px-6 scroll-mt-16">
       <div className="max-w-[1200px] mx-auto">
-        <Reveal className="max-w-2xl mb-10">
-          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
-            {dict.title}
-          </h2>
-          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed">{dict.description}</p>
-        </Reveal>
+        <p className="pa-kicker">{dict.eyebrow}</p>
+        <h2 className="pa-h2 mt-3 text-balance">{dict.title}</h2>
+        <p className="pa-lead mt-3">{dict.description}</p>
 
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {dict.points.map((point, i) => (
-            <li key={point.title}>
-              <Reveal delay={i * 60} className="pa-clay p-5 h-full">
-                <span
-                  className="inline-grid place-items-center w-11 h-11 rounded-2xl mb-3"
-                  style={{ background: `var(--pa-${ICONS[i].tint}-bg)`, color: `var(--pa-${ICONS[i].tint}-fg)` }}
-                >
-                  <Glyph name={ICONS[i].glyph} className="w-6 h-6" />
-                </span>
-                <h3 className="text-lg font-bold text-(--pa-title) mb-1">{point.title}</h3>
-                <p className="text-[15px] text-(--pa-secondary) leading-relaxed">{point.body}</p>
-              </Reveal>
-            </li>
+        <div className="pa-rows mt-10">
+          {dict.points.map((point) => (
+            <div className="pa-row" key={point.title}>
+              <h3 className="pa-row-head">{point.title}</h3>
+              <p className="pa-row-body text-sm">{point.body}</p>
+            </div>
           ))}
-          <li className="sm:col-span-2 lg:col-span-1">
-            <Reveal delay={300} className="rounded-[24px] p-5 h-full border-2 border-dashed border-(--pa-card-border)">
-              <span
-                className="inline-grid place-items-center w-11 h-11 rounded-2xl mb-3"
-                style={{ background: 'var(--pa-sky-bg)', color: 'var(--pa-sky-fg)' }}
-              >
-                <Glyph name="map" className="w-6 h-6" />
-              </span>
-              <h3 className="text-lg font-bold text-(--pa-title) mb-1">{dict.mapsTitle}</h3>
-              <p className="text-[15px] text-(--pa-secondary) leading-relaxed mb-3">{dict.mapsBody}</p>
-              <ul className="space-y-2 text-[14px] text-(--pa-body) leading-relaxed list-disc pl-5">
+          <div className="pa-row">
+            <h3 className="pa-row-head">{dict.mapsTitle}</h3>
+            <div>
+              <p className="pa-row-body text-sm">{dict.mapsBody}</p>
+              <ul className="mt-3 space-y-2 text-sm text-(--pa-body) leading-relaxed list-disc pl-5 max-w-[62ch]">
                 {dict.mapsPoints.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-            </Reveal>
-          </li>
-        </ul>
+            </div>
+          </div>
+        </div>
 
-        <Reveal className="mt-8">
-          <a href={privacyUrl(lang)} className="pa-btn-secondary px-0! hover:bg-transparent! underline underline-offset-4" data-link="privacy">
-            {dict.policy}
-            <span aria-hidden="true">→</span>
-          </a>
-        </Reveal>
+        <a href={privacyUrl(lang)} className="pa-btn-secondary mt-6" data-link="privacy">
+          {dict.policy}
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   );

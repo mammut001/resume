@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import type { Dictionary } from './dictionaries/en';
 import Glyph from './Glyph';
-import Reveal from './Reveal';
 
 // The nine speaking languages of VoiceLanguage (SpeechRecognizing.swift), each with a request in that language.
 const VOICE_LANGUAGES = [
@@ -24,15 +23,13 @@ export default function VoiceSection({ dict, initial }: { dict: Dictionary['voic
   const current = VOICE_LANGUAGES[index];
 
   return (
-    <section id="voice" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16 bg-(--pa-sunken)">
+    <section id="voice" className="pa-section px-4 sm:px-6 scroll-mt-16">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <Reveal>
-          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
-            {dict.title}
-          </h2>
-          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-lg mb-6">{dict.description}</p>
-          <ul className="space-y-3 max-w-lg">
+        <div>
+          <p className="pa-kicker">{dict.eyebrow}</p>
+          <h2 className="pa-h2 mt-3 text-balance">{dict.title}</h2>
+          <p className="pa-lead mt-3">{dict.description}</p>
+          <ul className="space-y-3 max-w-lg mt-6">
             {dict.points.map((p) => (
               <li key={p} className="flex gap-3 text-(--pa-body)">
                 <span className="mt-2 shrink-0 w-1.5 h-1.5 rounded-full" style={{ background: 'var(--pa-accent)' }} aria-hidden="true" />
@@ -40,12 +37,12 @@ export default function VoiceSection({ dict, initial }: { dict: Dictionary['voic
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
 
-        <Reveal delay={120}>
+        <div>
           <div className="pa-clay p-6 sm:p-8 text-center">
             <div className="relative mx-auto w-24 h-24 mb-6">
-              <span className="absolute inset-0 rounded-full pa-bob" style={{ background: 'var(--pa-coral-bg)' }} aria-hidden="true" />
+              <span className="absolute inset-0 rounded-full" style={{ background: 'var(--pa-coral-bg)' }} aria-hidden="true" />
               <span className="absolute inset-0 grid place-items-center" style={{ color: 'var(--pa-accent-text)' }}>
                 <Glyph name="mic" className="w-11 h-11" />
               </span>
@@ -77,7 +74,7 @@ export default function VoiceSection({ dict, initial }: { dict: Dictionary['voic
               ))}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

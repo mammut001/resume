@@ -53,82 +53,76 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
         <div className="w-full max-w-4xl mx-auto px-6 py-12">
             <div className="space-y-8">
                 <div>
-                    <h1 className="text-3xl md:text-4xl font-semibold text-(--lm-text-primary)">
-                        {dict.title}
-                    </h1>
-                    <p className="text-(--lm-text-secondary) mt-2">{dict.description}</p>
+                    <h1 className="lm-h1">{dict.title}</h1>
+                    <p className="lm-lead mt-2">{dict.description}</p>
                 </div>
 
                 <div className="min-h-[400px]">
                     {data.length === 0 ? (
-                        <div className="text-center text-(--lm-text-tertiary) py-12 text-sm">
+                        <p className="py-12 text-sm text-(--lm-text-tertiary)">
                             {dict.noReleases}
-                        </div>
+                        </p>
                     ) : (
-                        <div className="space-y-6">
-                            <div className="flex items-center justify-between text-sm text-(--lm-text-tertiary) pb-4 border-b border-(--lm-border)">
-                                <span>{type === 'releases' ? dict.releases : dict.commits}</span>
-                            </div>
+                        <div>
+                            <p className="lm-kicker border-b border-(--lm-border) pb-4">
+                                {type === 'releases' ? dict.releases : dict.commits}
+                            </p>
 
                             {data.map((item) => {
                                 const isRelease = type === 'releases';
                                 const release = item as Release;
                                 const commit = item as Commit;
+                                const date = isRelease ? release.published_at : commit.commit.author.date;
 
                                 return (
                                     <article
                                         key={isRelease ? release.id : commit.sha}
-                                        className="bg-(--lm-surface) border border-(--lm-border) rounded-xl p-6 hover:border-(--lm-border-strong) transition-colors"
+                                        className="border-b border-(--lm-border) py-6"
                                     >
-                                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                                            <div className="flex-1">
-                                                {isRelease ? (
-                                                    <>
-                                                        <div className="flex items-center gap-3 mb-2">
-                                                            <h2 className="text-xl font-semibold text-(--lm-text-primary)">
-                                                                {release.name || release.tag_name}
-                                                            </h2>
-                                                            <span className="px-2 py-0.5 text-xs font-medium bg-(--lm-brand-soft) text-(--lm-brand-dark-text) rounded-full">
-                                                                {release.tag_name}
-                                                            </span>
-                                                        </div>
-                                                        <p className="text-sm text-(--lm-text-secondary) whitespace-pre-wrap leading-relaxed">
-                                                            {release.localized_bodies?.[lang] ?? release.body}
-                                                        </p>
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <p className="text-(--lm-text-primary) text-sm font-mono mb-2 break-all">
-                                                            {commit.commit.message.split('\n')[0]}
-                                                        </p>
-                                                        {commit.commit.message.split('\n').length > 1 && (
-                                                             <p className="text-(--lm-text-tertiary) text-xs mt-1 line-clamp-2">
-                                                                {commit.commit.message.split('\n').slice(1).join(' ')}
-                                                             </p>
-                                                        )}
-                                                        <div className="flex items-center gap-2 mt-3 text-xs text-(--lm-text-tertiary)">
-                                                            <span className="font-medium text-(--lm-text-secondary)">{commit.commit.author.name}</span>
-                                                            <span>·</span>
-                                                            <span className="font-mono">{commit.sha.substring(0, 7)}</span>
-                                                        </div>
-                                                    </>
-                                                )}
-                                            </div>
-
-                                            <div className="flex flex-col items-start md:items-end gap-2 min-w-fit">
-                                                <time dateTime={isRelease ? release.published_at : commit.commit.author.date} className="text-sm text-(--lm-text-tertiary)">
-                                                    {formatDate(isRelease ? release.published_at : commit.commit.author.date)}
-                                                </time>
-                                                <a
-                                                    href={item.html_url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="px-3 py-1 text-xs font-medium text-(--lm-text-secondary) hover:text-(--lm-text-primary) bg-(--lm-tint-5) hover:bg-(--lm-tint-10) rounded-lg transition-colors"
-                                                >
-                                                    {dict.viewOnAppStore}
-                                                </a>
-                                            </div>
+                                        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                                            {isRelease ? (
+                                                <h2 className="lm-row-title text-lg">
+                                                    {release.name || release.tag_name}
+                                                </h2>
+                                            ) : (
+                                                <h2 className="lm-row-title font-mono text-sm break-all">
+                                                    {commit.commit.message.split('\n')[0]}
+                                                </h2>
+                                            )}
+                                            <time dateTime={date} className="text-sm text-(--lm-text-tertiary)">
+                                                {formatDate(date)}
+                                            </time>
                                         </div>
+
+                                        {isRelease ? (
+                                            <p className="mt-3 max-w-[62ch] text-sm leading-relaxed whitespace-pre-wrap text-(--lm-text-secondary)">
+                                                {release.localized_bodies?.[lang] ?? release.body}
+                                            </p>
+                                        ) : (
+                                            <>
+                                                {commit.commit.message.split('\n').length > 1 && (
+                                                    <p className="mt-2 max-w-[62ch] text-xs text-(--lm-text-tertiary) line-clamp-2">
+                                                        {commit.commit.message.split('\n').slice(1).join(' ')}
+                                                    </p>
+                                                )}
+                                                <p className="mt-2 text-xs text-(--lm-text-tertiary)">
+                                                    <span className="text-(--lm-text-secondary)">
+                                                        {commit.commit.author.name}
+                                                    </span>
+                                                    {' · '}
+                                                    <span className="font-mono">{commit.sha.substring(0, 7)}</span>
+                                                </p>
+                                            </>
+                                        )}
+
+                                        <a
+                                            href={item.html_url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="mt-3 inline-block text-sm text-(--lm-brand-text) underline underline-offset-4"
+                                        >
+                                            {dict.viewOnAppStore}
+                                        </a>
                                     </article>
                                 );
                             })}

@@ -10,121 +10,106 @@ function shotSrc(name: string) {
   return `/dogether/screenshots/${name}.webp`;
 }
 
-const muted = "text-(--dg-muted)";
-const brand = "text-(--dg-brand)";
-const card = "rounded-2xl border border-(--dg-line)";
-
 export default function HomePage({ dict }: { dict: Dictionary }) {
   return (
     <>
-      <section className="px-6 pb-16 pt-28">
-        <div className="mx-auto grid max-w-[1120px] items-center gap-12 lg:grid-cols-2">
+      <section className="dg-section-hero px-6">
+        <div className="mx-auto grid max-w-[1120px] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:gap-16">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-(--dg-brand-border) bg-(--dg-brand-soft) px-3 py-1 text-sm text-(--dg-brand-deep)">
-              <span className="h-1.5 w-1.5 rounded-full bg-(--dg-brand)" />
-              {dict.hero.eyebrow}
-            </p>
-            <h1 className="mt-5 text-5xl font-semibold leading-[0.95] tracking-tight sm:text-6xl">
+            <p className="dg-kicker">{dict.hero.eyebrow}</p>
+            <h1 className="dg-h1 mt-4">
               {dict.hero.title}
               <br />
-              <span className={brand}>{dict.hero.accent}</span>
+              {dict.hero.accent}
             </h1>
-            <p className={`mt-5 max-w-md text-lg leading-relaxed ${muted}`}>{dict.hero.body}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="dg-lead mt-5">{dict.hero.body}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="dg-btn-primary">
                 {dict.hero.download}
-                <span className="text-xs font-medium text-white">{dict.hero.downloadNote}</span>
               </a>
-              <a href="#how" className={`dg-focus rounded-full px-5 py-3 text-sm hover:text-(--dg-ink) ${muted}`}>
+              <a href="#how" className="dg-link dg-focus text-sm">
                 {dict.hero.how}
               </a>
             </div>
-            <ul className={`mt-8 flex flex-wrap gap-2 text-xs ${muted}`}>
+            <ul className="dg-meta mt-8">
               {dict.hero.chips.map((chip) => (
-                <li
-                  key={chip}
-                  className="rounded-full border border-(--dg-line) bg-(--dg-surface) px-3 py-1.5"
-                >
-                  {chip}
-                </li>
+                <li key={chip}>{chip}</li>
               ))}
             </ul>
           </div>
-          <div className="mx-auto w-full max-w-[280px] rounded-[36px] bg-(--dg-frame) p-2 shadow-xl">
+          <div className="dg-frame mx-auto w-full max-w-[300px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={shotSrc(SCREENSHOTS[0])}
               alt={dict.gallery.captions[0]}
               width={SHOT_WIDTH}
               height={SHOT_HEIGHT}
-              className="h-auto w-full rounded-[28px]"
+              className="dg-shot"
             />
           </div>
         </div>
       </section>
 
-      <section id="templates" className="px-6 py-16">
+      <section id="templates" className="dg-section px-6">
         <div className="mx-auto max-w-[1120px]">
-          <p className={`text-sm ${brand}`}>{dict.templates.kicker}</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight">{dict.templates.title}</h2>
-          <p className={`mt-3 max-w-2xl text-sm leading-relaxed ${muted}`}>{dict.templates.intro}</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="dg-kicker">{dict.templates.kicker}</p>
+          <h2 className="dg-h2 mt-3">{dict.templates.title}</h2>
+          <p className="dg-lead mt-3 text-base">{dict.templates.intro}</p>
+          <div className="dg-rows mt-10">
             {dict.templates.items.map((item) => (
-              <article key={item.name} className={`${card} bg-(--dg-surface) p-5`}>
-                <p className={`text-xs font-semibold uppercase tracking-wider ${brand}`}>{item.name}</p>
-                <h3 className="mt-2 font-semibold">{item.title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{item.body}</p>
-              </article>
+              <div className="dg-row" key={item.name}>
+                <div className="dg-row-head">{item.name}</div>
+                <div>
+                  <p className="dg-row-title">{item.title}</p>
+                  <p className="dg-row-body mt-1 text-sm">{item.body}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section
-        id="features"
-        className="border-y border-(--dg-line) bg-(--dg-surface) px-6 py-16"
-      >
+      <section id="features" className="dg-section px-6">
         <div className="mx-auto max-w-[1120px]">
-          <p className={`text-sm ${brand}`}>{dict.features.kicker}</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight">{dict.features.title}</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <p className="dg-kicker">{dict.features.kicker}</p>
+          <h2 className="dg-h2 mt-3">{dict.features.title}</h2>
+          <div className="dg-rows mt-10">
             {dict.features.items.map((item) => (
-              <article key={item.title} className={`${card} bg-(--dg-paper) p-5`}>
-                <h3 className="font-semibold">{item.title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{item.body}</p>
-              </article>
+              <div className="dg-row" key={item.title}>
+                <div className="dg-row-head">{item.title}</div>
+                <p className="dg-row-body text-sm">{item.body}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="how" className="px-6 py-16">
+      <section id="how" className="dg-section px-6">
         <div className="mx-auto max-w-[1120px]">
-          <p className={`text-sm ${brand}`}>{dict.how.kicker}</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight">{dict.how.title}</h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <p className="dg-kicker">{dict.how.kicker}</p>
+          <h2 className="dg-h2 mt-3">{dict.how.title}</h2>
+          <ol className="dg-rows mt-10">
             {dict.how.steps.map((step) => (
-              <li key={step.n} className={`${card} bg-(--dg-surface) p-5`}>
-                <div className={`text-xs font-semibold ${brand}`}>{step.n}</div>
-                <h3 className="mt-2 font-semibold">{step.title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{step.body}</p>
+              <li className="dg-row" key={step.n}>
+                <div className="dg-row-index">{step.n}</div>
+                <div>
+                  <p className="dg-row-title">{step.title}</p>
+                  <p className="dg-row-body mt-1 text-sm">{step.body}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="screens" className="bg-(--dg-tint) px-6 py-16">
+      <section id="screens" className="dg-section px-6">
         <div className="mx-auto max-w-[1120px]">
-          <p className={`text-sm ${brand}`}>{dict.gallery.kicker}</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight">{dict.gallery.title}</h2>
-          <p className={`mt-2 text-sm ${muted}`}>{dict.gallery.note}</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="dg-kicker">{dict.gallery.kicker}</p>
+          <h2 className="dg-h2 mt-3">{dict.gallery.title}</h2>
+          <p className="dg-lead mt-3 text-base">{dict.gallery.note}</p>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {SCREENSHOTS.map((name, index) => (
-              <figure
-                key={name}
-                className="overflow-hidden rounded-[28px] border border-(--dg-line) bg-(--dg-surface) p-2"
-              >
+              <figure key={name}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={shotSrc(name)}
@@ -133,19 +118,19 @@ export default function HomePage({ dict }: { dict: Dictionary }) {
                   height={SHOT_HEIGHT}
                   loading="lazy"
                   decoding="async"
-                  className="h-auto w-full rounded-[20px]"
+                  className="dg-shot border border-(--dg-line)"
                 />
-                <figcaption className={`p-3 text-sm ${muted}`}>{dict.gallery.captions[index]}</figcaption>
+                <figcaption className="dg-caption">{dict.gallery.captions[index]}</figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="download" className="px-6 py-20">
-        <div className="mx-auto max-w-[1120px] rounded-3xl bg-(--dg-panel) px-8 py-12 text-white">
-          <h2 className="text-3xl font-semibold tracking-tight">{dict.download.title}</h2>
-          <p className="mt-3 max-w-lg text-white/60">{dict.download.body}</p>
+      <section id="download" className="dg-section px-6">
+        <div className="mx-auto max-w-[1120px]">
+          <h2 className="dg-h2">{dict.download.title}</h2>
+          <p className="dg-lead mt-3 text-base">{dict.download.body}</p>
           <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="dg-btn-primary mt-6">
             {dict.download.button}
           </a>

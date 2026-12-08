@@ -1,8 +1,6 @@
 import type { Dictionary } from './dictionaries/en';
 import { APP_STORE_LIVE } from './site';
 import AppStoreButton from './AppStoreButton';
-import PhotoBuddy from './PhotoBuddy';
-import Reveal from './Reveal';
 
 export default function DownloadCTA({
   dict,
@@ -14,17 +12,16 @@ export default function DownloadCTA({
   live?: boolean;
 }) {
   return (
-    <section id="download" className="py-24 md:py-32 px-4 sm:px-6 scroll-mt-16" style={{ background: 'var(--pa-coral-bg)' }}>
-      <Reveal className="max-w-2xl mx-auto text-center">
-        <PhotoBuddy className="w-20 h-20 mx-auto mb-6" bob />
-        <h2 className="text-[30px] sm:text-[42px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
-          {dict.title}
-        </h2>
-        <p className="text-base sm:text-lg text-(--pa-body) mb-8">{live ? dict.subtitleLive : dict.subtitleSoon}</p>
-        <AppStoreButton dict={appStore} live={live} placement="download" />
-        <p className="text-sm text-(--pa-body) mt-6">{dict.footnote}</p>
-        <p className="text-sm text-(--pa-body) mt-1">{dict.languageNote}</p>
-      </Reveal>
+    <section id="download" className="pa-section px-4 sm:px-6 scroll-mt-16">
+      <div className="max-w-[1200px] mx-auto">
+        <h2 className="pa-h2 text-balance">{dict.title}</h2>
+        <p className="pa-lead mt-3">{live ? dict.subtitleLive : dict.subtitleSoon}</p>
+        <div className="mt-6">
+          <AppStoreButton dict={appStore} live={live} placement="download" />
+        </div>
+        <p className="text-sm text-(--pa-secondary) mt-6">{dict.footnote}</p>
+        <p className="text-sm text-(--pa-secondary) mt-1">{dict.languageNote}</p>
+      </div>
     </section>
   );
 }

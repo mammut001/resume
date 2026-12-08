@@ -1,22 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Dictionary } from './dictionaries/en';
 import { ICON_SRC, type Locale } from './site';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
 
 export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary['navbar']; lang: Locale; languageLabel: string }) {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const links = [
     { href: '#search', label: dict.search },
@@ -26,12 +18,7 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
   ];
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
-        scrolled || menuOpen ? 'backdrop-blur-md border-b border-(--pa-card-border)' : ''
-      }`}
-      style={{ background: scrolled || menuOpen ? 'color-mix(in srgb, var(--pa-page) 88%, transparent)' : 'transparent' }}
-    >
+    <header className="fixed top-0 inset-x-0 z-40 border-b border-(--pa-card-border) bg-(--pa-page)">
       <nav className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2" aria-label="PhotoAgent">
         <a href="#top" className="flex min-w-0 items-center gap-2.5 min-h-[44px]" aria-label={dict.home}>
           <Image src={ICON_SRC} alt="" width={32} height={32} className="w-8 h-8 shrink-0 rounded-[9px]" />
@@ -40,7 +27,7 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
         <ul className="hidden md:flex items-center gap-1">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="px-3 py-2 rounded-full text-sm font-semibold text-(--pa-secondary) hover:text-(--pa-title)">
+              <a href={l.href} className="px-3 py-2 rounded text-sm font-semibold text-(--pa-secondary) hover:text-(--pa-title)">
                 {l.label}
               </a>
             </li>
@@ -49,16 +36,12 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
         <div className="flex shrink-0 items-center gap-1">
           <LanguageSwitcher current={lang} label={languageLabel} />
           <ThemeToggle label={dict.theme} />
-          <a
-            href="#download"
-            className="hidden sm:inline-flex items-center min-h-[40px] px-4 rounded-full text-sm font-bold text-white"
-            style={{ background: 'var(--pa-accent-fill)' }}
-          >
+          <a href="#download" className="hidden sm:inline-flex pa-btn-primary ml-2 text-sm">
             {dict.download}
           </a>
           <button
             type="button"
-            className="md:hidden w-11 h-11 grid place-items-center rounded-full text-(--pa-title)"
+            className="md:hidden w-11 h-11 grid place-items-center rounded text-(--pa-title)"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={dict.menu}
@@ -77,7 +60,7 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
               <a
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="block px-3 py-3 rounded-xl text-base font-semibold text-(--pa-title) hover:bg-(--pa-coral-bg)"
+                className="block px-3 py-3 rounded text-base font-semibold text-(--pa-title) hover:bg-(--pa-coral-bg)"
               >
                 {l.label}
               </a>

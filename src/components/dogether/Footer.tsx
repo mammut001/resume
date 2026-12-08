@@ -10,9 +10,9 @@ export default function Footer({
   nav: Dictionary["nav"];
   lang: Locale;
 }) {
-  const linkClass = "dg-focus rounded hover:text-white";
+  const linkClass = "dg-focus dg-link rounded";
   return (
-    <footer className="bg-(--dg-panel) text-white">
+    <footer className="border-t border-(--dg-line) bg-(--dg-paper)">
       <div className="mx-auto grid max-w-[1120px] gap-8 px-6 py-12 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-2 font-semibold">
@@ -20,11 +20,11 @@ export default function Footer({
             <img src={ICON_SRC} alt="" width={28} height={28} className="h-7 w-7 rounded-md" />
             Dogether
           </div>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/55">{dict.blurb}</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-(--dg-muted)">{dict.blurb}</p>
         </div>
         <div>
-          <h2 className="text-xs uppercase tracking-wider text-white/60">{dict.product}</h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/70">
+          <h2 className="dg-kicker">{dict.product}</h2>
+          <ul className="mt-3 space-y-2 text-sm text-(--dg-muted)">
             <li>
               <a href="#features" className={linkClass}>
                 {nav.features}
@@ -38,8 +38,8 @@ export default function Footer({
           </ul>
         </div>
         <div>
-          <h2 className="text-xs uppercase tracking-wider text-white/60">{dict.support}</h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/70">
+          <h2 className="dg-kicker">{dict.support}</h2>
+          <ul className="mt-3 space-y-2 text-sm text-(--dg-muted)">
             <li>
               <a href={privacyUrl(lang)} className={linkClass}>
                 {dict.privacy}
@@ -53,8 +53,8 @@ export default function Footer({
           </ul>
         </div>
         <div>
-          <h2 className="text-xs uppercase tracking-wider text-white/60">{dict.more}</h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/70">
+          <h2 className="dg-kicker">{dict.more}</h2>
+          <ul className="mt-3 space-y-2 text-sm text-(--dg-muted)">
             <li>
               <a href={PARLEMIAO_URL} className={linkClass}>
                 {dict.parlemiao}
@@ -68,7 +68,7 @@ export default function Footer({
           </ul>
         </div>
       </div>
-      <div className="mx-auto max-w-[1120px] px-6 pb-8 text-xs text-white/70">{dict.copyright}</div>
+      <div className="mx-auto max-w-[1120px] px-6 pb-8 text-xs text-(--dg-muted)">{dict.copyright}</div>
     </footer>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import Reveal from './Reveal';
 import PhoneScreenshot from './DeviceFrame';
 import { screenshots } from './assets';
 import { DOMAIN_ACCENT, type DomainId } from './domains';
@@ -46,80 +45,63 @@ export default function LifeRingSection({ dict }: { dict: Dictionary['ring'] }) 
   );
 
   return (
-    <section id="pillars" className="py-20 md:py-28 px-6 scroll-mt-20 bg-(--lm-bg)">
-      <div className="max-w-[1280px] mx-auto">
-        <Reveal>
-          <div className="text-center mb-10 md:mb-12">
-            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-(--lm-text-primary) mb-3">
-              {dict.title}
-            </h2>
-            <p className="text-base sm:text-lg text-(--lm-text-secondary) max-w-2xl mx-auto">
-              {dict.subtitle}
-            </p>
-          </div>
-        </Reveal>
+    <section id="pillars" className="lm-section scroll-mt-20 px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px]">
+        <h2 className="lm-h2">{dict.title}</h2>
+        <p className="lm-lead mt-3">{dict.subtitle}</p>
 
-        <Reveal delay={80}>
-          <div
-            className="sticky top-16 z-20 -mx-2 mb-8 md:mb-10 px-2 py-2 bg-(--lm-bg-90) backdrop-blur-md"
-            role="tablist"
-            aria-label={dict.title}
-            ref={tabListRef}
-            onKeyDown={handleKeyDown}
-          >
-            <div className="flex gap-1 p-1 rounded-2xl bg-(--lm-tint-4) max-w-xl mx-auto">
-              {dict.items.map((domain, i) => {
-                const selected = active === i;
-                const color = DOMAIN_ACCENT[domain.id];
-                return (
-                  <button
-                    key={domain.id}
-                    role="tab"
-                    id={`domain-tab-${domain.id}`}
-                    aria-selected={selected}
-                    aria-controls={`domain-panel-${domain.id}`}
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => setActive(i)}
-                    className="flex-1 px-2 sm:px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors"
-                    style={{
-                      background: selected ? color.solid : 'transparent',
-                      color: selected ? '#fff' : 'var(--lm-text-secondary)',
-                    }}
-                  >
-                    {domain.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </Reveal>
+        {/* Sticky below the fixed header (64px on phones, 68px from md up), with a solid background so the copy scrolls under it. */}
+        <div
+          className="lm-tabs sticky top-16 z-20 mt-8 bg-(--lm-bg) md:top-[68px]"
+          role="tablist"
+          aria-label={dict.title}
+          ref={tabListRef}
+          onKeyDown={handleKeyDown}
+        >
+          {dict.items.map((domain, i) => {
+            const selected = active === i;
+            const color = DOMAIN_ACCENT[domain.id];
+            return (
+              <button
+                key={domain.id}
+                role="tab"
+                id={`domain-tab-${domain.id}`}
+                aria-selected={selected}
+                aria-controls={`domain-panel-${domain.id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(i)}
+                className="lm-tab"
+                style={selected ? { color: color.text, borderBottomColor: color.solid } : undefined}
+              >
+                {domain.label}
+              </button>
+            );
+          })}
+        </div>
 
         <div
           key={item.id}
           id={`domain-panel-${item.id}`}
           role="tabpanel"
           aria-labelledby={`domain-tab-${item.id}`}
-          className="lm-domain-panel-enter grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"
+          className="lm-domain-panel-enter mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16"
         >
-          <div>
-            <span
-              className="inline-flex text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-4"
-              style={{ background: accent.soft, color: accent.text }}
-            >
+          <div className="min-w-0">
+            <p className="lm-kicker" style={{ color: accent.text }}>
               {item.caption}
-            </span>
-            <h3 className="text-[26px] sm:text-[32px] font-semibold leading-[1.1] text-(--lm-text-primary) mb-3">
+            </p>
+            <h3 className="mt-2 text-2xl font-semibold leading-tight text-(--lm-text-primary) sm:text-[32px]">
               {item.title}
             </h3>
-            <p className="text-base text-(--lm-text-secondary) leading-relaxed mb-6 max-w-md">
+            <p className="mt-3 max-w-md text-base leading-relaxed text-(--lm-text-secondary)">
               {item.description}
             </p>
-            <ul className="space-y-2.5">
+            <ul className="mt-6 space-y-2.5">
               {item.points.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-sm text-(--lm-text-secondary)">
                   <svg
                     aria-hidden="true"
-                    className="w-4 h-4 mt-0.5 shrink-0"
+                    className="mt-0.5 h-4 w-4 shrink-0"
                     style={{ color: accent.text }}
                     fill="none"
                     viewBox="0 0 24 24"
@@ -141,11 +123,7 @@ export default function LifeRingSection({ dict }: { dict: Dictionary['ring'] }) 
           </div>
         </div>
 
-        <Reveal delay={120}>
-          <p className="mt-10 md:mt-14 text-center text-sm text-(--lm-text-tertiary) max-w-lg mx-auto">
-            {dict.explainer}
-          </p>
-        </Reveal>
+        <p className="mt-10 max-w-lg text-sm text-(--lm-text-tertiary)">{dict.explainer}</p>
       </div>
     </section>
   );

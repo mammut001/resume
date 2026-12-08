@@ -14,32 +14,20 @@ export default function Hero({
   screenshotLocale: 'en' | 'zh';
 }) {
   const titleLines = dict.title.split('\n');
-  const tagTints = ['leaf', 'sky', 'plum'];
 
   return (
-    <section className="relative overflow-hidden pt-24 pb-16 lg:pt-28 lg:pb-24 px-4 sm:px-6">
-      <div
-        aria-hidden="true"
-        className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full opacity-60 blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, var(--pa-coral-bg), transparent 70%)' }}
-      />
-      <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-12 items-center relative">
-        <div className="pa-hero-enter min-w-0">
-          <div className="flex items-center gap-3 mb-6">
-            <Image
-              src={ICON_SRC}
-              alt=""
-              width={64}
-              height={64}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-[16px] shadow-(--pa-shadow-soft)"
-            />
+    <section className="pa-section-hero px-4 sm:px-6">
+      <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] gap-12 lg:gap-16 items-center">
+        <div className="min-w-0">
+          <div className="flex items-center gap-3">
+            <Image src={ICON_SRC} alt="" width={56} height={56} className="w-12 h-12 rounded-[14px]" />
             <div>
-              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-(--pa-title)">PhotoAgent</p>
-              <p className="text-sm font-semibold text-(--pa-accent-text)">{dict.badge}</p>
+              <p className="text-lg font-bold text-(--pa-title)">PhotoAgent</p>
+              <p className="pa-kicker">{dict.badge}</p>
             </div>
           </div>
 
-          <h1 className="text-[40px] sm:text-[56px] lg:text-[64px] font-bold leading-[1.05] tracking-tight text-(--pa-title) mb-5 wrap-break-word">
+          <h1 className="pa-h1 mt-6 wrap-break-word">
             {titleLines.map((line, i) => (
               <span key={i} className="block">
                 {line}
@@ -47,9 +35,9 @@ export default function Hero({
             ))}
           </h1>
 
-          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-xl mb-8">{dict.description}</p>
+          <p className="pa-lead mt-5">{dict.description}</p>
 
-          <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center mb-8">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <AppStoreButton dict={appStore} placement="hero" />
             <a href="#search" className="pa-btn-secondary">
               {dict.tryDemo}
@@ -57,20 +45,14 @@ export default function Hero({
             </a>
           </div>
 
-          <ul className="flex flex-wrap gap-2">
-            {dict.tags.map((tag, i) => (
-              <li
-                key={tag}
-                className="px-3 py-1.5 text-sm font-semibold rounded-full"
-                style={{ background: `var(--pa-${tagTints[i % 3]}-bg)`, color: `var(--pa-${tagTints[i % 3]}-fg)` }}
-              >
-                {tag}
-              </li>
+          <ul className="pa-meta mt-8">
+            {dict.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
             ))}
           </ul>
         </div>
 
-        <div className="relative flex justify-center pa-hero-enter pa-hero-enter-delayed">
+        <div className="flex justify-center">
           <PhoneScreenshot
             src={`/photoagent/screenshots/${screenshotLocale}/home.webp`}
             alt={dict.screenshotAlt}

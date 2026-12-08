@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useState, useRef } from 'react';
-import Reveal from './Reveal';
 import { PhoneFrame } from './DeviceFrame';
 import Image from 'next/image';
 import { screenshots } from './assets';
@@ -52,82 +51,70 @@ export default function FeatureExplorer({ dict }: { dict: Dictionary['explorer']
   const panel = dict.panels[activeTab];
 
   return (
-    <Reveal>
-      <section className="py-20 md:py-28 px-6 bg-(--lm-bg-warm)">
-        <div className="max-w-[1280px] mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-(--lm-text-primary) mb-3">
-              {dict.title}
-            </h2>
-            <p className="text-base sm:text-lg text-(--lm-text-secondary) max-w-xl mx-auto">
-              {dict.subtitle}
-            </p>
+    <section className="lm-section px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px]">
+        <h2 className="lm-h2">{dict.title}</h2>
+        <p className="lm-lead mt-3">{dict.subtitle}</p>
+
+        <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="mx-auto w-full max-w-[320px] lg:mx-0">
+            <PhoneFrame>
+              <Image
+                key={shotKey}
+                src={shotKey === 'watch' ? screenshots.watch.home : screenshots.iphone[shotKey]}
+                alt={panel?.title ?? ''}
+                width={shotKey === 'watch' ? 416 : 720}
+                height={shotKey === 'watch' ? 496 : 1560}
+                unoptimized
+                className="h-full w-full object-cover"
+              />
+            </PhoneFrame>
           </div>
 
-          <div className="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
-            <div className="max-w-[320px] mx-auto lg:mx-0 mb-8 lg:mb-0">
-              <PhoneFrame>
-                <Image
-                  key={shotKey}
-                  src={shotKey === 'watch' ? screenshots.watch.home : screenshots.iphone[shotKey]}
-                  alt={panel?.title ?? ''}
-                  width={shotKey === 'watch' ? 416 : 720}
-                  height={shotKey === 'watch' ? 496 : 1560}
-                  unoptimized
-                  className="w-full h-full object-cover"
-                />
-              </PhoneFrame>
-            </div>
-
-            <div>
-              <div
-                ref={tabListRef}
-                role="tablist"
-                aria-label="Feature screenshots"
-                onKeyDown={handleKeyDown}
-                className="flex gap-1 overflow-x-auto pb-2 mb-6"
-              >
-                {dict.panels.slice(0, panelCount).map((tab, i) => (
-                  <button
-                    key={tab.title}
-                    role="tab"
-                    id={`explorer-tab-${i}`}
-                    aria-selected={activeTab === i}
-                    aria-controls={`explorer-panel-${i}`}
-                    tabIndex={activeTab === i ? 0 : -1}
-                    onClick={() => setActiveTab(i)}
-                    className={`px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-colors ${
-                      activeTab === i
-                        ? 'bg-(--lm-brand) text-white'
-                        : 'text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-5)'
-                    }`}
-                  >
-                    {tab.title}
-                  </button>
-                ))}
-              </div>
-
+          <div className="min-w-0">
+            <div
+              ref={tabListRef}
+              role="tablist"
+              aria-label="Feature screenshots"
+              onKeyDown={handleKeyDown}
+              className="lm-tabs mb-6"
+            >
               {dict.panels.slice(0, panelCount).map((tab, i) => (
-                <div
+                <button
                   key={tab.title}
-                  id={`explorer-panel-${i}`}
-                  role="tabpanel"
-                  aria-labelledby={`explorer-tab-${i}`}
-                  hidden={activeTab !== i}
-                  className="max-w-sm"
+                  role="tab"
+                  id={`explorer-tab-${i}`}
+                  aria-selected={activeTab === i}
+                  aria-controls={`explorer-panel-${i}`}
+                  tabIndex={activeTab === i ? 0 : -1}
+                  onClick={() => setActiveTab(i)}
+                  className="lm-tab"
                 >
-                  {activeTab === i && (
-                    <div>
-                      <h3 className="text-xl font-semibold text-(--lm-text-primary) mb-2">{tab.title}</h3>
-                      <p className="text-sm sm:text-base text-(--lm-text-secondary) leading-relaxed">{tab.desc}</p>
-                    </div>
-                  )}
-                </div>
+                  {tab.title}
+                </button>
               ))}
             </div>
+
+            {dict.panels.slice(0, panelCount).map((tab, i) => (
+              <div
+                key={tab.title}
+                id={`explorer-panel-${i}`}
+                role="tabpanel"
+                aria-labelledby={`explorer-tab-${i}`}
+                hidden={activeTab !== i}
+                className="max-w-sm"
+              >
+                {activeTab === i && (
+                  <div>
+                    <h3 className="mb-2 text-xl font-semibold text-(--lm-text-primary)">{tab.title}</h3>
+                    <p className="text-sm leading-relaxed text-(--lm-text-secondary) sm:text-base">{tab.desc}</p>
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
-      </section>
-    </Reveal>
+      </div>
+    </section>
   );
 }

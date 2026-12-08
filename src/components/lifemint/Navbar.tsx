@@ -1,6 +1,6 @@
 'use client';
 
-import { type MouseEvent, useEffect, useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -10,16 +10,9 @@ import type { Dictionary } from './dictionaries/en';
 import { ICON_SRC, pageUrl, type Locale } from './site';
 
 export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary['navbar']; lang: Locale; languageLabel: string }) {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const isHomePage = pathname === pageUrl(lang) || pathname === `${pageUrl(lang)}/`;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   /** Modified clicks stay native, so the browser opens the link in a new tab or window. */
   const isPlainClick = (e: MouseEvent<HTMLAnchorElement>) =>
@@ -41,31 +34,18 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const linkClass =
-    'px-4 py-2 text-sm text-(--lm-text-secondary) hover:text-(--lm-text-primary) rounded-lg hover:bg-(--lm-tint-5) transition-all duration-200';
+  const linkClass = 'px-3 py-2 text-sm text-(--lm-text-secondary) hover:text-(--lm-text-primary) rounded-lg';
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-(--lm-white-80) backdrop-blur-md border-b border-(--lm-border)'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-[68px]">
-          <Link href={pageUrl(lang)} onClick={handleLogoClick} className="flex items-center gap-2.5 cursor-pointer" aria-label="Home">
-            <Image
-              src={ICON_SRC}
-              alt=""
-              width={32}
-              height={32}
-              className="w-8 h-8 rounded-lg object-cover shadow-xs"
-            />
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-(--lm-border) bg-(--lm-bg)">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between md:h-[68px]">
+          <Link href={pageUrl(lang)} onClick={handleLogoClick} className="flex cursor-pointer items-center gap-2.5" aria-label="Home">
+            <Image src={ICON_SRC} alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover" />
             <span className="text-base font-semibold tracking-tight text-(--lm-text-primary)">LifeMint</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden items-center gap-1 md:flex">
             <Link href={`${pageUrl(lang)}#pillars`} onClick={(e) => scrollTo(e, 'pillars')} className={linkClass}>
               {dict.features}
             </Link>
@@ -79,15 +59,15 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
               <LanguageSwitcher current={lang} label={languageLabel} onLanguageChange={() => {}} />
             </div>
             <ThemeToggle label={dict.theme} />
-            <Link href={`${pageUrl(lang)}#download`} onClick={(e) => scrollTo(e, 'download')} className="lm-btn-primary px-5 py-2 text-sm rounded-lg ml-2">
+            <Link href={`${pageUrl(lang)}#download`} onClick={(e) => scrollTo(e, 'download')} className="lm-btn-primary ml-2 text-sm">
               {dict.download}
             </Link>
           </div>
 
-          <div className="md:hidden flex items-center gap-1">
+          <div className="flex items-center gap-1 md:hidden">
             <ThemeToggle label={dict.theme} />
-            <button className="p-3 text-(--lm-text-secondary) hover:text-(--lm-text-primary) transition-colors" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen} aria-controls="mobile-menu">
-              <svg className="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button className="grid h-11 w-11 place-items-center text-(--lm-text-secondary) hover:text-(--lm-text-primary)" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen} aria-controls="mobile-menu">
+              <svg className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -99,17 +79,17 @@ export default function Navbar({ dict, lang, languageLabel }: { dict: Dictionary
         </div>
 
         {mobileOpen && (
-          <div id="mobile-menu" className="md:hidden pb-5 pt-1 flex flex-col gap-1 border-t border-(--lm-border) mt-1">
+          <div id="mobile-menu" className="mt-1 flex flex-col gap-1 border-t border-(--lm-border) pb-5 pt-1 md:hidden">
             {[
               { label: dict.features, id: 'pillars' },
               { label: dict.tryDemo, id: 'interactive-demo' },
               { label: dict.download, id: 'download' },
             ].map((item) => (
-              <Link key={item.id} href={`${pageUrl(lang)}#${item.id}`} onClick={(e) => scrollTo(e, item.id)} className="text-left text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-5) px-4 py-3 rounded-xl transition-all">
+              <Link key={item.id} href={`${pageUrl(lang)}#${item.id}`} onClick={(e) => scrollTo(e, item.id)} className="px-4 py-3 text-left text-(--lm-text-secondary) hover:text-(--lm-text-primary)">
                 {item.label}
               </Link>
             ))}
-            <Link href={pageUrl(lang, '/changelog')} onClick={() => setMobileOpen(false)} className="block text-left text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-5) px-4 py-3 rounded-xl transition-all">
+            <Link href={pageUrl(lang, '/changelog')} onClick={() => setMobileOpen(false)} className="block px-4 py-3 text-left text-(--lm-text-secondary) hover:text-(--lm-text-primary)">
               {dict.changelog}
             </Link>
             <div className="px-4 pt-1">

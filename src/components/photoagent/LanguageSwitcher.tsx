@@ -7,14 +7,10 @@ import { LANGUAGE_NAMES, LOCALES, pageUrl, type Locale } from './site';
 export default function LanguageSwitcher({
   current,
   label,
-  placement = 'below',
-  tone = 'page',
   subpath = '',
 }: {
   current: Locale;
   label: string;
-  placement?: 'below' | 'above';
-  tone?: 'page' | 'dark';
   subpath?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -43,8 +39,7 @@ export default function LanguageSwitcher({
     };
   }, [open]);
 
-  const buttonTone =
-    tone === 'dark' ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-(--pa-secondary) hover:text-(--pa-title) hover:bg-(--pa-coral-bg)';
+  const buttonTone = 'text-(--pa-secondary) hover:text-(--pa-title) hover:bg-(--pa-coral-bg)';
 
   return (
     <div className="relative inline-block text-left" ref={ref}>
@@ -54,7 +49,7 @@ export default function LanguageSwitcher({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
-        className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2 sm:px-3 min-h-[40px] text-sm font-semibold rounded-full transition-colors ${buttonTone}`}
+        className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2 sm:px-3 min-h-[40px] text-sm font-semibold rounded transition-colors ${buttonTone}`}
       >
         <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 max-[379px]:hidden" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
           <circle cx="12" cy="12" r="8.5" />
@@ -66,7 +61,7 @@ export default function LanguageSwitcher({
       {open && (
         <ul
           id={listId}
-          className={`absolute right-0 ${placement === 'above' ? 'bottom-full mb-2' : 'top-full mt-2'} w-40 py-1.5 pa-clay z-50`}
+          className="absolute right-0 top-full mt-2 w-40 py-1.5 pa-clay z-50"
         >
           {LOCALES.map((l) => (
             <li key={l}>

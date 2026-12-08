@@ -76,20 +76,16 @@ export default function HomePage() {
 
       <Section>
         <Container>
-          <div className="ps-panel flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 className="ps-h2 mb-2">{t.home.ctaTitle}</h2>
-              <p className="max-w-xl text-[var(--ps-muted)]">{t.home.ctaBody}</p>
-            </div>
-            <a
-              href={githubReleasesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ps-btn ps-btn-primary shrink-0"
-            >
-              {t.header.download}
-            </a>
-          </div>
+          <h2 className="ps-h2 mb-2">{t.home.ctaTitle}</h2>
+          <p className="ps-lead mb-6 max-w-xl">{t.home.ctaBody}</p>
+          <a
+            href={githubReleasesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ps-btn ps-btn-primary"
+          >
+            {t.header.download}
+          </a>
         </Container>
       </Section>
     </div>

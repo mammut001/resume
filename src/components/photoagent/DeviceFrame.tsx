@@ -13,10 +13,7 @@ interface PhoneScreenshotProps {
 export default function PhoneScreenshot({ src, alt, className = '', priority = false, sizes = '290px' }: PhoneScreenshotProps) {
   return (
     <div className={`relative ${className}`}>
-      <div
-        className="aspect-1320/2868 rounded-[34px] p-[7px] shadow-(--pa-shadow-lift)"
-        style={{ background: 'var(--pa-frame)' }}
-      >
+      <div className="aspect-1320/2868 pa-frame">
         <Image
           src={src}
           alt={alt}
@@ -35,7 +32,7 @@ export default function PhoneScreenshot({ src, alt, className = '', priority = f
 export function PhoneFrame({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <div className="rounded-[40px] p-[9px] shadow-(--pa-shadow-lift)" style={{ background: 'var(--pa-frame)' }}>
+      <div className="pa-frame rounded-[40px] p-[9px]">
         <div className="relative rounded-[32px] overflow-hidden bg-(--pa-page)">{children}</div>
       </div>
     </div>

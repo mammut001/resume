@@ -1,33 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Dictionary } from "./dictionaries/en";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { ICON_SRC, pageUrl, privacyUrl, supportUrl, type Locale } from "./site";
 
 export default function Navbar({ dict, lang }: { dict: Dictionary["nav"]; lang: Locale }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const close = () => setOpen(false);
   const linkClass = "dg-focus rounded px-3 py-2 hover:text-(--dg-ink)";
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors ${
-        scrolled || open
-          ? "border-b border-(--dg-line) bg-[color-mix(in_srgb,var(--dg-paper)_90%,transparent)] backdrop-blur-sm"
-          : "bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-(--dg-line) bg-(--dg-paper)">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-6">
         <Link href={pageUrl(lang)} className="dg-focus flex items-center gap-2.5 rounded-lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}

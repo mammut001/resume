@@ -5,7 +5,6 @@ import type { Dictionary, ExampleId } from './dictionaries/en';
 import { fill } from './site';
 import Glyph, { type GlyphName } from './Glyph';
 import PhotoBuddy from './PhotoBuddy';
-import Reveal from './Reveal';
 import { PhoneFrame } from './DeviceFrame';
 
 /** The web version of the first onboarding page: a drawn request field types a request and the matching tiles light up. */
@@ -116,15 +115,13 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
   const tiles = TILES[example];
 
   return (
-    <section ref={sectionRef} id="search" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16">
+    <section ref={sectionRef} id="search" className="pa-section px-4 sm:px-6 scroll-mt-16">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <Reveal>
-          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
-            {dict.title}
-          </h2>
-          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed max-w-lg mb-8">{dict.description}</p>
-          <div role="group" aria-label={dict.examplesLabel} className="flex flex-wrap gap-2.5">
+        <div>
+          <p className="pa-kicker">{dict.eyebrow}</p>
+          <h2 className="pa-h2 mt-3 text-balance">{dict.title}</h2>
+          <p className="pa-lead mt-3">{dict.description}</p>
+          <div role="group" aria-label={dict.examplesLabel} className="flex flex-wrap gap-2.5 mt-8">
             {EXAMPLES.map((id) => (
               <button
                 key={id}
@@ -138,9 +135,9 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
             ))}
           </div>
           <p className="text-sm text-(--pa-secondary) mt-6">{dict.note}</p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={120} className="flex justify-center">
+        <div className="flex justify-center">
           <PhoneFrame className="w-full max-w-[340px]">
             <div className="px-4 pt-8 pb-5 min-h-[460px] flex flex-col">
               <div className="flex items-center gap-3 mb-5">
@@ -193,7 +190,7 @@ export default function SearchDemo({ dict }: { dict: Dictionary['searchDemo'] })
               </div>
             </div>
           </PhoneFrame>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

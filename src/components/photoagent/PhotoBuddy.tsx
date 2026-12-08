@@ -2,9 +2,9 @@
  * The app's mascot, drawn as in PhotoAgent/DesignSystem/Components/PhotoBuddy.swift (100 × 100 canvas):
  * a cream photo frame with a sky-and-hill photo on top and a smiling face below.
  */
-export default function PhotoBuddy({ className = 'w-16 h-16', bob = false }: { className?: string; bob?: boolean }) {
+export default function PhotoBuddy({ className = 'w-16 h-16' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={`${className} ${bob ? 'pa-bob' : ''}`} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true" focusable="false">
       <defs>
         <clipPath id="buddy-window">
           <rect x="18" y="20" width="64" height="32" rx="10" />

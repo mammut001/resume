@@ -35,9 +35,6 @@ export default async function LifeMintLayout({ children, params }: { children: R
   return (
     <RootDocument lang={HREFLANG[lang]}>
       <div className="lm-root relative min-h-screen" lang={HREFLANG[lang]}>
-        <noscript>
-          <style>{'.lm-root .lm-reveal{opacity:1!important;transform:none!important}'}</style>
-        </noscript>
         <a href="#top" className="lm-skip-link">
           {dict.navbar.skip}
         </a>
