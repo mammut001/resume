@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import React from "react";
 
-export interface SectionProps extends React.HTMLAttributes<HTMLElement> {}
+export type SectionProps = React.HTMLAttributes<HTMLElement>;
 
 export function Section({ className, ...props }: SectionProps) {
   return (

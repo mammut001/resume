@@ -7,7 +7,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
       {LOCALES.map((l, i) => (
         <span key={l} className="flex items-center gap-1">
           {i > 0 && (
-            <span aria-hidden="true" className="text-[color:var(--dg-line)]">
+            <span aria-hidden="true" className="text-(--dg-line)">
               /
             </span>
           )}
@@ -16,8 +16,8 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
             hrefLang={HREFLANG[l]}
             lang={HREFLANG[l]}
             aria-current={l === lang ? "page" : undefined}
-            className={`dg-focus rounded px-0.5 hover:text-[color:var(--dg-ink)] ${
-              l === lang ? "text-[color:var(--dg-ink)]" : "text-[color:var(--dg-muted)]"
+            className={`dg-focus rounded px-0.5 hover:text-(--dg-ink) ${
+              l === lang ? "text-(--dg-ink)" : "text-(--dg-muted)"
             }`}
           >
             {LANGUAGE_NAMES[l]}

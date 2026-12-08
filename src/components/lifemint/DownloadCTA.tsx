@@ -5,10 +5,10 @@ export default function DownloadCTA({ dict }: { dict: Dictionary['download'] }) 
   return (
     <section id="download" className="py-28 md:py-36 px-6 relative overflow-hidden scroll-mt-20" style={{ background: 'var(--lm-brand-softer)' }}>
       <Reveal className="max-w-3xl mx-auto relative z-10 text-center">
-        <h2 className="text-[32px] sm:text-[40px] lg:text-[52px] font-semibold leading-[1.05] tracking-tight text-[color:var(--lm-text-primary)] mb-4">
+        <h2 className="text-[32px] sm:text-[40px] lg:text-[52px] font-semibold leading-[1.05] tracking-tight text-(--lm-text-primary) mb-4">
           {dict.title}
         </h2>
-        <p className="text-base sm:text-lg text-[color:var(--lm-text-secondary)] mb-10 max-w-md mx-auto">
+        <p className="text-base sm:text-lg text-(--lm-text-secondary) mb-10 max-w-md mx-auto">
           {dict.subtitle}
         </p>
         {dict.appStoreUrl === '#' ? (
@@ -29,7 +29,7 @@ export default function DownloadCTA({ dict }: { dict: Dictionary['download'] }) 
             {dict.appStore}
           </a>
         )}
-        <p className="text-[color:var(--lm-text-tertiary)] text-xs mt-6">{dict.footnote}</p>
+        <p className="text-(--lm-text-tertiary) text-xs mt-6">{dict.footnote}</p>
       </Reveal>
     </section>
   );

@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 import { marked } from "marked";
+import sanitizeHtml from "sanitize-html";
+import imageSize from "image-size";
 
 export interface PostFrontmatter {
   title: string;
@@ -21,6 +23,29 @@ export interface Post extends PostMeta {
 }
 
 const POSTS_DIR = path.join(process.cwd(), "content/posts");
+const PUBLIC_DIR = path.join(process.cwd(), "public");
+
+export function getImageDimensions(
+  src: string
+): { width: number; height: number } | null {
+  if (!src.startsWith("/")) return null;
+  const filePath = path.join(PUBLIC_DIR, path.normalize(src));
+  if (!filePath.startsWith(PUBLIC_DIR + path.sep)) return null;
+  try {
+    const { width, height } = imageSize(fs.readFileSync(filePath));
+    return width && height ? { width, height } : null;
+  } catch {
+    return null;
+  }
+}
+
+function escapeAttribute(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
 export function parseFrontmatter(fileContent: string): {
   data: Partial<PostFrontmatter>;
@@ -39,7 +64,7 @@ export function parseFrontmatter(fileContent: string): {
   const frontmatterRaw = normalized.slice(3, endMatch).trim();
   const content = normalized.slice(endMatch + 4).replace(/^\n+/, "");
 
-  const data: Record<string, any> = {};
+  const data: Record<string, string | string[]> = {};
   const lines = frontmatterRaw.split("\n");
   let currentKey: string | null = null;
 
@@ -51,8 +76,9 @@ export function parseFrontmatter(fileContent: string): {
     // List item under currentKey (e.g. - tag)
     if (currentKey && /^\s*-\s+/.test(line)) {
       const val = trimmed.replace(/^-\s+/, "").trim().replace(/^['"](.*)['"]$/, "$1");
-      if (Array.isArray(data[currentKey])) {
-        data[currentKey].push(val);
+      const existing = data[currentKey];
+      if (Array.isArray(existing)) {
+        existing.push(val);
       } else {
         data[currentKey] = [val];
       }
@@ -62,7 +88,7 @@ export function parseFrontmatter(fileContent: string): {
     const colonIndex = line.indexOf(":");
     if (colonIndex !== -1) {
       const key = line.slice(0, colonIndex).trim();
-      let val = line.slice(colonIndex + 1).trim();
+      const val = line.slice(colonIndex + 1).trim();
 
       if (!val) {
         currentKey = key;
@@ -94,17 +120,20 @@ export function parseFrontmatter(fileContent: string): {
     }
   }
 
+  const asString = (value: string | string[] | undefined) =>
+    typeof value === "string" ? value : undefined;
+
   return {
     data: {
-      title: data.title,
-      description: data.description,
-      date: data.date ? String(data.date) : undefined,
-      lang: data.lang,
-      cover: data.cover,
+      title: asString(data.title) ?? "",
+      description: asString(data.description) ?? "",
+      date: asString(data.date) ?? "",
+      lang: asString(data.lang),
+      cover: asString(data.cover),
       tags: Array.isArray(data.tags)
         ? data.tags
         : data.tags
-        ? [String(data.tags)]
+        ? [data.tags]
         : [],
     },
     content,
@@ -161,9 +190,69 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 
     marked.use({
       gfm: true,
+      renderer: {
+        image({ href, title, text }) {
+          const dims = href ? getImageDimensions(href) : null;
+          const attributes = [
+            `src="${escapeAttribute(href ?? "")}"`,
+            `alt="${escapeAttribute(text ?? "")}"`,
+            title ? `title="${escapeAttribute(title)}"` : "",
+            dims ? `width="${dims.width}" height="${dims.height}"` : "",
+            'loading="lazy"',
+            'decoding="async"',
+          ]
+            .filter(Boolean)
+            .join(" ");
+          return `<img ${attributes} />`;
+        },
+      },
     });
 
-    const html = await marked.parse(content);
+    const html = sanitizeHtml(await marked.parse(content), {
+      allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+        "img",
+        "iframe",
+        "figure",
+        "figcaption",
+        "h1",
+        "h2",
+        "del",
+      ]),
+      allowedAttributes: {
+        ...sanitizeHtml.defaults.allowedAttributes,
+        a: ["href", "name", "target", "rel", "title"],
+        div: ["class"],
+        img: [
+          "src",
+          "alt",
+          "title",
+          "width",
+          "height",
+          "loading",
+          "decoding",
+        ],
+        iframe: [
+          "src",
+          "title",
+          "loading",
+          "sandbox",
+          "allow",
+          "width",
+          "height",
+          "data-auto-height",
+        ],
+      },
+      allowedIframeHostnames: ["french.paytonpei.top"],
+      transformTags: {
+        iframe: (tagName, attribs) => ({
+          tagName,
+          attribs: {
+            ...attribs,
+            sandbox: "allow-scripts allow-same-origin",
+          },
+        }),
+      },
+    });
 
     return {
       slug: safeSlug,

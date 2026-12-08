@@ -48,14 +48,14 @@ export default function ProductGallery({ dict }: { dict: Dictionary['productGall
   const activeTheme = THEMES[activeTab];
 
   return (
-    <section className="py-20 md:py-28 px-6 bg-[color:var(--lm-bg-warm)] overflow-hidden">
+    <section className="py-20 md:py-28 px-6 bg-(--lm-bg-warm) overflow-hidden">
       <div className="max-w-[1280px] mx-auto">
         <Reveal>
           <div className="text-center mb-12">
-            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-[color:var(--lm-text-primary)] mb-3">
+            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.05] text-(--lm-text-primary) mb-3">
               {dict.title}
             </h2>
-            <p className="text-base sm:text-lg text-[color:var(--lm-text-secondary)] max-w-xl mx-auto">
+            <p className="text-base sm:text-lg text-(--lm-text-secondary) max-w-xl mx-auto">
               {dict.subtitle}
             </p>
           </div>
@@ -71,8 +71,8 @@ export default function ProductGallery({ dict }: { dict: Dictionary['productGall
                 aria-pressed={activeTab === idx}
                 className={`px-6 py-2.5 text-sm font-medium rounded-full transition-colors ${
                   activeTab === idx
-                    ? 'bg-[color:var(--lm-brand)] text-white'
-                    : 'bg-[color:var(--lm-tint-5)] text-[color:var(--lm-text-secondary)] hover:text-[color:var(--lm-text-primary)] hover:bg-[color:var(--lm-tint-10)]'
+                    ? 'bg-(--lm-brand) text-white'
+                    : 'bg-(--lm-tint-5) text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-10)'
                 }`}
               >
                 {theme.label}
@@ -92,7 +92,7 @@ export default function ProductGallery({ dict }: { dict: Dictionary['productGall
 
           {/* Right: Secondary panel and details */}
           <div className="flex flex-col gap-8 justify-center items-start">
-            <div className="w-full max-w-[240px] rounded-[24px] overflow-hidden border border-[color:var(--lm-border)] bg-[color:var(--lm-white)] p-2 lm-screenshot-enter" key={activeTab + '-sec'}>
+            <div className="w-full max-w-[240px] rounded-[24px] overflow-hidden border border-(--lm-border) bg-(--lm-white) p-2 lm-screenshot-enter" key={activeTab + '-sec'}>
               <Image
                 src={screenshots.iphone[activeTheme.secondary]}
                 alt=""
@@ -102,11 +102,11 @@ export default function ProductGallery({ dict }: { dict: Dictionary['productGall
                 className="w-full h-auto object-cover rounded-[16px]"
               />
             </div>
-            <div className="bg-[color:var(--lm-white-80)] backdrop-blur-md rounded-2xl border border-[color:var(--lm-border)] p-6 max-w-sm">
-              <h4 className="text-lg font-semibold text-[color:var(--lm-text-primary)] mb-2">
+            <div className="bg-(--lm-white-80) backdrop-blur-md rounded-2xl border border-(--lm-border) p-6 max-w-sm">
+              <h4 className="text-lg font-semibold text-(--lm-text-primary) mb-2">
                 {activeTheme.title}
               </h4>
-              <p className="text-sm sm:text-base text-[color:var(--lm-text-secondary)] leading-relaxed">
+              <p className="text-sm sm:text-base text-(--lm-text-secondary) leading-relaxed">
                 {activeTheme.description}
               </p>
             </div>
@@ -118,27 +118,27 @@ export default function ProductGallery({ dict }: { dict: Dictionary['productGall
           {THEMES.map((theme) => (
             <div
               key={theme.id}
-              className="snap-center shrink-0 w-[85vw] max-w-[320px] bg-[color:var(--lm-white)] rounded-3xl border border-[color:var(--lm-border)] p-6 flex flex-col justify-between"
+              className="snap-center shrink-0 w-[85vw] max-w-[320px] bg-(--lm-white) rounded-3xl border border-(--lm-border) p-6 flex flex-col justify-between"
             >
               <div className="mb-6">
-                <span className="text-xs font-semibold text-[color:var(--lm-brand-text)] tracking-wider uppercase mb-1.5 block">
+                <span className="text-xs font-semibold text-(--lm-brand-text) tracking-wider uppercase mb-1.5 block">
                   {theme.label}
                 </span>
-                <h3 className="text-lg font-semibold text-[color:var(--lm-text-primary)] mb-2">
+                <h3 className="text-lg font-semibold text-(--lm-text-primary) mb-2">
                   {theme.title}
                 </h3>
-                <p className="text-sm text-[color:var(--lm-text-secondary)] leading-relaxed">
+                <p className="text-sm text-(--lm-text-secondary) leading-relaxed">
                   {theme.description}
                 </p>
               </div>
 
-              <div className="relative flex justify-center items-end h-[340px] bg-[color:var(--lm-bg-warm)] rounded-2xl p-4 overflow-hidden">
+              <div className="relative flex justify-center items-end h-[340px] bg-(--lm-bg-warm) rounded-2xl p-4 overflow-hidden">
                 {/* Main Screenshot */}
                 <div className="w-[160px] z-10 translate-x-[-20px]">
                   <PhoneScreenshot src={theme.main} alt="" className="scale-95" />
                 </div>
                 {/* Secondary Screenshot */}
-                <div className="absolute w-[120px] right-4 bottom-4 z-0 rounded-[16px] overflow-hidden border border-[color:var(--lm-border)] bg-[color:var(--lm-white)] p-1">
+                <div className="absolute w-[120px] right-4 bottom-4 z-0 rounded-[16px] overflow-hidden border border-(--lm-border) bg-(--lm-white) p-1">
                   <Image src={screenshots.iphone[theme.secondary]} alt="" width={720} height={1560} unoptimized className="w-full h-auto rounded-[12px]" />
                 </div>
               </div>

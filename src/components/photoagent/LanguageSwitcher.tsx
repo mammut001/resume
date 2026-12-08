@@ -44,7 +44,7 @@ export default function LanguageSwitcher({
   }, [open]);
 
   const buttonTone =
-    tone === 'dark' ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-[color:var(--pa-secondary)] hover:text-[color:var(--pa-title)] hover:bg-[color:var(--pa-coral-bg)]';
+    tone === 'dark' ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-(--pa-secondary) hover:text-(--pa-title) hover:bg-(--pa-coral-bg)';
 
   return (
     <div className="relative inline-block text-left" ref={ref}>
@@ -76,7 +76,7 @@ export default function LanguageSwitcher({
                 lang={l === 'zh' ? 'zh-CN' : l}
                 aria-current={l === current ? 'page' : undefined}
                 onClick={() => setOpen(false)}
-                className={`block px-4 py-2.5 text-sm ${l === current ? 'font-bold text-[color:var(--pa-accent-text)]' : 'text-[color:var(--pa-body)] hover:bg-[color:var(--pa-coral-bg)]'}`}
+                className={`block px-4 py-2.5 text-sm ${l === current ? 'font-bold text-(--pa-accent-text)' : 'text-(--pa-body) hover:bg-(--pa-coral-bg)'}`}
               >
                 {LANGUAGE_NAMES[l]}
               </Link>

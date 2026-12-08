@@ -9,9 +9,10 @@ interface LanguageSwitcherProps {
     label: string;
     onLanguageChange?: () => void;
     isMobile?: boolean;
+    tone?: 'page' | 'dark';
 }
 
-export default function LanguageSwitcher({ current, label, onLanguageChange, isMobile = false }: LanguageSwitcherProps) {
+export default function LanguageSwitcher({ current, label, onLanguageChange, isMobile = false, tone = 'page' }: LanguageSwitcherProps) {
     const pathname = usePathname();
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
@@ -40,11 +41,16 @@ export default function LanguageSwitcher({ current, label, onLanguageChange, isM
         if (onLanguageChange) onLanguageChange();
     };
 
+    const buttonTone =
+        tone === 'dark'
+            ? 'text-white/80 hover:text-white hover:bg-white/10'
+            : 'text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-5)';
+
     return (
         <div className="relative inline-block text-left" ref={dropdownRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center gap-1 px-2.5 py-1.5 text-sm font-medium text-[color:var(--lm-text-secondary)] hover:text-[color:var(--lm-text-primary)] rounded-lg hover:bg-[color:var(--lm-tint-5)] transition-colors min-h-[36px]"
+                className={`flex items-center gap-1 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-colors min-h-[36px] ${buttonTone}`}
                 aria-label={label}
                 aria-expanded={isOpen}
             >
@@ -61,13 +67,13 @@ export default function LanguageSwitcher({ current, label, onLanguageChange, isM
             {isOpen && (
                 <>
                     <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-                    <div className={`absolute ${isMobile ? 'left-0' : 'right-0'} top-full mt-2 w-28 py-1 rounded-xl bg-[color:var(--lm-white)] border border-[color:var(--lm-border)] z-50 overflow-hidden max-h-64 overflow-y-auto`}>
+                    <div className={`absolute ${isMobile ? 'left-0' : 'right-0'} top-full mt-2 w-28 py-1 rounded-xl bg-(--lm-white) border border-(--lm-border) z-50 overflow-hidden max-h-64 overflow-y-auto`}>
                         {LOCALES.map((code) => (
                             <button
                                 key={code}
                                 lang={code === 'zh' ? 'zh-CN' : code}
                                 onClick={() => switchLanguage(code)}
-                                className={`w-full px-3 py-2 text-sm text-left hover:bg-[color:var(--lm-tint-5)] transition-colors ${current === code ? 'text-[color:var(--lm-brand-text)] font-semibold bg-[color:var(--lm-brand-soft-50)]' : 'text-[color:var(--lm-text-secondary)]'}`}
+                                className={`w-full px-3 py-2 text-sm text-left hover:bg-(--lm-tint-5) transition-colors ${current === code ? 'text-(--lm-brand-text) font-semibold bg-(--lm-brand-soft-50)' : 'text-(--lm-text-secondary)'}`}
                             >
                                 {LANGUAGE_LABELS[code]}
                             </button>

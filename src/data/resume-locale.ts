@@ -1,6 +1,7 @@
 "use client"
 
-import { type Lang, useLanguageStore } from "@/store/useLanguageStore"
+import { type Lang } from "@/store/useLanguageStore"
+import { useResumeLanguage } from "@/components/resume/language-context"
 
 const languageSuffixMap: Record<Lang, "" | "_fr" | "_cn"> = {
   english: "",
@@ -231,7 +232,7 @@ export const formatDateRange = (
 }
 
 export const useResumeLocale = () => {
-  const language = useLanguageStore((state) => state.name)
+  const language = useResumeLanguage()
 
   return {
     language,

@@ -14,7 +14,7 @@ export default function PhoneScreenshot({ src, alt, className = '', priority = f
   return (
     <div className={`relative ${className}`}>
       <div
-        className="aspect-[1320/2868] rounded-[34px] p-[7px] shadow-[var(--pa-shadow-lift)]"
+        className="aspect-1320/2868 rounded-[34px] p-[7px] shadow-(--pa-shadow-lift)"
         style={{ background: 'var(--pa-frame)' }}
       >
         <Image
@@ -24,7 +24,7 @@ export default function PhoneScreenshot({ src, alt, className = '', priority = f
           height={1434}
           sizes={sizes}
           priority={priority}
-          className="w-full h-full object-cover rounded-[28px] bg-[var(--pa-page)]"
+          className="w-full h-full object-cover rounded-[28px] bg-(--pa-page)"
         />
       </div>
     </div>
@@ -35,8 +35,8 @@ export default function PhoneScreenshot({ src, alt, className = '', priority = f
 export function PhoneFrame({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <div className="rounded-[40px] p-[9px] shadow-[var(--pa-shadow-lift)]" style={{ background: 'var(--pa-frame)' }}>
-        <div className="relative rounded-[32px] overflow-hidden bg-[var(--pa-page)]">{children}</div>
+      <div className="rounded-[40px] p-[9px] shadow-(--pa-shadow-lift)" style={{ background: 'var(--pa-frame)' }}>
+        <div className="relative rounded-[32px] overflow-hidden bg-(--pa-page)">{children}</div>
       </div>
     </div>
   );

@@ -22,11 +22,11 @@ export default function FeatureGrid({ dict }: { dict: Dictionary['features'] }) 
     <section id="features" className="py-20 md:py-28 px-4 sm:px-6 scroll-mt-16">
       <div className="max-w-[1200px] mx-auto">
         <Reveal className="max-w-2xl mb-10">
-          <p className="text-sm font-semibold tracking-wide uppercase text-[color:var(--pa-accent-text)] mb-3">{dict.eyebrow}</p>
-          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-[color:var(--pa-title)] mb-4 text-balance">
+          <p className="text-sm font-semibold tracking-wide uppercase text-(--pa-accent-text) mb-3">{dict.eyebrow}</p>
+          <h2 className="text-[30px] sm:text-[40px] font-bold leading-tight tracking-tight text-(--pa-title) mb-4 text-balance">
             {dict.title}
           </h2>
-          <p className="text-base sm:text-lg text-[color:var(--pa-secondary)] leading-relaxed">{dict.description}</p>
+          <p className="text-base sm:text-lg text-(--pa-secondary) leading-relaxed">{dict.description}</p>
         </Reveal>
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {ORDER.map(({ id, glyph, tint }, i) => (
@@ -39,8 +39,8 @@ export default function FeatureGrid({ dict }: { dict: Dictionary['features'] }) 
                   <Glyph name={glyph} className="w-6 h-6" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-base font-bold text-[color:var(--pa-title)] mb-1">{dict.items[id].title}</h3>
-                  <p className="text-[14.5px] text-[color:var(--pa-secondary)] leading-relaxed">{dict.items[id].body}</p>
+                  <h3 className="text-base font-bold text-(--pa-title) mb-1">{dict.items[id].title}</h3>
+                  <p className="text-[14.5px] text-(--pa-secondary) leading-relaxed">{dict.items[id].body}</p>
                 </div>
               </Reveal>
             </li>

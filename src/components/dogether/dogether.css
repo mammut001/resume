@@ -13,8 +13,8 @@
   --dg-ink: #1e1b18;
   --dg-muted: #6b6560;
   --dg-line: #e8e0d8;
-  --dg-brand: #d9764a;
-  --dg-brand-hover: #c46538;
+  --dg-brand: #b4552b;
+  --dg-brand-hover: #a04822;
   --dg-brand-deep: #7a3a24;
   --dg-brand-soft: #fff0e6;
   --dg-brand-border: #ffe4d1;
@@ -28,6 +28,8 @@
     Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Same guard as .lm-root: a wide strip must never scroll the page sideways. */
+  overflow-x: clip;
 }
 
 .dark .dg-root {
@@ -66,7 +68,7 @@ html:has(.dg-root) {
   font-weight: 600;
   line-height: 1;
   color: #fff;
-  background: #d9764a;
+  background: #b4552b;
   border-radius: 999px;
   border: none;
   cursor: pointer;
@@ -75,7 +77,7 @@ html:has(.dg-root) {
 }
 
 .dg-root .dg-btn-primary:hover {
-  background: #c46538;
+  background: #a04822;
   transform: translateY(-1px);
 }
 

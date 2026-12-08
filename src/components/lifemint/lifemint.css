@@ -7,10 +7,11 @@
  */
 .lm-root {
   color-scheme: light;
-  --lm-brand: #2f9a5f;
-  --lm-brand-hover: #268550;
+  /* White text sits on this fill, so it has to clear 4.5:1. */
+  --lm-brand: #268550;
+  --lm-brand-hover: #1f803c;
   /* Brand green used as text, on the page and on cards. */
-  --lm-brand-text: #2f9a5f;
+  --lm-brand-text: #1c7a3a;
   --lm-brand-dark-text: #1f803c;
   --lm-brand-deep: #0f3324;
   --lm-brand-soft: #dff3e6;
@@ -38,7 +39,7 @@
 
   --lm-text-primary: #172019;
   --lm-text-secondary: #5d675f;
-  --lm-text-tertiary: #8b948c;
+  --lm-text-tertiary: #5f6860;
 
   --lm-border: rgba(23, 32, 25, 0.09);
   --lm-border-strong: rgba(23, 32, 25, 0.15);
@@ -80,8 +81,8 @@
 
 .dark .lm-root {
   color-scheme: dark;
-  --lm-brand: #2f9a5f;
-  --lm-brand-hover: #37ad6b;
+  --lm-brand: #268550;
+  --lm-brand-hover: #1f803c;
   --lm-brand-text: #4cc584;
   --lm-brand-dark-text: #6fd49a;
   --lm-brand-deep: #0b2a1c;

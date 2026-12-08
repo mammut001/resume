@@ -19,10 +19,12 @@ import {
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPosts();
   const baseUrl = "https://cv.paytonpei.top";
+  // Derived from content so the sitemap is byte-identical between builds.
+  const latestPostDate = new Date(posts[0]?.date || "2026-11-25");
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/posts/${post.slug}`,
-    lastModified: post.date ? new Date(post.date) : new Date(),
+    lastModified: post.date ? new Date(post.date) : undefined,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -81,13 +83,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: latestPostDate,
       changeFrequency: "weekly",
       priority: 1.0,
+      alternates: {
+        languages: {
+          en: baseUrl,
+          fr: `${baseUrl}/fr`,
+          "zh-CN": `${baseUrl}/zh`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/fr`,
+      lastModified: latestPostDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: baseUrl,
+          fr: `${baseUrl}/fr`,
+          "zh-CN": `${baseUrl}/zh`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/zh`,
+      lastModified: latestPostDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: baseUrl,
+          fr: `${baseUrl}/fr`,
+          "zh-CN": `${baseUrl}/zh`,
+        },
+      },
     },
     {
       url: `${baseUrl}/posts`,
-      lastModified: new Date(),
+      lastModified: latestPostDate,
       changeFrequency: "daily",
       priority: 0.8,
     },

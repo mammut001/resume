@@ -10,22 +10,22 @@ export default function Hero({ dict }: { dict: Dictionary['hero'] }) {
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8 w-full">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="lm-hero-enter">
-            <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[color:var(--lm-brand-dark-text)] mb-4">
+            <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-(--lm-brand-dark-text) mb-4">
               LifeMint
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[color:var(--lm-brand-soft)] border border-[color:var(--lm-brand-20)] mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--lm-brand)]" />
-              <span className="text-sm font-medium text-[color:var(--lm-brand-dark-text)]">{dict.badge}</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-(--lm-brand-soft) border border-(--lm-brand-20) mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-(--lm-brand)" />
+              <span className="text-sm font-medium text-(--lm-brand-dark-text)">{dict.badge}</span>
             </div>
 
-            <h1 className="text-[38px] sm:text-[52px] lg:text-[64px] font-semibold leading-[0.98] tracking-tight text-[color:var(--lm-text-primary)] mb-5">
+            <h1 className="text-[38px] sm:text-[52px] lg:text-[64px] font-semibold leading-[0.98] tracking-tight text-(--lm-text-primary) mb-5">
               {titleLines.map((line, i) => (
                 <span key={i}>{line}{i < titleLines.length - 1 ? <br /> : ''}</span>
               ))}
             </h1>
 
-            <p className="text-base sm:text-lg text-[color:var(--lm-text-secondary)] leading-relaxed max-w-lg mb-8">
+            <p className="text-base sm:text-lg text-(--lm-text-secondary) leading-relaxed max-w-lg mb-8">
               {dict.description}
             </p>
 

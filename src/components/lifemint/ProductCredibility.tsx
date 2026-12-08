@@ -48,14 +48,14 @@ const ICON_COLORS: Record<CredibilityIcon, string | undefined> = {
 export default function ProductCredibility({ dict }: { dict: Dictionary['credibility'] }) {
   return (
     <Reveal>
-      <section className="border-y border-[color:var(--lm-border)] bg-[color:var(--lm-white)]">
+      <section className="border-y border-(--lm-border) bg-(--lm-white)">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
           <div className="flex items-center gap-8 md:gap-12 lg:gap-16 overflow-x-auto py-5 justify-center">
             {dict.items.map((label, i) => {
               const id = (Object.keys(ICONS) as CredibilityIcon[])[i] ?? 'globe';
               const color = ICON_COLORS[id];
               return (
-              <div key={label} className="flex items-center gap-2.5 text-[color:var(--lm-text-secondary)] flex-shrink-0">
+              <div key={label} className="flex items-center gap-2.5 text-(--lm-text-secondary) shrink-0">
                 {ICONS[id]}
                 <span
                   className="text-sm font-medium whitespace-nowrap"
