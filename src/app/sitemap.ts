@@ -128,6 +128,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/kanjo`,
+      lastModified: new Date("2026-12-09"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/kanjo/privacy`,
       lastModified: new Date("2026-11-09"),
       changeFrequency: "yearly",
@@ -135,7 +141,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/apps`,
-      lastModified: new Date("2026-11-25"),
+      lastModified: new Date("2026-12-09"),
       changeFrequency: "yearly",
       priority: 0.4,
     },

@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
+import type React from "react";
 import Image from "next/image";
-import { TextLink } from "@/components/app-docs";
+import { ExternalLink, TextLink } from "@/components/app-docs";
+import {
+  APP_STORE_LIVE,
+  APP_STORE_URL,
+  ISSUES_URL,
+} from "@/components/kanjo/site";
 import AppleLogo from "@/components/photoagent/AppleLogo";
 import { RESUME_DATA } from "@/data/resume-data";
 
+const description = `Apps by ${RESUME_DATA.name}: PhotoAgent, Dogether, LifeMint and Kanjo, with screenshots and technical highlights.`;
+
 export const metadata: Metadata = {
   title: "Apps",
-  description: `iPhone apps by ${RESUME_DATA.name} on the App Store: PhotoAgent, Dogether and LifeMint, with screenshots and technical highlights.`,
+  description,
   alternates: {
     canonical: "/apps",
   },
@@ -15,13 +23,13 @@ export const metadata: Metadata = {
     siteName: "Apps",
     url: "/apps",
     title: "Apps",
-    description: `iPhone apps by ${RESUME_DATA.name} on the App Store: PhotoAgent, Dogether and LifeMint, with screenshots and technical highlights.`,
+    description,
     images: [RESUME_DATA.avatarUrl],
   },
   twitter: {
     card: "summary_large_image",
     title: "Apps",
-    description: `iPhone apps by ${RESUME_DATA.name} on the App Store: PhotoAgent, Dogether and LifeMint, with screenshots and technical highlights.`,
+    description,
     images: [RESUME_DATA.avatarUrl],
   },
 };
@@ -33,7 +41,7 @@ type ShowcaseApp = {
   icon: string;
   tagline: Bilingual;
   platforms: string;
-  appStore: string;
+  appStore?: string;
   site: string;
   privacy: string;
   support: string;
@@ -147,16 +155,48 @@ const SHOWCASE: ShowcaseApp[] = [
     ],
     stack: ["Swift", "SwiftUI", "StoreKit 2", "WidgetKit", "Live Activities", "WatchConnectivity", "watchOS"],
   },
-];
-
-// Not on the App Store yet; listed for its privacy policy.
-const OTHER_APPS = [
   {
     name: "Kanjo",
-    summary: "AI coding cost ledger for Mac, with an iPhone companion. AI 编码成本账本。",
+    icon: "/kanjo/icon.webp",
+    tagline: {
+      en: "What your AI coding agents cost per git repository, on iPhone, Mac and Windows.",
+      zh: "每个 git 仓库的 AI 编码成本账本，支持 iPhone、Mac 和 Windows。",
+    },
+    platforms: "iPhone · macOS · Windows",
+    appStore: APP_STORE_LIVE ? APP_STORE_URL : undefined,
+    site: "/kanjo",
     privacy: "/kanjo/privacy",
+    support: ISSUES_URL,
+    screenshots: [
+      { src: "/kanjo/screenshots/overview-dark.webp", alt: "Kanjo overview with the treemap of repositories by cost", width: 720, height: 1520 },
+      { src: "/kanjo/screenshots/agents-dark.webp", alt: "Kanjo agents view", width: 720, height: 1446 },
+      { src: "/kanjo/screenshots/detail-light.webp", alt: "Kanjo project detail", width: 720, height: 1800 },
+    ],
+    highlights: [
+      {
+        en: "Local-first: Kanjo for Mac reads the logs your coding agents already keep on your Mac and computes usage from token counts, file paths and timestamps. It never stores conversation text.",
+        zh: "本地优先：Mac 版读取 AI 编程工具已保存在本机的日志，只根据 token 数、文件路径和时间戳计算用量，从不保存对话内容。",
+      },
+      {
+        en: "Attribution by what a session touched, not where it started: one repo with 80% or more of the points takes the whole session, otherwise the cost splits by points, and a project is identified by its git remote so worktrees and clones count once. Whatever cannot be placed stays in an explicit unattributed bucket.",
+        zh: "按会话实际读写的文件归属，而不是按启动位置：某个仓库拿到 80% 以上的权重就独占整个会话，否则按权重分摊；项目以 git remote 识别，worktree 和多份克隆计为同一个项目。无法归属的花费始终单独显示。",
+      },
+      {
+        en: "The iPhone app reads a usage snapshot from your own iCloud private database: no account, no server, no analytics. Every amount is an API-equivalent estimate shown next to your plan's flat fee, with 5-hour and weekly quota windows.",
+        zh: "iPhone 版从你自己的 iCloud 私有数据库读取用量快照：没有账号、没有服务器、没有统计分析。所有金额都是 API 等价估算，并与订阅的固定月费并排显示，同时给出 5 小时和每周额度。",
+      },
+    ],
+    stack: ["Swift", "SwiftUI", "Python", "CloudKit", "WidgetKit", "Sparkle", "macOS", "Windows"],
   },
 ];
+
+function AppLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return href.startsWith("http") ? (
+    <ExternalLink href={href}>{children}</ExternalLink>
+  ) : (
+    <TextLink href={href}>{children}</TextLink>
+  );
+}
 
 function AppCard({ app }: { app: ShowcaseApp }) {
   return (
@@ -220,13 +260,17 @@ function AppCard({ app }: { app: ShowcaseApp }) {
 
       <p className="text-sm sm:text-base">
         <AppleLogo className="mr-1 inline size-4 -translate-y-0.5" />
-        <TextLink href={app.appStore}>App Store</TextLink>
+        {app.appStore ? (
+          <AppLink href={app.appStore}>App Store</AppLink>
+        ) : (
+          <span className="text-muted-foreground">App Store · 即将上架</span>
+        )}
         {" · "}
-        <TextLink href={app.site}>Website · 介绍页</TextLink>
+        <AppLink href={app.site}>Website · 介绍页</AppLink>
         {" · "}
-        <TextLink href={app.privacy}>Privacy · 隐私政策</TextLink>
+        <AppLink href={app.privacy}>Privacy · 隐私政策</AppLink>
         {" · "}
-        <TextLink href={app.support}>Support · 支持</TextLink>
+        <AppLink href={app.support}>Support · 支持</AppLink>
       </p>
     </section>
   );
@@ -238,8 +282,8 @@ export default function AppsPage() {
       <header className="space-y-3 border-b border-border/60 pb-8">
         <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">Apps</h1>
         <p className="text-base text-muted-foreground sm:text-lg">
-          iPhone apps I designed, built and shipped to the App Store on my own.
-          我独立设计、开发并上架 App Store 的 iPhone 应用。
+          Apps I designed, built and shipped on my own.
+          我独立设计、开发并发布的 App。
         </p>
       </header>
 
@@ -248,23 +292,6 @@ export default function AppsPage() {
           <AppCard key={app.name} app={app} />
         ))}
       </div>
-
-      <section aria-labelledby="other-apps" className="mt-10 space-y-4">
-        <h2 id="other-apps" className="text-lg font-semibold tracking-tight">
-          Other apps · 其他应用
-        </h2>
-        <ul className="space-y-4">
-          {OTHER_APPS.map((app) => (
-            <li key={app.name} className="space-y-1">
-              <h3 className="font-semibold">{app.name}</h3>
-              <p className="text-sm text-muted-foreground sm:text-base">{app.summary}</p>
-              <p className="text-sm sm:text-base">
-                <TextLink href={app.privacy}>Privacy Policy · 隐私政策</TextLink>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <p className="mt-12 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:text-sm">
         <TextLink href="/">Résumé</TextLink>
