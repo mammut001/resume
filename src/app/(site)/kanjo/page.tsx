@@ -152,7 +152,7 @@ const SCREENSHOTS: {
 }[] = [
   {
     src: "/kanjo/screenshots/overview-dark.webp",
-    alt: "Kanjo overview: total cost, subscription value and a treemap of repositories by cost",
+    alt: "Kanjo overview: total cost, a treemap of repositories by cost and the project list",
     width: 720,
     height: 1520,
   },
