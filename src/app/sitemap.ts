@@ -129,9 +129,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/kanjo`,
-      lastModified: new Date("2026-12-09"),
+      lastModified: new Date("2026-12-10"),
       changeFrequency: "monthly",
       priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/kanjo/changelog`,
+      lastModified: new Date("2026-12-10"),
+      changeFrequency: "weekly",
+      priority: 0.4,
     },
     {
       url: `${baseUrl}/kanjo/privacy`,

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ExternalLink, TextLink } from "@/components/app-docs";
+import Link from "next/link";
+import "@/components/kanjo/kanjo.css";
+import Footer from "@/components/kanjo/Footer";
+import Navbar, { type NavLink } from "@/components/kanjo/Navbar";
 import {
   APP_STORE_LIVE,
   APP_STORE_URL,
@@ -8,6 +11,7 @@ import {
   GITHUB_URL,
   ISSUES_URL,
   KANJO_PATH,
+  PRIVACY_PATH,
   RELEASES_URL,
 } from "@/components/kanjo/site";
 import AppleLogo from "@/components/photoagent/AppleLogo";
@@ -44,6 +48,14 @@ export const metadata: Metadata = {
 };
 
 type Bilingual = { en: string; zh: string };
+
+const NAV_LINKS: NavLink[] = [
+  { href: "#features", label: "Features · 功能" },
+  { href: "#how", label: "How · 原理" },
+  { href: "#privacy", label: "Privacy · 隐私" },
+  { href: "#screens", label: "Screens · 截图" },
+  { href: "#get", label: "Get · 获取" },
+];
 
 const FEATURES: { name: Bilingual; body: Bilingual }[] = [
   {
@@ -178,331 +190,288 @@ const SCREENSHOTS: {
 
 export default function KanjoPage() {
   return (
-    <main
-      id="main-content"
-      className="mx-auto min-h-screen w-full max-w-[960px] bg-background px-4 py-8 font-sans text-foreground antialiased sm:px-6 sm:py-12"
-    >
-      <header className="space-y-6 border-b border-border/60 pb-10">
-        <div className="flex items-center gap-4">
-          <Image
-            src="/kanjo/icon.webp"
-            alt=""
-            width={72}
-            height={72}
-            priority
-            className="h-16 w-16 rounded-[22%] border border-border/60 sm:h-[72px] sm:w-[72px]"
-          />
-          <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
-              Kanjo 勘定
-            </h1>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              AI coding cost per repo · 每个 git 仓库的 AI 成本账本
-            </p>
-          </div>
-        </div>
+    <div className="kj-root">
+      <a href="#main-content" className="kj-skip-link">
+        Skip to content · 跳到正文
+      </a>
 
-        <div className="space-y-1">
-          <p className="text-lg sm:text-xl">
+      <Navbar
+        links={NAV_LINKS}
+        cta={{ href: "#get", label: "Download · 下载" }}
+        themeLabel="Toggle theme · 切换主题"
+        menuLabel="Menu · 菜单"
+      />
+
+      <main id="main-content">
+        <section className="kj-wrap kj-section kj-hero" id="top">
+          <p className="kj-kicker">iPhone · macOS · Windows · CLI</p>
+          <h1 className="kj-h1">
             How much did your AI coding agents cost, per project?
+            <br />
+            <span className="kj-h1-accent">你的 AI 编程助手，每个项目花了多少钱？</span>
+          </h1>
+          <p className="kj-lead">
+            Kanjo for iPhone shows the numbers Kanjo for Mac works out from your local agent logs: total cost, tokens,
+            sessions, and the split by project, agent and model.
           </p>
-          <p className="text-base text-muted-foreground sm:text-lg">
-            你的 AI 编程助手，每个项目花了多少钱？
+          <p className="kj-lead-zh">
+            Kanjo iPhone 版展示 Mac 版 Kanjo 根据本机 AI 编程工具日志算出的结果：总花费、token、会话数，以及按项目、按工具、按模型的拆分。
           </p>
-        </div>
 
-        <p className="max-w-[720px] text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Kanjo for iPhone shows the numbers Kanjo for Mac works out from your
-          local agent logs: total cost, tokens, sessions, and the split by
-          project, agent and model.
-          <br />
-          Kanjo iPhone 版展示 Mac 版 Kanjo 根据本机 AI 编程工具日志算出的结果：总花费、token、会话数，以及按项目、按工具、按模型的拆分。
-        </p>
-
-        <div className="flex flex-wrap items-center gap-3">
-          {APP_STORE_LIVE ? (
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-            >
-              <AppleLogo className="size-4" />
-              Download on the App Store · App Store 下载
-            </a>
-          ) : (
-            <span
-              aria-disabled="true"
-              className="inline-flex items-center gap-2 rounded-lg border border-border/60 px-4 py-2 text-sm font-medium text-muted-foreground"
-            >
-              <AppleLogo className="size-4" />
-              App Store · 即将上架
-            </span>
-          )}
-          <span className="text-sm sm:text-base">
-            <ExternalLink href={RELEASES_URL}>
-              Kanjo for Mac · Mac 版下载
-            </ExternalLink>
-            {" · "}
-            <ExternalLink href={GITHUB_URL}>GitHub</ExternalLink>
-          </span>
-        </div>
-
-        <p className="text-xs text-muted-foreground sm:text-sm">
-          Free and open source (MIT). The iPhone app is a read-only companion to
-          Kanjo for Mac, which does the work on your Mac.
-          <br />
-          免费开源（MIT）。iPhone 版是 Mac 版的只读配套 App，所有计算都在你的 Mac 上完成。
-        </p>
-      </header>
-
-      <section aria-labelledby="features" className="mt-10 space-y-5">
-        <h2
-          id="features"
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
-          What the iPhone app shows · iPhone 版展示什么
-        </h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {FEATURES.map((feature) => (
-            <li
-              key={feature.name.en}
-              className="rounded-lg border border-border/60 p-4"
-            >
-              <h3 className="font-semibold">
-                {feature.name.en} · {feature.name.zh}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {feature.body.en}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                {feature.body.zh}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Home and Lock Screen widgets show the same numbers. With no snapshot
-          in iCloud, tap Preview Sample Data to try the full interface.
-          <br />
-          主屏和锁屏小组件显示同样的数据。iCloud 里还没有快照时，点 Preview Sample Data 就能体验完整界面。
-        </p>
-      </section>
-
-      <section aria-labelledby="how" className="mt-12 space-y-5">
-        <h2 id="how" className="text-xl font-semibold tracking-tight sm:text-2xl">
-          How it works · 工作方式
-        </h2>
-        <ol className="space-y-4">
-          {STEPS.map((step, index) => (
-            <li key={step.name.en} className="flex gap-4">
-              <span
-                aria-hidden="true"
-                className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-border/60 font-mono text-sm text-muted-foreground"
-              >
-                {index + 1}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            {APP_STORE_LIVE ? (
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="kj-btn-primary">
+                <AppleLogo className="size-4" />
+                Download on the App Store · App Store 下载
+              </a>
+            ) : (
+              <span aria-disabled="true" className="kj-btn-disabled">
+                <AppleLogo className="size-4" />
+                App Store · 即将上架
               </span>
-              <div className="space-y-1">
-                <h3 className="font-semibold">
-                  {step.name.en} · {step.name.zh}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {step.body.en}
+            )}
+            <span className="text-[15px]">
+              <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+                Kanjo for Mac · Mac 版下载
+              </a>
+              {" · "}
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+                GitHub
+              </a>
+            </span>
+          </div>
+
+          <ul className="kj-meta">
+            <li>Free and open source (MIT)</li>
+            <li>免费开源（MIT）</li>
+            <li>iPhone 版是 Mac 版的只读配套 App</li>
+          </ul>
+        </section>
+
+        <section className="kj-wrap kj-section" id="features" aria-labelledby="features-heading">
+          <p className="kj-kicker">What the iPhone app shows</p>
+          <h2 className="kj-h2" id="features-heading">
+            What the iPhone app shows · iPhone 版展示什么
+          </h2>
+          <div className="kj-rows">
+            {FEATURES.map((feature) => (
+              <div className="kj-row" key={feature.name.en}>
+                <div className="kj-row-head">
+                  {feature.name.en} · {feature.name.zh}
+                </div>
+                <div className="kj-row-body">
+                  <p className="kj-body">{feature.body.en}</p>
+                  <p className="kj-body">{feature.body.zh}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="kj-body mt-6 max-w-[62ch]">
+            Home and Lock Screen widgets show the same numbers. With no snapshot in iCloud, tap Preview Sample Data to
+            try the full interface.
+          </p>
+          <p className="kj-body max-w-[62ch]">
+            主屏和锁屏小组件显示同样的数据。iCloud 里还没有快照时，点 Preview Sample Data 就能体验完整界面。
+          </p>
+        </section>
+
+        <section className="kj-wrap kj-section" id="how" aria-labelledby="how-heading">
+          <p className="kj-kicker">How it works</p>
+          <h2 className="kj-h2" id="how-heading">
+            How it works · 工作方式
+          </h2>
+          <div className="kj-rows">
+            {STEPS.map((step, index) => (
+              <div className="kj-row" key={step.name.en}>
+                <div>
+                  <div className="kj-row-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <div className="kj-row-head">
+                    {step.name.en} · {step.name.zh}
+                  </div>
+                </div>
+                <div className="kj-row-body">
+                  <p className="kj-body">{step.body.en}</p>
+                  <p className="kj-body">{step.body.zh}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="kj-wrap kj-section" id="privacy" aria-labelledby="privacy-heading">
+          <p className="kj-kicker">Private by design</p>
+          <h2 className="kj-h2" id="privacy-heading">
+            Private by design · 隐私优先
+          </h2>
+          <ul className="kj-list">
+            {PRIVACY.map((item) => (
+              <li key={item.en}>
+                <p className="kj-body">{item.en}</p>
+                <p className="kj-body">{item.zh}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[15px]">
+            <Link href={PRIVACY_PATH} className="kj-link">
+              Privacy Policy · 隐私政策
+            </Link>
+          </p>
+        </section>
+
+        <section className="kj-wrap kj-section" id="numbers" aria-labelledby="numbers-heading">
+          <p className="kj-kicker">What the numbers mean</p>
+          <h2 className="kj-h2" id="numbers-heading">
+            What the numbers mean · 数字代表什么
+          </h2>
+          <p className="kj-lead text-[15px]">
+            Every amount is an API-equivalent estimate: tokens × public API price. It is what the same work would have
+            cost on pay-as-you-go billing, not what you paid. If you pay a subscription, the app shows your plan&apos;s
+            flat fee next to that number so you can see the multiplier. The note sits next to every total and cannot be
+            hidden.
+          </p>
+          <p className="kj-lead-zh text-[15px]">
+            所有金额都是 API 等价估算：token 数 × 公开 API 价格，也就是同样的工作量按按量计费要花多少钱，不是你实际付的钱。如果你用的是订阅，App 会把订阅的固定月费放在这个数字旁边，让你看到倍数。这个说明出现在每个总额旁边，且不能隐藏。
+          </p>
+        </section>
+
+        <section className="kj-wrap kj-section" id="screens" aria-labelledby="screens-heading">
+          <p className="kj-kicker">Screenshots</p>
+          <h2 className="kj-h2" id="screens-heading">
+            Screenshots · 截图
+          </h2>
+          <p className="kj-lead text-[15px]">
+            Kanjo for Mac, with its bundled sample data. The iPhone app shows the same numbers.
+          </p>
+          <p className="kj-lead-zh text-[15px]">Mac 版截图，使用内置示例数据。iPhone 版展示同样的数据。</p>
+          <div className="kj-shots">
+            {SCREENSHOTS.map((shot) => (
+              <figure className="kj-figure" key={shot.src}>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  sizes="(min-width: 768px) 340px, 45vw"
+                  className="kj-shot"
+                />
+                <figcaption className="kj-caption">{shot.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <figure className="kj-figure kj-wide">
+            <Image
+              src="/kanjo/screenshots/share.webp"
+              alt="Kanjo share card: total cost, project mosaic, per-agent tokens and token totals"
+              width={1280}
+              height={856}
+              sizes="(min-width: 1120px) 1072px, 100vw"
+              className="kj-shot"
+            />
+            <figcaption className="kj-caption">
+              Kanjo share card: total cost, project mosaic, per-agent tokens and token totals
+            </figcaption>
+          </figure>
+        </section>
+
+        <section className="kj-wrap kj-section" id="agents" aria-labelledby="agents-heading">
+          <p className="kj-kicker">Supported agents</p>
+          <h2 className="kj-h2" id="agents-heading">
+            Supported agents · 支持的 AI 工具
+          </h2>
+          <p className="kj-lead text-[15px]">
+            Kanjo for Mac reads the logs of 30 coding agents, including:
+          </p>
+          <p className="kj-lead-zh text-[15px]">Mac 版可读取 30 种 AI 编程工具的日志，包括：</p>
+          <ul className="kj-agents" aria-label="Supported agents">
+            {AGENTS.map((agent) => (
+              <li key={agent}>{agent}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="kj-wrap kj-section" id="get" aria-labelledby="get-heading">
+          <p className="kj-kicker">Get Kanjo</p>
+          <h2 className="kj-h2" id="get-heading">
+            Get Kanjo · 获取 Kanjo
+          </h2>
+          <div className="kj-rows">
+            <div className="kj-row">
+              <div className="kj-row-head">iPhone</div>
+              <div className="kj-row-body">
+                <p className="kj-body">
+                  {APP_STORE_LIVE ? (
+                    <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+                      App Store · App Store 下载
+                    </a>
+                  ) : (
+                    "App Store · 即将上架"
+                  )}
                 </p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {step.body.zh}
+                <p className="kj-body">
+                  Needs a snapshot from Kanjo for Mac on a Mac signed in to the same Apple ID. iCloud sync is off by
+                  default in the Mac app; turn it on in Settings.
+                </p>
+                <p className="kj-body">
+                  需要同一 Apple ID 下的 Mac 版 Kanjo 先同步一次快照。Mac 版的 iCloud 同步默认关闭，在设置里打开即可。
                 </p>
               </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+            </div>
 
-      <section aria-labelledby="privacy" className="mt-12 space-y-5">
-        <h2
-          id="privacy"
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
-          Private by design · 隐私优先
-        </h2>
-        <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {PRIVACY.map((item) => (
-            <li key={item.en}>
-              <p>{item.en}</p>
-              <p className="text-muted-foreground/80">{item.zh}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm sm:text-base">
-          <TextLink href="/kanjo/privacy">
-            Privacy Policy · 隐私政策
-          </TextLink>
-        </p>
-      </section>
+            <div className="kj-row">
+              <div className="kj-row-head">Mac</div>
+              <div className="kj-row-body">
+                <p className="kj-body">macOS 13 or later, one universal build, signed and notarized.</p>
+                <p className="kj-code">{BREW_COMMAND}</p>
+                <p className="kj-body">
+                  Or the DMG from{" "}
+                  <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+                    Releases
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
 
-      <section aria-labelledby="numbers" className="mt-12 space-y-3">
-        <h2
-          id="numbers"
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
-          What the numbers mean · 数字代表什么
-        </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Every amount is an API-equivalent estimate: tokens × public API price.
-          It is what the same work would have cost on pay-as-you-go billing, not
-          what you paid. If you pay a subscription, the app shows your plan&apos;s
-          flat fee next to that number so you can see the multiplier. The note
-          sits next to every total and cannot be hidden.
-          <br />
-          所有金额都是 API 等价估算：token 数 × 公开 API 价格，也就是同样的工作量按按量计费要花多少钱，不是你实际付的钱。如果你用的是订阅，App 会把订阅的固定月费放在这个数字旁边，让你看到倍数。这个说明出现在每个总额旁边，且不能隐藏。
-        </p>
-      </section>
+            <div className="kj-row">
+              <div className="kj-row-head">Windows</div>
+              <div className="kj-row-body">
+                <p className="kj-body">
+                  Windows 10 or later, per-user installer with the CLI bundled, from{" "}
+                  <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+                    Releases
+                  </a>
+                  .
+                </p>
+                <p className="kj-body">Windows 10 及以上，按用户安装、附带命令行工具，在 Releases 下载。</p>
+              </div>
+            </div>
 
-      <section aria-labelledby="screenshots" className="mt-12 space-y-5">
-        <h2
-          id="screenshots"
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
-          Screenshots · 截图
-        </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Kanjo for Mac, with its bundled sample data. The iPhone app shows the
-          same numbers.
-          <br />
-          Mac 版截图，使用内置示例数据。iPhone 版展示同样的数据。
-        </p>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {SCREENSHOTS.map((shot) => (
-            <li key={shot.src}>
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                width={shot.width}
-                height={shot.height}
-                sizes="(min-width: 640px) 300px, 90vw"
-                className="h-auto w-full rounded-2xl border border-border/60"
-              />
-            </li>
-          ))}
-        </ul>
-        <Image
-          src="/kanjo/screenshots/share.webp"
-          alt="Kanjo share card: total cost, project mosaic, per-agent tokens and token totals"
-          width={1280}
-          height={856}
-          sizes="(min-width: 960px) 960px, 100vw"
-          className="h-auto w-full rounded-2xl border border-border/60"
-        />
-      </section>
-
-      <section aria-labelledby="agents" className="mt-12 space-y-5">
-        <h2
-          id="agents"
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
-          Supported agents · 支持的 AI 工具
-        </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Kanjo for Mac reads the logs of 30 coding agents, including:
-          <br />
-          Mac 版可读取 30 种 AI 编程工具的日志，包括：
-        </p>
-        <ul className="flex flex-wrap gap-2" aria-label="Supported agents">
-          {AGENTS.map((agent) => (
-            <li
-              key={agent}
-              className="rounded-md border border-border/60 px-2 py-0.5 font-mono text-xs text-muted-foreground"
-            >
-              {agent}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="get" className="mt-12 space-y-5">
-        <h2 id="get" className="text-xl font-semibold tracking-tight sm:text-2xl">
-          Get Kanjo · 获取 Kanjo
-        </h2>
-        <dl className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-border/60 p-4">
-            <dt className="font-semibold">iPhone</dt>
-            <dd className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              <p>
-                {APP_STORE_LIVE ? (
-                  <ExternalLink href={APP_STORE_URL}>
-                    App Store · App Store 下载
-                  </ExternalLink>
-                ) : (
-                  "App Store · 即将上架"
-                )}
-              </p>
-              <p>
-                Needs a snapshot from Kanjo for Mac on a Mac signed in to the
-                same Apple ID. iCloud sync is off by default in the Mac app;
-                turn it on in Settings.
-                <br />
-                需要同一 Apple ID 下的 Mac 版 Kanjo 先同步一次快照。Mac 版的 iCloud 同步默认关闭，在设置里打开即可。
-              </p>
-            </dd>
+            <div className="kj-row">
+              <div className="kj-row-head">CLI</div>
+              <div className="kj-row-body">
+                <p className="kj-body">
+                  Python 3.9+ and the standard library only. <code className="font-mono text-[13px]">kanjo usage</code>{" "}
+                  is an htop-style view of the same numbers, for a Linux server over SSH.
+                </p>
+                <p className="kj-body">
+                  只依赖 Python 3.9+ 标准库。
+                  <code className="font-mono text-[13px]">kanjo usage</code> 是同样数据的 htop 式终端界面，适合通过 SSH 在 Linux 服务器上查看。
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-lg border border-border/60 p-4">
-            <dt className="font-semibold">Mac</dt>
-            <dd className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              <p>macOS 13 or later, one universal build, signed and notarized.</p>
-              <p className="overflow-x-auto rounded-md border border-border/60 bg-muted/40 px-3 py-2 font-mono text-xs text-foreground">
-                {BREW_COMMAND}
-              </p>
-              <p>
-                Or the DMG from{" "}
-                <ExternalLink href={RELEASES_URL}>Releases</ExternalLink>.
-              </p>
-            </dd>
-          </div>
+          <p className="kj-body mt-6 max-w-[62ch]">
+            <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+              Support · 支持
+            </a>
+          </p>
+        </section>
+      </main>
 
-          <div className="rounded-lg border border-border/60 p-4">
-            <dt className="font-semibold">Windows</dt>
-            <dd className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              <p>
-                Windows 10 or later, per-user installer with the CLI bundled,
-                from{" "}
-                <ExternalLink href={RELEASES_URL}>Releases</ExternalLink>.
-              </p>
-              <p>
-                Windows 10 及以上，按用户安装、附带命令行工具，在 Releases 下载。
-              </p>
-            </dd>
-          </div>
-
-          <div className="rounded-lg border border-border/60 p-4">
-            <dt className="font-semibold">CLI</dt>
-            <dd className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              <p>
-                Python 3.9+ and the standard library only.{" "}
-                <code className="font-mono text-xs">kanjo usage</code> is an
-                htop-style view of the same numbers, for a Linux server over
-                SSH.
-              </p>
-              <p>
-                只依赖 Python 3.9+ 标准库。
-                <code className="font-mono text-xs">kanjo usage</code> 是同样数据的 htop 式终端界面，适合通过 SSH 在 Linux 服务器上查看。
-              </p>
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <footer className="mt-12 space-y-2 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:text-sm">
-        <p>
-          <ExternalLink href={ISSUES_URL}>Support · 支持</ExternalLink>
-          {" · "}
-          <TextLink href="/kanjo/privacy">Privacy · 隐私政策</TextLink>
-          {" · "}
-          <TextLink href="/apps">All apps · 全部应用</TextLink>
-          {" · "}
-          <TextLink href="/">Résumé</TextLink>
-        </p>
-      </footer>
-    </main>
+      <Footer />
+    </div>
   );
 }
