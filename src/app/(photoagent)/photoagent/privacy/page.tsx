@@ -10,7 +10,7 @@ import {
 } from "@/components/app-docs";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const EFFECTIVE_DATE = "2026-12-07";
+const EFFECTIVE_DATE = "2026-12-09";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Privacy Policy",
@@ -60,6 +60,18 @@ export default function PhotoAgentPrivacyPage() {
                 "照片内容、缩略图和分析结果绝不会上传。",
                 "主屏幕小组件（例如“回忆”）要显示的照片缩略图，保存在本机上只有 PhotoAgent 和它的小组件能读取的共享存储里，同样不会上传。",
                 "分析结果（如“截图”或“猫”等标签、简短描述和搜索向量）仅保存在设备上的应用本地存储中。你可以在“设置”中删除这些数据，卸载应用时它们也会被一并移除。",
+              ]}
+            />
+          </Section>
+
+          <Section title="保险箱">
+            <List
+              items={[
+                "你可以把选中的照片放进保险箱。PhotoAgent 先把原图复制到应用自己的存储里并加密（AES-GCM），确认副本完好后，再请系统从“照片”里删除原图，系统会先让你确认。",
+                "保险箱里的照片、视频、缩略图和拍摄信息只加密保存在你的设备上，绝不会上传。加密密钥保存在设备的钥匙串里。",
+                "打开保险箱需要你设置的 6 位保险箱密码；你也可以选择用面容 ID 或触控 ID。PhotoAgent 只保存密码加盐后的哈希值，不保存密码本身；面容和指纹数据只由 iOS 处理，PhotoAgent 无法读取。",
+                "原图删除后会在“照片”的“最近删除”里保留最多 30 天，你可以在那里清空。",
+                "卸载 PhotoAgent 会一并删除保险箱里的照片。加密的设备备份会保留它们。忘记密码且无法使用面容 ID 时，保险箱无法打开，只能清空。",
               ]}
             />
           </Section>
@@ -154,6 +166,18 @@ export default function PhotoAgentPrivacyPage() {
             "Photo content, thumbnails and analysis results are never uploaded.",
             "Thumbnails shown by Home Screen widgets, such as Memories, are kept on your device in storage that only PhotoAgent and its widgets can read, and are never uploaded.",
             'Analysis results (labels such as "screenshot" or "cat", short descriptions, and search vectors) are stored only in the app\'s own storage on your device. You can delete them in Settings, and they are removed when the app is deleted.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Vault">
+        <List
+          items={[
+            "You can move photos you choose into the vault. PhotoAgent first copies each original into the app's own storage and encrypts it (AES-GCM), checks the copy, and only then asks Photos to delete the original, which Photos asks you to confirm.",
+            "Photos, videos, thumbnails and photo details in the vault are kept only on your device, encrypted, and are never uploaded. The encryption key is kept in your device's Keychain.",
+            "The vault opens with a six-digit vault passcode you set, or with Face ID or Touch ID if you turn that on. PhotoAgent keeps only a salted hash of the passcode, never the passcode itself. Face and fingerprint data stay with iOS; PhotoAgent cannot read them.",
+            'Deleted originals stay in "Recently Deleted" in Photos for up to 30 days, where you can remove them.',
+            "Deleting PhotoAgent deletes the photos in the vault. An encrypted device backup keeps them. If you forget the passcode and can't use Face ID, the vault can't be opened, only erased.",
           ]}
         />
       </Section>
