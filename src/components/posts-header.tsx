@@ -21,7 +21,7 @@ export function PostsHeader() {
           </Link>
         </nav>
         <div className="flex items-center gap-1">
-          <ModeToggle />
+          <ModeToggle label="Toggle theme" />
         </div>
       </div>
     </header>

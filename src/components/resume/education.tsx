@@ -1,12 +1,10 @@
-"use client"
-
-import { formatDateRange, useResumeLocale } from "@/data/resume-locale";
+import { createResumeLocale, formatDateRange, type Lang } from "@/data/resume-locale";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { RESUME_DATA } from "@/data/resume-data";
 
-export const Education = () => {
-    const { labels, localize } = useResumeLocale()
+export const Education = ({ lang }: { lang: Lang }) => {
+    const { labels, localize } = createResumeLocale(lang)
 
     return (
         <Section id="education">

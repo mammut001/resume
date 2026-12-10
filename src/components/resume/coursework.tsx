@@ -1,15 +1,13 @@
-"use client"
-
 import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { RESUME_DATA } from "@/data/resume-data";
-import { useResumeLocale } from "@/data/resume-locale";
+import { createResumeLocale, type Lang } from "@/data/resume-locale";
 
-export const Coursework = () => {
-  const { labels, localize } = useResumeLocale();
+export const Coursework = ({ lang }: { lang: Lang }) => {
+  const { labels, localize } = createResumeLocale(lang);
 
   if (RESUME_DATA.coursework.length === 0) {
     return null;

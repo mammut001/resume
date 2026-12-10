@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useState } from "react";
+import React, { useId, useMemo, useState } from "react";
 import { Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { useResumeLocale } from "@/data/resume-locale";
+import { createResumeLocale, type Lang, type ResumeLabels } from "@/data/resume-locale";
 import {
   countDistinctModels,
   type ModelUsage,
@@ -14,7 +14,6 @@ import {
   type TokenUsageData,
 } from "@/data/token-usage";
 import { cn } from "@/lib/utils";
-import type { Lang } from "@/store/useLanguageStore";
 
 export const PROVIDER_COLORS: Record<string, string> = {
   anthropic: "#D97706",
@@ -302,7 +301,7 @@ function ProviderModelBadges({
 }: {
   provider: ProviderUsage;
   topModelsMap: Record<string, ModelUsage[]>;
-  labels: ReturnType<typeof useResumeLocale>["labels"];
+  labels: ResumeLabels;
   language: Lang;
   size?: "sm" | "md";
 }) {
@@ -379,7 +378,7 @@ function ProviderDetailPopover({
   id?: string;
   provider: ProviderUsage;
   topModelsMap: Record<string, ModelUsage[]>;
-  labels: ReturnType<typeof useResumeLocale>["labels"];
+  labels: ResumeLabels;
   language: Lang;
 }) {
   const models: { model: string; tokens_total: number; cost_usd: number }[] = [
@@ -445,8 +444,8 @@ function ProviderDetailPopover({
   );
 }
 
-function TokenUsageContent({ data }: { data: TokenUsageData }) {
-  const { labels, language } = useResumeLocale();
+export function TokenUsageContent({ data, lang }: { data: TokenUsageData; lang: Lang }) {
+  const { labels, language } = createResumeLocale(lang);
   const uid = useId();
   const [range, setRange] = useState<RangeOption>("this_month");
   const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
@@ -1280,38 +1279,4 @@ function TokenUsageContent({ data }: { data: TokenUsageData }) {
       </div>
     </Section>
   );
-}
-
-function TokenUsagePlaceholder() {
-  const { labels } = useResumeLocale();
-  return (
-    <Section id="ai-usage" className="print:hidden space-y-6">
-      <SectionHeading className="border-b-0 pb-0">
-        {labels.aiUsage}
-      </SectionHeading>
-      <div className="min-h-[420px] rounded-lg border bg-card/40" />
-    </Section>
-  );
-}
-
-export function TokenUsage() {
-  const [data, setData] = useState<TokenUsageData | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    import("@/data/token-usage-data").then((module) => {
-      if (active) setData(module.tokenUsage);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (!data) {
-    return <TokenUsagePlaceholder />;
-  }
-  if (!Array.isArray(data.months) || data.months.length === 0) {
-    return null;
-  }
-  return <TokenUsageContent data={data} />;
 }

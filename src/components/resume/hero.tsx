@@ -1,10 +1,7 @@
-"use client"
-
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { RESUME_DATA } from "@/data/resume-data";
-import { useResumeLocale } from "@/data/resume-locale";
-import type { Lang } from "@/store/useLanguageStore";
+import { createResumeLocale, type Lang } from "@/data/resume-locale";
 import { DownloadIcon, GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
 
 const resumeDownloads: Record<Lang, { href: string; filename: string }> = {
@@ -27,10 +24,10 @@ const phoneNumbers = (RESUME_DATA.contact.tel ?? "")
     .map((phone) => phone.trim())
     .filter(Boolean);
 
-export const Hero = () => {
-    const { labels, localize, language } = useResumeLocale()
+export const Hero = ({ lang }: { lang: Lang }) => {
+    const { labels, localize } = createResumeLocale(lang)
     const aboutContent = localize(RESUME_DATA, "about")
-    const resumeDownload = resumeDownloads[language]
+    const resumeDownload = resumeDownloads[lang]
 
     return (
         <div id="top" className="flex scroll-mt-20 flex-col-reverse gap-6 pt-4 md:flex-row md:items-start md:justify-between md:gap-8 md:pt-8 print:pt-0">
@@ -104,10 +101,23 @@ export const Hero = () => {
             </div>
 
             <div className="flex md:justify-end">
-                <Avatar className="size-24 border-4 border-background shadow-xl md:size-36 print:size-24 print:shadow-none">
-                    <AvatarImage alt={RESUME_DATA.name} src={RESUME_DATA.avatarUrl} className="object-cover" />
-                    <AvatarFallback>{RESUME_DATA.initials}</AvatarFallback>
-                </Avatar>
+                <div className="relative size-24 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-xl md:size-36 print:size-24 print:shadow-none">
+                    <span
+                        aria-hidden="true"
+                        className="absolute inset-0 flex items-center justify-center text-lg font-semibold text-muted-foreground"
+                    >
+                        {RESUME_DATA.initials}
+                    </span>
+                    <Image
+                        alt={RESUME_DATA.name}
+                        src={RESUME_DATA.avatarUrl}
+                        width={288}
+                        height={288}
+                        sizes="(min-width: 768px) 144px, 96px"
+                        priority
+                        className="relative size-full object-cover"
+                    />
+                </div>
             </div>
         </div>
     );

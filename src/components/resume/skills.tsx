@@ -1,12 +1,10 @@
-"use client"
-
-import { useResumeLocale } from "@/data/resume-locale";
+import { createResumeLocale, type Lang } from "@/data/resume-locale";
 import { Badge } from "@/components/ui/badge";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { RESUME_DATA } from "@/data/resume-data";
 
-export const Skills = () => {
-    const { labels } = useResumeLocale()
+export const Skills = ({ lang }: { lang: Lang }) => {
+    const { labels } = createResumeLocale(lang)
 
     return (
         <Section id="skills">
