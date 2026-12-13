@@ -9,6 +9,7 @@ export const GITHUB_URL = "https://github.com/mammut001/kanjo";
 export const RELEASES_URL = "https://github.com/mammut001/kanjo/releases/latest";
 export const ISSUES_URL = "https://github.com/mammut001/kanjo/issues";
 export const BREW_COMMAND = "brew install --cask mammut001/kanjo/kanjo";
+export const LATEST_VERSION = "0.6.19";
 
 export const APPS_URL = "/apps";
 export const RESUME_URL = "/";

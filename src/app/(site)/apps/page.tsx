@@ -168,9 +168,9 @@ const SHOWCASE: ShowcaseApp[] = [
     privacy: "/kanjo/privacy",
     support: ISSUES_URL,
     screenshots: [
-      { src: "/kanjo/screenshots/overview-dark.webp", alt: "Kanjo overview with the treemap of repositories by cost", width: 720, height: 1520 },
+      { src: "/kanjo/screenshots/overview-dark.webp", alt: "Kanjo overview with the treemap of repositories by cost", width: 720, height: 1620 },
       { src: "/kanjo/screenshots/agents-dark.webp", alt: "Kanjo agents view", width: 720, height: 1446 },
-      { src: "/kanjo/screenshots/detail-light.webp", alt: "Kanjo project detail", width: 720, height: 1800 },
+      { src: "/kanjo/screenshots/detail-light.webp", alt: "Kanjo project detail", width: 720, height: 1680 },
     ],
     highlights: [
       {

@@ -8,9 +8,11 @@ import {
   APP_STORE_LIVE,
   APP_STORE_URL,
   BREW_COMMAND,
+  CHANGELOG_PATH,
   GITHUB_URL,
   ISSUES_URL,
   KANJO_PATH,
+  LATEST_VERSION,
   PRIVACY_PATH,
   RELEASES_URL,
 } from "@/components/kanjo/site";
@@ -140,6 +142,7 @@ const AGENTS = [
   "Kimi Code",
   "Qoder CLI",
   "CodeBuddy",
+  "Trae",
   "Devin",
   "Hermes",
 ];
@@ -154,7 +157,7 @@ const SCREENSHOTS: {
     src: "/kanjo/screenshots/overview-dark.webp",
     alt: "Kanjo overview: total cost, a treemap of repositories by cost and the project list",
     width: 720,
-    height: 1520,
+    height: 1620,
   },
   {
     src: "/kanjo/screenshots/agents-dark.webp",
@@ -166,13 +169,13 @@ const SCREENSHOTS: {
     src: "/kanjo/screenshots/detail-light.webp",
     alt: "Kanjo project detail: tokens by type, agent, model, day and branch",
     width: 720,
-    height: 1800,
+    height: 1680,
   },
   {
     src: "/kanjo/screenshots/quota-hover-claude.webp",
     alt: "Quota card on hover: 5-hour and weekly windows for a Claude plan",
     width: 720,
-    height: 1150,
+    height: 1620,
   },
   {
     src: "/kanjo/screenshots/mosaic-hover.webp",
@@ -235,6 +238,10 @@ export default function KanjoPage() {
                 Kanjo for Mac · Mac 版下载
               </a>
               {" · "}
+              <Link href={CHANGELOG_PATH} className="kj-link">
+                v{LATEST_VERSION} Changelog · 更新日志
+              </Link>
+              {" · "}
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                 GitHub
               </a>
@@ -246,6 +253,15 @@ export default function KanjoPage() {
             <li>免费开源（MIT）</li>
             <li>iPhone 版是 Mac 版的只读配套 App</li>
           </ul>
+          <p className="kj-body mt-4 max-w-[62ch]">
+            <strong className="font-medium text-[var(--kj-ink)]">New in v{LATEST_VERSION}:</strong> GPT-6.3 Astra
+            pricing includes the long-context tier; macOS Settings is now split into four tabs (General, Subscriptions,
+            Sync, Data) with compact menu bar tokens and an optional time-range toggle.
+          </p>
+          <p className="kj-body max-w-[62ch]">
+            <strong className="font-medium text-[var(--kj-ink)]">v{LATEST_VERSION} 更新：</strong>已支持 GPT-6.3 Astra
+            长上下文分档计价；macOS 设置分为通用、订阅、同步与数据四个标签页，菜单栏支持紧凑 token 格式并可隐藏时间范围。
+          </p>
         </section>
 
         <section className="kj-wrap kj-section" id="features" aria-labelledby="features-heading">
@@ -381,9 +397,9 @@ export default function KanjoPage() {
             Supported agents · 支持的 AI 工具
           </h2>
           <p className="kj-lead text-[15px]">
-            Kanjo for Mac reads the logs of 30 coding agents, including:
+            Kanjo for Mac reads the logs of 31 coding agents, including:
           </p>
-          <p className="kj-lead-zh text-[15px]">Mac 版可读取 30 种 AI 编程工具的日志，包括：</p>
+          <p className="kj-lead-zh text-[15px]">Mac 版可读取 31 种 AI 编程工具的日志，包括：</p>
           <ul className="kj-agents" aria-label="Supported agents">
             {AGENTS.map((agent) => (
               <li key={agent}>{agent}</li>
@@ -422,14 +438,26 @@ export default function KanjoPage() {
             <div className="kj-row">
               <div className="kj-row-head">Mac</div>
               <div className="kj-row-body">
-                <p className="kj-body">macOS 13 or later, one universal build, signed and notarized.</p>
+                <p className="kj-body">
+                  macOS 13 or later, one universal build, Apple signed and notarized, with Sparkle in-app updates.
+                </p>
+                <p className="kj-body">macOS 13 及以上，Apple 签名公证通用包，内置 Sparkle 应用内更新。</p>
                 <p className="kj-code">{BREW_COMMAND}</p>
                 <p className="kj-body">
-                  Or the DMG from{" "}
+                  Upgrade later with <code className="font-mono text-[13px]">brew upgrade --cask kanjo</code>, inside
+                  the app via Sparkle, or grab the DMG from{" "}
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                     Releases
-                  </a>
-                  .
+                  </a>{" "}
+                  (latest: v{LATEST_VERSION}).
+                </p>
+                <p className="kj-body">
+                  后续可通过 <code className="font-mono text-[13px]">brew upgrade --cask kanjo</code> 或应用内 Sparkle
+                  更新，也可以在{" "}
+                  <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+                    Releases
+                  </a>{" "}
+                  直接下载 DMG（当前最新版 v{LATEST_VERSION}）。
                 </p>
               </div>
             </div>
@@ -438,13 +466,15 @@ export default function KanjoPage() {
               <div className="kj-row-head">Windows</div>
               <div className="kj-row-body">
                 <p className="kj-body">
-                  Windows 10 or later, per-user installer with the CLI bundled, from{" "}
+                  Windows 10 or later, x64 and Arm64 per-user installers with the CLI and auto-updater bundled, from{" "}
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                     Releases
                   </a>
                   .
                 </p>
-                <p className="kj-body">Windows 10 及以上，按用户安装、附带命令行工具，在 Releases 下载。</p>
+                <p className="kj-body">
+                  Windows 10 及以上，提供 x64 与 Arm64 按用户安装包，附带命令行工具与自动更新，在 Releases 下载。
+                </p>
               </div>
             </div>
 
