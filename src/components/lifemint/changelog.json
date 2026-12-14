@@ -1,5 +1,35 @@
 [
   {
+    "id": 173,
+    "name": "LifeMint 1.7.3",
+    "tag_name": "1.7.3",
+    "published_at": "2026-12-14T11:45:54Z",
+    "body": "• Refreshed the look across LifeMint, with softer cards and more consistent buttons and controls.\n• The new design carries through Today, Records, Earnings, shift planning, and Settings.",
+    "localized_bodies": {
+      "zh": "• 全站界面换上更柔和的卡片样式，按钮和操作控件也更统一。\n• 「今日」、记录、收入、排班和设置等页面都采用了新的设计。",
+      "fr": "• LifeMint adopte des cartes plus douces et des boutons et commandes plus cohérents.\n• Le nouveau style s’applique notamment à Aujourd’hui, à l’historique, aux gains, au planning et aux réglages.",
+      "ja": "• アプリ全体でカードの見た目をやわらかくし、ボタンや操作部品のデザインを統一しました。\n• 「今日」、記録、収入、シフト管理、設定などに新しいデザインを適用しました。",
+      "ko": "• 앱 전체의 카드가 한층 부드러워지고 버튼과 조작 요소의 디자인이 통일되었습니다.\n• 오늘, 기록, 수입, 근무 일정, 설정 등에 새 디자인을 적용했습니다.",
+      "es": "• Renovamos el aspecto de LifeMint con tarjetas más suaves y botones y controles más uniformes.\n• El nuevo diseño se aplica a Hoy, Registros, Ingresos, la planificación de turnos y Ajustes."
+    },
+    "html_url": "https://apps.apple.com/app/id6759029810"
+  },
+  {
+    "id": 172,
+    "name": "LifeMint 1.7.2",
+    "tag_name": "1.7.2",
+    "published_at": "2026-12-09T04:13:46Z",
+    "body": "• LifeMint is now available in Hindi.\n• A new onboarding flow introduces the main features. You can revisit the tutorials in Settings.\n• Start a focus session from Siri, Spotlight, or the Action Button using the Start Focus shortcut.",
+    "localized_bodies": {
+      "zh": "• 新增印地语界面。\n• 更新了首次使用引导，也可随时从「设置」重看功能介绍。\n• 使用「开始专注」快捷指令，可通过 Siri、聚焦搜索或操作按钮启动专注计时。",
+      "fr": "• LifeMint est désormais disponible en hindi.\n• Un nouveau parcours présente les fonctions principales. Retrouvez les tutoriels dans les réglages.\n• Lancez une séance de concentration depuis Siri, Spotlight ou le bouton Action avec le raccourci dédié.",
+      "ja": "• ヒンディー語に対応しました。\n• 初回ガイドを刷新しました。設定から機能ガイドを見直せます。\n• 集中開始ショートカットを使うと、Siri、Spotlight、アクションボタンから集中セッションを始められます。",
+      "ko": "• 이제 LifeMint에서 힌디어를 사용할 수 있습니다.\n• 첫 사용 안내를 새로 만들었습니다. 설정에서 기능 안내를 다시 볼 수 있습니다.\n• 집중 시작 단축어를 사용해 Siri, Spotlight 또는 동작 버튼에서 집중 세션을 시작할 수 있습니다.",
+      "es": "• LifeMint ya está disponible en hindi.\n• La nueva guía de inicio presenta las funciones principales. Puedes volver a ver los tutoriales en Ajustes.\n• Inicia una sesión de concentración desde Siri, Spotlight o el botón de acción con el atajo correspondiente."
+    },
+    "html_url": "https://apps.apple.com/app/id6759029810"
+  },
+  {
     "id": 171,
     "name": "LifeMint 1.7.1",
     "tag_name": "1.7.1",
