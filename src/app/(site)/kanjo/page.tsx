@@ -191,6 +191,32 @@ const SCREENSHOTS: {
   },
 ];
 
+const WINDOWS_SCREENSHOTS: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}[] = [
+  {
+    src: "/kanjo/screenshots/windows-overview-dark.webp",
+    alt: "Kanjo for Windows overview: total cost, treemap and project list",
+    width: 720,
+    height: 1538,
+  },
+  {
+    src: "/kanjo/screenshots/windows-agents-dark.webp",
+    alt: "Kanjo for Windows agents view: tokens, cost, value multiplier and quota windows",
+    width: 720,
+    height: 1472,
+  },
+  {
+    src: "/kanjo/screenshots/windows-project-dark.webp",
+    alt: "Kanjo for Windows project detail: tokens by type, agent and subscription share",
+    width: 720,
+    height: 1555,
+  },
+];
+
 export default function KanjoPage() {
   return (
     <div className="kj-root">
@@ -254,13 +280,13 @@ export default function KanjoPage() {
             <li>iPhone 版是 Mac 版的只读配套 App</li>
           </ul>
           <p className="kj-body mt-4 max-w-[62ch]">
-            <strong className="font-medium text-[var(--kj-ink)]">New in v{LATEST_VERSION}:</strong> GPT-6.3 Astra
-            pricing includes the long-context tier; macOS Settings is now split into four tabs (General, Subscriptions,
-            Sync, Data) with compact menu bar tokens and an optional time-range toggle.
+            <strong className="font-medium text-[var(--kj-ink)]">New in v{LATEST_VERSION}:</strong> Subscriptions can
+            now be removed permanently (with inline Remove and per-account Antigravity clear buttons on Mac and Windows).
+            Kanjo for iPhone adds Last week, Since reset and Billing cycle ranges, Not in any project reconciliation,
+            sortable project session lists, long-press pin and hide, usage share cards, and output speed &amp; TTFT.
           </p>
           <p className="kj-body max-w-[62ch]">
-            <strong className="font-medium text-[var(--kj-ink)]">v{LATEST_VERSION} 更新：</strong>已支持 GPT-6.3 Astra
-            长上下文分档计价；macOS 设置分为通用、订阅、同步与数据四个标签页，菜单栏支持紧凑 token 格式并可隐藏时间范围。
+            <strong className="font-medium text-[var(--kj-ink)]">v{LATEST_VERSION} 更新：</strong>订阅支持彻底移除（Mac 与 Windows 端支持行内一键移除及 Antigravity 按账号清除）；iPhone 版补齐上周、自重置以来与本账期时间范围、「不属于任何项目」明细与对账行、可排序项目会话列表、长按置顶/隐藏、分享卡片以及输出速度与首 Token 延迟。
           </p>
         </section>
 
@@ -358,11 +384,27 @@ export default function KanjoPage() {
             Screenshots · 截图
           </h2>
           <p className="kj-lead text-[15px]">
-            Kanjo for Mac, with its bundled sample data. The iPhone app shows the same numbers.
+            Kanjo for Mac and Windows, with bundled sample data. The iPhone app shows the same numbers.
           </p>
-          <p className="kj-lead-zh text-[15px]">Mac 版截图，使用内置示例数据。iPhone 版展示同样的数据。</p>
+          <p className="kj-lead-zh text-[15px]">Mac 版与 Windows 版截图，使用内置示例数据。iPhone 版展示同样的数据。</p>
           <div className="kj-shots">
             {SCREENSHOTS.map((shot) => (
+              <figure className="kj-figure" key={shot.src}>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  sizes="(min-width: 768px) 340px, 45vw"
+                  className="kj-shot"
+                />
+                <figcaption className="kj-caption">{shot.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <h3 className="mt-10 text-base font-medium text-[var(--kj-ink)]">Kanjo for Windows · Windows 版</h3>
+          <div className="kj-shots !mt-4">
+            {WINDOWS_SCREENSHOTS.map((shot) => (
               <figure className="kj-figure" key={shot.src}>
                 <Image
                   src={shot.src}
