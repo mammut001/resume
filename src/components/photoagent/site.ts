@@ -32,6 +32,9 @@ export function privacyUrl(lang: Locale) {
 export function supportUrl(lang: Locale) {
   return `/photoagent/support${lang === 'zh' ? '#zh' : ''}`;
 }
+export function licensesUrl(lang: Locale) {
+  return `/photoagent/licenses${lang === 'zh' ? '#zh' : ''}`;
+}
 
 export function pageUrl(lang: Locale, subpath = '') {
   return `${PAGE_PATH}/${lang}${subpath}`;

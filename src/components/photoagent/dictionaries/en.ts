@@ -149,6 +149,7 @@ export type Dictionary = {
         moreApps: string;
         privacy: string;
         support: string;
+        licenses: string;
         lifemint: string;
         dogether: string;
         allApps: string;
@@ -381,6 +382,7 @@ export const en: Dictionary = {
         moreApps: 'More apps',
         privacy: 'Privacy Policy',
         support: 'Support',
+        licenses: 'Open-source licenses',
         lifemint: 'LifeMint',
         dogether: 'Dogether',
         allApps: 'All apps',

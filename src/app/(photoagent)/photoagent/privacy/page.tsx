@@ -122,6 +122,14 @@ export default function PhotoAgentPrivacyPage() {
             </p>
           </Section>
 
+          <Section title="开源组件">
+            <p>
+              应用使用的开源模型和数据及其许可，列在{" "}
+              <TextLink href="/photoagent/licenses#zh">开源许可</TextLink>
+              页面。
+            </p>
+          </Section>
+
           <Section title="儿童隐私">
             <p>PhotoAgent 不收集包括儿童在内的任何人的任何数据。</p>
           </Section>
@@ -213,6 +221,15 @@ export default function PhotoAgentPrivacyPage() {
           When you preview or open a photo, the Photos framework may
           download a display copy from your own iCloud Photos, just as the
           Photos app does.
+        </p>
+      </Section>
+
+      <Section title="Open-Source Components">
+        <p>
+          The open-source model and data in the app, and their licenses, are
+          listed on the{" "}
+          <TextLink href="/photoagent/licenses">Open-Source Licenses</TextLink>{" "}
+          page.
         </p>
       </Section>
 

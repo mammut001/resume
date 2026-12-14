@@ -217,6 +217,7 @@ export const es: Dictionary = {
         moreApps: 'Más apps',
         privacy: 'Política de privacidad',
         support: 'Soporte',
+        licenses: 'Licencias de código abierto',
         lifemint: 'LifeMint',
         dogether: 'Dogether',
         allApps: 'Todas las apps',

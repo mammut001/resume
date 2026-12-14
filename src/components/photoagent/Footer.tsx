@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { Dictionary } from './dictionaries/en';
-import { APPS_URL, DOGETHER_URL, ICON_SRC, LIFEMINT_URL, pageUrl, privacyUrl, supportUrl, type Locale } from './site';
+import { APPS_URL, DOGETHER_URL, ICON_SRC, LIFEMINT_URL, licensesUrl, pageUrl, privacyUrl, supportUrl, type Locale } from './site';
 import { changelog } from './changelog';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -31,6 +31,7 @@ export default function Footer({ dict, nav, lang }: { dict: Dictionary['footer']
             <ul className="space-y-2">
               <li><a href={privacyUrl(lang)} className={linkClass} data-link="privacy">{dict.privacy}</a></li>
               <li><a href={supportUrl(lang)} className={linkClass} data-link="support">{dict.support}</a></li>
+              <li><a href={licensesUrl(lang)} className={linkClass} data-link="licenses">{dict.licenses}</a></li>
             </ul>
           </div>
           <div>
