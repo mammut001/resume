@@ -189,6 +189,7 @@ export const ja: Dictionary = {
         moreApps: 'ほかのアプリ',
         privacy: 'プライバシーポリシー',
         support: 'サポート',
+        licenses: 'オープンソースライセンス',
         lifemint: 'LifeMint',
         dogether: 'Dogether',
         allApps: 'すべてのアプリ',

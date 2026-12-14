@@ -218,6 +218,7 @@ export const fr: Dictionary = {
         moreApps: 'Autres apps',
         privacy: 'Politique de confidentialité',
         support: 'Assistance',
+        licenses: 'Licences open source',
         lifemint: 'LifeMint',
         dogether: 'Dogether',
         allApps: 'Toutes les apps',

@@ -184,6 +184,7 @@ export const zh: Dictionary = {
         moreApps: '更多 App',
         privacy: '隐私政策',
         support: '支持',
+        licenses: '开源许可',
         lifemint: 'LifeMint',
         dogether: 'Dogether',
         allApps: '全部应用',

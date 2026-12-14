@@ -170,6 +170,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${baseUrl}/photoagent/licenses`,
+      lastModified: new Date("2026-12-14"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...lifemintEntries,
     {
       url: `${baseUrl}/lifemint/privacy`,
