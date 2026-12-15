@@ -10,7 +10,7 @@ import {
 } from "@/components/app-docs";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const EFFECTIVE_DATE = "2026-12-07";
+const EFFECTIVE_DATE = "2026-12-15";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Privacy Policy",
@@ -105,10 +105,10 @@ export default function PhotoAgentPrivacyPage() {
           <Section title="PhotoAgent Pro（App 内购买）">
             <List
               items={[
-                "PhotoAgent 可免费下载。修改照片图库的操作（删除、存入相册、收藏、隐藏）每天合计可免费处理 30 张照片。",
+                "PhotoAgent 可免费下载。修改照片图库的操作（删除、存入相册、收藏、隐藏）每天合计可免费处理 5 张照片。",
                 "PhotoAgent Pro 提供按年订阅（含免费试用）和一次性买断两种方式。",
                 "付款由 Apple 通过 App Store 处理，开发者不会收到任何付款信息或个人数据。",
-                "Pro 权益由 StoreKit 在设备上验证；每天已用的免费次数只保存在设备上。",
+                "Pro 权益由 StoreKit 在设备上验证；每天已用的免费张数只保存在设备上。",
                 "你可以在 iOS“设置”中你的 Apple 账户下的“订阅”里管理或取消订阅。",
               ]}
             />
@@ -207,10 +207,10 @@ export default function PhotoAgentPrivacyPage() {
       <Section title="PhotoAgent Pro (In-App Purchases)">
         <List
           items={[
-            "PhotoAgent is a free download. Actions that change your library (delete, save to album, favorite, hide) are free for 30 photos a day in total.",
+            "PhotoAgent is a free download. Actions that change your library (delete, save to album, favorite, hide) are free for 5 photos a day in total.",
             "PhotoAgent Pro is available as a yearly subscription with a free trial, or as a one-time lifetime purchase.",
             "Payments are handled by Apple through the App Store. The developer receives no payment details or personal data.",
-            "Your Pro entitlement is checked on your device with StoreKit. The daily count of free actions is stored only on your device.",
+            "Your Pro entitlement is checked on your device with StoreKit. The daily count of free photos is stored only on your device.",
             "You can manage or cancel a subscription in iOS Settings under your Apple Account, in Subscriptions.",
           ]}
         />
