@@ -146,6 +146,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     {
+      url: `${baseUrl}/uottawa-vpn`,
+      lastModified: new Date("2026-12-16"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/apps`,
       lastModified: new Date("2026-12-09"),
       changeFrequency: "yearly",
