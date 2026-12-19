@@ -1,14 +1,12 @@
-"use client"
-
-import { ArrowUpRight } from "lucide-react"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Section, SectionHeading } from "@/components/ui/section"
 import { RESUME_DATA } from "@/data/resume-data"
-import { formatDateRange, useResumeLocale } from "@/data/resume-locale"
+import { createResumeLocale, formatDateRange, type Lang } from "@/data/resume-locale"
+import { ArrowUpRight } from "lucide-react"
 
-export const Research = () => {
-    const { labels, localize } = useResumeLocale()
+export const Research = ({ lang }: { lang: Lang }) => {
+    const { labels, localize } = createResumeLocale(lang)
 
     if (RESUME_DATA.research.length === 0) {
         return null

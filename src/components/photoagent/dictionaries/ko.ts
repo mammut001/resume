@@ -188,6 +188,7 @@ export const ko: Dictionary = {
         moreApps: '다른 앱',
         privacy: '개인정보 처리방침',
         support: '지원',
+        licenses: '오픈소스 라이선스',
         lifemint: 'LifeMint',
         dogether: 'Dogether',
         allApps: '모든 앱',

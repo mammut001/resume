@@ -20,8 +20,122 @@ export const initialReleaseDate = '2026-11-28';
 
 export const releases: readonly Release[] = [
   {
+    version: '1.1.0',
+    date: '2026-12-19',
+    notes: {
+      en: [
+        'New: teach PhotoAgent your own things. Show it a photo of your cat, name it Mochi, then just search for Mochi. It works for your car, your cooking or your figurines, and it all stays on your device.',
+        'Find more by description, such as capybaras, corgis and macarons, and search by what’s in a photo even without Apple Intelligence. More Like This finds more photos of the same thing.',
+        'Find analyzed photos in Spotlight. Vault photos are excluded.',
+        'Select several search results to share, organize or review together. Select All leaves “possibly related” photos out.',
+        'Pause and resume indexing large libraries, with clearer free allowance and trial terms and a steadier layout on iPad.',
+      ],
+      zh: [
+        '新功能：教它认识你自己的东西。给它看一张你家猫的照片，取名「豆豆」，以后直接搜豆豆就行。你的车、你做的菜、你的手办都可以，全部在你的设备上完成。',
+        '搜得更准：能找卡皮巴拉、柯基、马卡龙等几百个词，没有 Apple 智能也能按画面来搜。「找相似」能找回更多同类照片。',
+        '在系统 Spotlight 里查找已分析的照片，保险箱里的照片除外。',
+        '搜索结果支持多选，可批量分享、整理和查看。全选不会选中「可能相关」的照片。',
+        '大图库索引可以暂停和继续，免费额度和试用条款更清楚，iPad 布局更稳定。',
+      ],
+      ja: [
+        '新機能：自分のものを PhotoAgent に覚えてもらえます。猫の写真を見せて「もち」と名付ければ、あとは「もち」で検索するだけ。車、料理、フィギュアでも使えて、すべてデバイス上で完結します。',
+        'カピバラ、コーギー、マカロンなど、言葉で見つかるものが増えました。Apple Intelligence がなくても、写真に写っているもので検索できます。「似た写真」で同じ被写体の写真がより多く見つかります。',
+        '解析済みの写真を Spotlight で検索できます。保管庫の写真は対象外です。',
+        '検索結果を複数選択して、まとめて共有、整理、確認できます。「すべて選択」には「関連しているかも」の写真は含まれません。',
+        '大きなライブラリのインデックス作成を一時停止、再開できます。無料枠とお試し条件をわかりやすくし、iPad の表示も安定しました。',
+      ],
+      ko: [
+        '새 기능: PhotoAgent에게 내 것을 가르쳐 주세요. 고양이 사진을 보여 주고 ‘모치’라고 이름을 붙이면, 다음부터는 모치라고 검색하면 됩니다. 내 차, 내가 만든 요리, 내 피규어도 되고 모두 기기 안에서 처리됩니다.',
+        '카피바라, 웰시코기, 마카롱 등 설명으로 더 많은 것을 찾을 수 있고, Apple Intelligence가 없어도 사진 속 모습으로 검색할 수 있습니다. 비슷한 사진 찾기는 같은 대상의 사진을 더 많이 보여 줍니다.',
+        '분석된 사진을 Spotlight에서 찾을 수 있습니다. 보관함(금고)에 있는 사진은 제외됩니다.',
+        '검색 결과를 여러 장 선택해 한 번에 공유하고 정리하고 검토할 수 있습니다. ‘모두 선택’은 ‘관련될 수 있는’ 사진을 제외합니다.',
+        '대용량 보관함의 색인 작업을 일시 정지하고 재개할 수 있습니다. 무료 한도와 체험 조건이 더 명확해지고 iPad 화면 배치도 안정되었습니다.',
+      ],
+      es: [
+        'Novedad: enséñale a PhotoAgent tus propias cosas. Muéstrale una foto de tu gato, ponle de nombre Mochi y después simplemente busca Mochi. También sirve con tu coche, tus platos o tus figuras, y todo se queda en tu dispositivo.',
+        'Encuentra más por descripción, como capibaras, corgis y macarons, y busca por lo que se ve en la foto incluso sin Apple Intelligence. Fotos parecidas encuentra más fotos de lo mismo.',
+        'Busca las fotos analizadas en Spotlight. Las de la caja fuerte quedan excluidas.',
+        'Selecciona varios resultados para compartirlos, organizarlos o revisarlos a la vez. Seleccionar todo deja fuera las fotos “posiblemente relacionadas”.',
+        'Pausa y reanuda la indexación de fototecas grandes, con un plan gratuito y una prueba explicados con más claridad y un diseño más estable en iPad.',
+      ],
+      fr: [
+        'Nouveau : apprenez à PhotoAgent à reconnaître ce qui est à vous. Montrez-lui une photo de votre chat, nommez-le Moka, puis cherchez simplement Moka. Ça marche aussi pour votre voiture, vos plats ou vos figurines, et tout reste sur votre appareil.',
+        'Trouvez plus de choses par description, comme des capybaras, des corgis et des macarons, et cherchez d’après ce que montre la photo, même sans Apple Intelligence. « Photos similaires » retrouve plus de photos du même sujet.',
+        'Retrouvez les photos analysées dans Spotlight, sauf celles du coffre-fort.',
+        'Sélectionnez plusieurs résultats pour les partager, les classer ou les vérifier ensemble. Tout sélectionner exclut les photos « peut-être liées ».',
+        'Mettez en pause et reprenez l’indexation des grandes photothèques. L’offre gratuite et l’essai sont présentés plus clairement, et l’affichage est plus stable sur iPad.',
+      ],
+    },
+  },
+  {
+    version: '1.0.5',
+    date: '2026-12-14',
+    notes: {
+      en: [
+        'Added 9 interface languages (Spanish, Italian, Portuguese, Japanese, Korean, Traditional Chinese, German, French, and Hindi), with localized example requests and subject tags.',
+        'Smoother background indexing and search: Home’s index progress card collapses to one line, cleanup cards show saved counts right away without spinning, and search offers a one-tap refresh as more photos finish indexing.',
+        'Streamlined onboarding and a unified Smart Search settings section to manage on-device search models in one place.',
+      ],
+      zh: [
+        '新增 9 种界面语言（西班牙语、意大利语、巴西葡萄牙语、日语、韩语、繁体中文、德语、法语和印地语），并为首页示例请求与照片主题标签提供本地化显示。',
+        '索引与搜图体验更流畅：首页索引进度默认折叠为紧凑一行，清理卡片直接显示已缓存的统计结果不再满屏转圈，索引推进后可一键刷新搜索结果。',
+        '精简初次引导流程，并将端侧智能搜索模型统一归入设置中的「智能搜索」分组。',
+      ],
+      ja: [
+        '新たに 9 つの表示言語（スペイン語、イタリア語、ポルトガル語、日本語、韓国語、繁体字中国語、ドイツ語、フランス語、ヒンディー語）に対応し、ホームの検索例やテーマタグもローカライズしました。',
+        'バックグラウンドのインデックス作成と検索がよりスムーズになりました。進捗カードは 1 行に折りたたみでき、整理カードは保存済みの件数をすぐ表示し、解析が進むとワンタップで検索結果を更新できます。',
+        'オンボーディングを簡潔にし、「設定」の「スマート検索」セクションでオンデバイス検索モデルをまとめて管理できるようになりました。',
+      ],
+      ko: [
+        '9개 인터페이스 언어(스페인어, 이탈리아어, 브라질 포르투갈어, 일본어, 한국어, 번체 중국어, 독일어, 프랑스어, 힌디어)를 추가하고 홈 예시 요청과 주제 태그도 현지화했습니다.',
+        '백그라운드 색인 및 검색 경험 개선: 홈 색인 진행 카드를 한 줄로 접을 수 있고, 정리 카드가 저장된 개수를 바로 표시하며, 더 많은 사진이 색인되면 탭 한 번으로 검색 결과를 새로 고칠 수 있습니다.',
+        '온보딩 흐름을 간소화하고 설정의 ‘스마트 검색’ 섹션에서 온디바이스 검색 모델을 한곳에 모아 관리할 수 있습니다.',
+      ],
+      es: [
+        'Añadimos 9 idiomas de interfaz (español, italiano, portugués de Brasil, japonés, coreano, chino tradicional, alemán, francés e hindi), con peticiones de ejemplo y etiquetas de temas adaptadas.',
+        'Indexación y búsqueda en segundo plano más fluidas: la tarjeta de progreso de Inicio se contrae en una sola línea, las tarjetas de limpieza muestran al instante los conteos guardados y la búsqueda permite actualizar con un toque conforme avanza la indexación.',
+        'Introducción simplificada y sección unificada de Búsqueda inteligente en Ajustes para gestionar en un solo lugar los modelos de búsqueda en el dispositivo.',
+      ],
+      fr: [
+        'Ajout de 9 langues d’interface (espagnol, italien, portugais du Brésil, japonais, coréen, chinois traditionnel, allemand, français et hindi), avec exemples de requêtes et étiquettes de thèmes localisés.',
+        'Indexation et recherche en arrière-plan plus fluides : la carte de progression sur l’accueil se replie sur une ligne, les cartes de tri affichent immédiatement les compteurs enregistrés et la recherche propose une actualisation en un geste à mesure que l’index avance.',
+        'Présentation d’accueil simplifiée et réglages unifiés « Recherche intelligente » pour gérer au même endroit les modèles de recherche sur l’appareil.',
+      ],
+    },
+  },
+  {
+    version: '1.0.4',
+    date: '2026-12-09',
+    notes: {
+      en: [
+        'New: Vault. Move photos with private information (such as IDs, bank cards, or passwords) into a passcode- and Face ID-protected vault encrypted on your iPhone.',
+        'Open the vault from Library or Settings to view, share, put photos back into your library, or delete them for good. Nothing is uploaded.',
+      ],
+      zh: [
+        '新增「保险箱」：可将证件、银行卡、密码截图等含隐私信息的照片移入受 6 位密码和面容 ID 保护的本地加密保险箱。',
+        '可在「图库」或「设置」中打开保险箱，支持查看、分享、放回原图库或彻底删除，全程仅在本机完成，不会上传。',
+      ],
+      ja: [
+        '新機能「保管庫」：身分証、銀行カード、パスワードなど個人情報を含む写真を、パスコードと Face ID で保護された iPhone 上の暗号化保管庫へ移動できます。',
+        '「ライブラリ」や「設定」から保管庫を開き、閲覧・共有・ライブラリへの戻し・完全削除を行えます。データはアップロードされません。',
+      ],
+      ko: [
+        '새 기능 ‘보관함(금고)’: 신분증, 은행 카드, 비밀번호 등 개인정보가 담긴 사진을 암호와 Face ID로 보호되는 iPhone 내 로컬 암호화 공간으로 옮길 수 있습니다.',
+        '보관함 탭이나 설정에서 열어 사진을 보거나 공유하고, 사진 보관함으로 되돌리거나 영구 삭제할 수 있습니다. 아무것도 업로드되지 않습니다.',
+      ],
+      es: [
+        'Nuevo: Caja fuerte. Mueve fotos con información privada (como documentos, tarjetas bancarias o contraseñas) a una caja fuerte cifrada en tu iPhone y protegida con código y Face ID.',
+        'Ábrela desde Fototeca o Ajustes para verlas, compartirlas, devolverlas a tu fototeca o eliminarlas definitivamente. No se sube nada.',
+      ],
+      fr: [
+        'Nouveau : Coffre-fort. Déplacez les photos contenant des informations sensibles (pièces d’identité, cartes bancaires, mots de passe) dans un coffre chiffré sur votre iPhone, protégé par code et Face ID.',
+        'Ouvrez le coffre depuis la Photothèque ou les Réglages pour consulter, partager, remettre dans la photothèque ou supprimer définitivement vos photos. Rien n’est envoyé.',
+      ],
+    },
+  },
+  {
     version: '1.0.3',
-    date: null,
+    date: '2026-12-08',
     notes: {
       en: [
         'New: Memories. A few photos each day on a Home Screen widget, from this date in earlier years or from other times you may have forgotten.',

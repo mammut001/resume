@@ -2,7 +2,7 @@
 
 import { Section, SectionHeading } from "@/components/ui/section";
 import { RESUME_DATA } from "@/data/resume-data";
-import { useResumeLocale } from "@/data/resume-locale";
+import { createResumeLocale, type Lang } from "@/data/resume-locale";
 import { useTheme } from "next-themes";
 import { Component, type ReactNode } from "react";
 import { GitHubCalendar } from "react-github-calendar";
@@ -20,8 +20,8 @@ class HideOnError extends Component<{ children: ReactNode }, { failed: boolean }
   }
 }
 
-export function Heatmap() {
-  const { labels } = useResumeLocale();
+export function Heatmap({ lang }: { lang: Lang }) {
+  const { labels } = createResumeLocale(lang);
   const { resolvedTheme } = useTheme();
 
   const githubUsername =

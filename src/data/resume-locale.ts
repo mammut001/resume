@@ -1,7 +1,4 @@
-"use client"
-
-import { type Lang } from "@/store/useLanguageStore"
-import { useResumeLanguage } from "@/components/resume/language-context"
+export type Lang = "english" | "french" | "chinese"
 
 const languageSuffixMap: Record<Lang, "" | "_fr" | "_cn"> = {
   english: "",
@@ -31,6 +28,9 @@ export const UI_LABELS = {
     present: "Present",
     downloadResume: "Download PDF",
     changeLanguage: "Change Language",
+    toggleTheme: "Toggle theme",
+    sections: "Sections",
+    skipToContent: "Skip to content",
     updated: "Updated",
     thisMonth: "This month",
     latestWeek: "Latest week",
@@ -90,6 +90,9 @@ export const UI_LABELS = {
     present: "Présent",
     downloadResume: "Télécharger le PDF",
     changeLanguage: "Changer de langue",
+    toggleTheme: "Changer de thème",
+    sections: "Sections",
+    skipToContent: "Aller au contenu",
     updated: "Mis à jour le",
     thisMonth: "Ce mois-ci",
     latestWeek: "Dernière semaine",
@@ -149,6 +152,9 @@ export const UI_LABELS = {
     present: "至今",
     downloadResume: "下载 PDF",
     changeLanguage: "切换语言",
+    toggleTheme: "切换主题",
+    sections: "章节",
+    skipToContent: "跳到正文",
     updated: "更新于",
     thisMonth: "本月",
     latestWeek: "最近一周",
@@ -231,13 +237,16 @@ export const formatDateRange = (
   return `${localizedStart} - ${localizedEnd}`
 }
 
-export const useResumeLocale = () => {
-  const language = useResumeLanguage()
+export type ResumeLabels = (typeof UI_LABELS)[Lang]
 
-  return {
-    language,
-    labels: UI_LABELS[language],
-    localize: (entry: LocalizableRecord, baseKey: string) =>
-      getLocalizedText(entry, baseKey, language),
-  }
+export type ResumeLocale = {
+  language: Lang
+  labels: ResumeLabels
+  localize: (entry: LocalizableRecord, baseKey: string) => string
 }
+
+export const createResumeLocale = (language: Lang): ResumeLocale => ({
+  language,
+  labels: UI_LABELS[language],
+  localize: (entry, baseKey) => getLocalizedText(entry, baseKey, language),
+})

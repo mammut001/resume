@@ -10,7 +10,7 @@ import {
 } from "@/components/app-docs";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const EFFECTIVE_DATE = "2026-12-09";
+const EFFECTIVE_DATE = "2026-12-19";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Privacy Policy",
@@ -76,6 +76,26 @@ export default function PhotoAgentPrivacyPage() {
             />
           </Section>
 
+          <Section title="我的东西">
+            <List
+              items={[
+                "你可以给自己的东西（例如宠物或车）起名字，并选出属于它的照片。PhotoAgent 只在你的设备上保存这些名字和照片的编号，绝不会上传。",
+                "看起来相似的照片由设备端模型找出，只作为建议显示，你点选后才会加入。",
+                "你可以在“设置”的“我的东西”里改名、移除照片或忘记某个名字。删除分析数据不会删除这些名字；卸载应用时它们会被一并移除。",
+              ]}
+            />
+          </Section>
+
+          <Section title="Spotlight 搜索">
+            <List
+              items={[
+                "为了让你在系统 Spotlight 里找到照片，PhotoAgent 会把分析过的照片的标签、描述、拍摄日期、地点名称、照片里识别出的文字和一张小缩略图，写入设备上由 iOS 管理的搜索索引。PhotoAgent 不会把这些内容发送给开发者或任何服务器。",
+                "如果 PhotoAgent 在照片的文字里检测到隐私信息（例如证件号或银行卡号），就不会把这些文字、描述和缩略图写入索引，只保留照片类型、类别标签和地点等信息。自动检测可能有遗漏。",
+                "照片放进保险箱后会从这个索引中移除。在“设置”中删除分析数据，也会清除 PhotoAgent 写入的索引。",
+              ]}
+            />
+          </Section>
+
           <Section title="对照片图库的修改">
             <List
               items={[
@@ -117,10 +137,10 @@ export default function PhotoAgentPrivacyPage() {
           <Section title="PhotoAgent Pro（App 内购买）">
             <List
               items={[
-                "PhotoAgent 可免费下载。修改照片图库的操作（删除、存入相册、收藏、隐藏）每天合计可免费处理 30 张照片。",
+                "PhotoAgent 可免费下载。修改照片图库的操作（删除、存入相册、收藏、隐藏）每天合计可免费处理 5 张照片。",
                 "PhotoAgent Pro 提供按年订阅（含免费试用）和一次性买断两种方式。",
                 "付款由 Apple 通过 App Store 处理，开发者不会收到任何付款信息或个人数据。",
-                "Pro 权益由 StoreKit 在设备上验证；每天已用的免费次数只保存在设备上。",
+                "Pro 权益由 StoreKit 在设备上验证；每天已用的免费张数只保存在设备上。",
                 "你可以在 iOS“设置”中你的 Apple 账户下的“订阅”里管理或取消订阅。",
               ]}
             />
@@ -131,6 +151,14 @@ export default function PhotoAgentPrivacyPage() {
               当你预览或打开单张照片时，系统 Photos
               框架可能会像系统“照片”应用一样，从你自己的 iCloud
               照片图库下载用于显示的副本。
+            </p>
+          </Section>
+
+          <Section title="开源组件">
+            <p>
+              应用使用的开源模型和数据及其许可，列在{" "}
+              <TextLink href="/photoagent/licenses#zh">开源许可</TextLink>
+              页面。
             </p>
           </Section>
 
@@ -182,6 +210,26 @@ export default function PhotoAgentPrivacyPage() {
         />
       </Section>
 
+      <Section title="My Things">
+        <List
+          items={[
+            "You can name things of your own, such as a pet or a car, and choose the photos that show them. PhotoAgent keeps those names and the photos' identifiers only on your device, and never uploads them.",
+            "Photos that look similar are found by a model on your device and shown only as suggestions. They are added only when you pick them.",
+            "In Settings, under My Things, you can rename a thing, take photos out, or forget it. Deleting analysis data does not delete these names. They are removed when the app is deleted.",
+          ]}
+        />
+      </Section>
+
+      <Section title="Spotlight Search">
+        <List
+          items={[
+            "So you can find photos in Spotlight, PhotoAgent adds the labels, descriptions, dates, place names, recognized text and a small thumbnail of analyzed photos to the search index that iOS keeps on your device. PhotoAgent does not send them to the developer or to any server.",
+            "When PhotoAgent detects private information in a photo's text, such as an ID or bank card number, it leaves the text, description and thumbnail out of the index and keeps only details such as the kind of photo, category labels and place. Automatic detection can miss some.",
+            "Photos you move into the vault are removed from this index. Deleting analysis data in Settings also clears what PhotoAgent added to it.",
+          ]}
+        />
+      </Section>
+
       <Section title="Changes to Your Library">
         <List
           items={[
@@ -223,10 +271,10 @@ export default function PhotoAgentPrivacyPage() {
       <Section title="PhotoAgent Pro (In-App Purchases)">
         <List
           items={[
-            "PhotoAgent is a free download. Actions that change your library (delete, save to album, favorite, hide) are free for 30 photos a day in total.",
+            "PhotoAgent is a free download. Actions that change your library (delete, save to album, favorite, hide) are free for 5 photos a day in total.",
             "PhotoAgent Pro is available as a yearly subscription with a free trial, or as a one-time lifetime purchase.",
             "Payments are handled by Apple through the App Store. The developer receives no payment details or personal data.",
-            "Your Pro entitlement is checked on your device with StoreKit. The daily count of free actions is stored only on your device.",
+            "Your Pro entitlement is checked on your device with StoreKit. The daily count of free photos is stored only on your device.",
             "You can manage or cancel a subscription in iOS Settings under your Apple Account, in Subscriptions.",
           ]}
         />
@@ -237,6 +285,15 @@ export default function PhotoAgentPrivacyPage() {
           When you preview or open a photo, the Photos framework may
           download a display copy from your own iCloud Photos, just as the
           Photos app does.
+        </p>
+      </Section>
+
+      <Section title="Open-Source Components">
+        <p>
+          The open-source model and data in the app, and their licenses, are
+          listed on the{" "}
+          <TextLink href="/photoagent/licenses">Open-Source Licenses</TextLink>{" "}
+          page.
         </p>
       </Section>
 

@@ -1,16 +1,14 @@
-"use client"
-
 import Link from "next/link";
 import AppleLogo from "@/components/photoagent/AppleLogo";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { RESUME_DATA } from "@/data/resume-data";
-import { useResumeLocale } from "@/data/resume-locale";
+import { createResumeLocale, type Lang } from "@/data/resume-locale";
 import { Badge } from "@/components/ui/badge";
 
-export const Projects = () => {
-    const { labels, localize } = useResumeLocale()
+export const Projects = ({ lang }: { lang: Lang }) => {
+    const { labels, localize } = createResumeLocale(lang)
 
     const renderProject = (project: (typeof RESUME_DATA.projects)[number]) => {
         const title = localize(project, "title")
