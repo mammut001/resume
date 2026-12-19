@@ -20,6 +20,54 @@ export const initialReleaseDate = '2026-11-28';
 
 export const releases: readonly Release[] = [
   {
+    version: '1.1.0',
+    date: '2026-12-19',
+    notes: {
+      en: [
+        'New: teach PhotoAgent your own things. Show it a photo of your cat, name it Mochi, then just search for Mochi. It works for your car, your cooking or your figurines, and it all stays on your device.',
+        'Find more by description, such as capybaras, corgis and macarons, and search by what’s in a photo even without Apple Intelligence. More Like This finds more photos of the same thing.',
+        'Find analyzed photos in Spotlight. Vault photos are excluded.',
+        'Select several search results to share, organize or review together. Select All leaves “possibly related” photos out.',
+        'Pause and resume indexing large libraries, with clearer free allowance and trial terms and a steadier layout on iPad.',
+      ],
+      zh: [
+        '新功能：教它认识你自己的东西。给它看一张你家猫的照片，取名「豆豆」，以后直接搜豆豆就行。你的车、你做的菜、你的手办都可以，全部在你的设备上完成。',
+        '搜得更准：能找卡皮巴拉、柯基、马卡龙等几百个词，没有 Apple 智能也能按画面来搜。「找相似」能找回更多同类照片。',
+        '在系统 Spotlight 里查找已分析的照片，保险箱里的照片除外。',
+        '搜索结果支持多选，可批量分享、整理和查看。全选不会选中「可能相关」的照片。',
+        '大图库索引可以暂停和继续，免费额度和试用条款更清楚，iPad 布局更稳定。',
+      ],
+      ja: [
+        '新機能：自分のものを PhotoAgent に覚えてもらえます。猫の写真を見せて「もち」と名付ければ、あとは「もち」で検索するだけ。車、料理、フィギュアでも使えて、すべてデバイス上で完結します。',
+        'カピバラ、コーギー、マカロンなど、言葉で見つかるものが増えました。Apple Intelligence がなくても、写真に写っているもので検索できます。「似た写真」で同じ被写体の写真がより多く見つかります。',
+        '解析済みの写真を Spotlight で検索できます。保管庫の写真は対象外です。',
+        '検索結果を複数選択して、まとめて共有、整理、確認できます。「すべて選択」には「関連しているかも」の写真は含まれません。',
+        '大きなライブラリのインデックス作成を一時停止、再開できます。無料枠とお試し条件をわかりやすくし、iPad の表示も安定しました。',
+      ],
+      ko: [
+        '새 기능: PhotoAgent에게 내 것을 가르쳐 주세요. 고양이 사진을 보여 주고 ‘모치’라고 이름을 붙이면, 다음부터는 모치라고 검색하면 됩니다. 내 차, 내가 만든 요리, 내 피규어도 되고 모두 기기 안에서 처리됩니다.',
+        '카피바라, 웰시코기, 마카롱 등 설명으로 더 많은 것을 찾을 수 있고, Apple Intelligence가 없어도 사진 속 모습으로 검색할 수 있습니다. 비슷한 사진 찾기는 같은 대상의 사진을 더 많이 보여 줍니다.',
+        '분석된 사진을 Spotlight에서 찾을 수 있습니다. 보관함(금고)에 있는 사진은 제외됩니다.',
+        '검색 결과를 여러 장 선택해 한 번에 공유하고 정리하고 검토할 수 있습니다. ‘모두 선택’은 ‘관련될 수 있는’ 사진을 제외합니다.',
+        '대용량 보관함의 색인 작업을 일시 정지하고 재개할 수 있습니다. 무료 한도와 체험 조건이 더 명확해지고 iPad 화면 배치도 안정되었습니다.',
+      ],
+      es: [
+        'Novedad: enséñale a PhotoAgent tus propias cosas. Muéstrale una foto de tu gato, ponle de nombre Mochi y después simplemente busca Mochi. También sirve con tu coche, tus platos o tus figuras, y todo se queda en tu dispositivo.',
+        'Encuentra más por descripción, como capibaras, corgis y macarons, y busca por lo que se ve en la foto incluso sin Apple Intelligence. Fotos parecidas encuentra más fotos de lo mismo.',
+        'Busca las fotos analizadas en Spotlight. Las de la caja fuerte quedan excluidas.',
+        'Selecciona varios resultados para compartirlos, organizarlos o revisarlos a la vez. Seleccionar todo deja fuera las fotos “posiblemente relacionadas”.',
+        'Pausa y reanuda la indexación de fototecas grandes, con un plan gratuito y una prueba explicados con más claridad y un diseño más estable en iPad.',
+      ],
+      fr: [
+        'Nouveau : apprenez à PhotoAgent à reconnaître ce qui est à vous. Montrez-lui une photo de votre chat, nommez-le Moka, puis cherchez simplement Moka. Ça marche aussi pour votre voiture, vos plats ou vos figurines, et tout reste sur votre appareil.',
+        'Trouvez plus de choses par description, comme des capybaras, des corgis et des macarons, et cherchez d’après ce que montre la photo, même sans Apple Intelligence. « Photos similaires » retrouve plus de photos du même sujet.',
+        'Retrouvez les photos analysées dans Spotlight, sauf celles du coffre-fort.',
+        'Sélectionnez plusieurs résultats pour les partager, les classer ou les vérifier ensemble. Tout sélectionner exclut les photos « peut-être liées ».',
+        'Mettez en pause et reprenez l’indexation des grandes photothèques. L’offre gratuite et l’essai sont présentés plus clairement, et l’affichage est plus stable sur iPad.',
+      ],
+    },
+  },
+  {
     version: '1.0.5',
     date: '2026-12-14',
     notes: {

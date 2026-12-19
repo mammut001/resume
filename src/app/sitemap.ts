@@ -166,7 +166,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...photoAgentEntries,
     {
       url: `${baseUrl}/photoagent/privacy`,
-      lastModified: new Date("2026-11-25"),
+      lastModified: new Date("2026-12-19"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
