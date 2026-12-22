@@ -1,6 +1,9 @@
 export const KANJO_PATH = "/kanjo";
 export const CHANGELOG_PATH = "/kanjo/changelog";
 export const PRIVACY_PATH = "/kanjo/privacy";
+export const DOWNLOAD_MAC_PATH = "/kanjo/download/mac";
+export const DOWNLOAD_WINDOWS_PATH = "/kanjo/download/windows";
+export const DOWNLOAD_WINDOWS_ARM64_PATH = "/kanjo/download/windows?arch=arm64";
 
 export const ICON_SRC = "/kanjo/icon.webp";
 export const OG_IMAGE = "/kanjo/og.webp";

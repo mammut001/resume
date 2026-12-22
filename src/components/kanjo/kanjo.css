@@ -113,13 +113,39 @@
     justify-content: center;
     gap: 8px;
     padding: 12px 20px;
+    font-family: inherit;
     font-size: 15px;
     font-weight: 600;
     line-height: 1;
     color: var(--kj-brand-ink);
     background: var(--kj-brand);
+    border: 1px solid transparent;
     border-radius: 8px;
     text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kj-root .kj-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--kj-ink);
+    background: transparent;
+    border: 1px solid var(--kj-line);
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+
+  .kj-root .kj-btn-secondary:hover {
+    border-color: var(--kj-brand);
   }
 
   .kj-root .kj-btn-sm {
@@ -141,6 +167,7 @@
   }
 
   .kj-root .kj-btn-primary:focus-visible,
+  .kj-root .kj-btn-secondary:focus-visible,
   .kj-root .kj-link:focus-visible,
   .kj-root .kj-icon-btn:focus-visible,
   .kj-root .kj-nav a:focus-visible,
@@ -504,7 +531,8 @@
     }
 
     .kj-root .kj-link,
-    .kj-root .kj-nav a {
+    .kj-root .kj-nav a,
+    .kj-root .kj-btn-secondary {
       transition: none;
     }
   }

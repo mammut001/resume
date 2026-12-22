@@ -3,20 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import "@/components/kanjo/kanjo.css";
 import Footer from "@/components/kanjo/Footer";
+import HeroDownload from "@/components/kanjo/HeroDownload";
 import Navbar, { type NavLink } from "@/components/kanjo/Navbar";
+import { getLatestVersion } from "@/components/kanjo/releases";
 import {
   APP_STORE_LIVE,
   APP_STORE_URL,
   BREW_COMMAND,
-  CHANGELOG_PATH,
-  GITHUB_URL,
+  DOWNLOAD_MAC_PATH,
+  DOWNLOAD_WINDOWS_ARM64_PATH,
+  DOWNLOAD_WINDOWS_PATH,
   ISSUES_URL,
   KANJO_PATH,
-  LATEST_VERSION,
   PRIVACY_PATH,
   RELEASES_URL,
 } from "@/components/kanjo/site";
-import AppleLogo from "@/components/photoagent/AppleLogo";
 
 const title = "Kanjo — AI coding cost per repo";
 const description =
@@ -217,7 +218,9 @@ const WINDOWS_SCREENSHOTS: {
   },
 ];
 
-export default function KanjoPage() {
+export default async function KanjoPage() {
+  const latestVersion = await getLatestVersion();
+
   return (
     <div className="kj-root">
       <a href="#main-content" className="kj-skip-link">
@@ -247,47 +250,13 @@ export default function KanjoPage() {
             Kanjo iPhone 版展示 Mac 版 Kanjo 根据本机 AI 编程工具日志算出的结果：总花费、token、会话数，以及按项目、按工具、按模型的拆分。
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {APP_STORE_LIVE ? (
-              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="kj-btn-primary">
-                <AppleLogo className="size-4" />
-                Download on the App Store · App Store 下载
-              </a>
-            ) : (
-              <span aria-disabled="true" className="kj-btn-disabled">
-                <AppleLogo className="size-4" />
-                App Store · 即将上架
-              </span>
-            )}
-            <span className="text-[15px]">
-              <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
-                Kanjo for Mac · Mac 版下载
-              </a>
-              {" · "}
-              <Link href={CHANGELOG_PATH} className="kj-link">
-                v{LATEST_VERSION} Changelog · 更新日志
-              </Link>
-              {" · "}
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
-                GitHub
-              </a>
-            </span>
-          </div>
+          <HeroDownload latestVersion={latestVersion} />
 
           <ul className="kj-meta">
             <li>Free and open source (MIT)</li>
             <li>免费开源（MIT）</li>
             <li>iPhone 版是 Mac 版的只读配套 App</li>
           </ul>
-          <p className="kj-body mt-4 max-w-[62ch]">
-            <strong className="font-medium text-[var(--kj-ink)]">New in v{LATEST_VERSION}:</strong> Subscriptions can
-            now be removed permanently (with inline Remove and per-account Antigravity clear buttons on Mac and Windows).
-            Kanjo for iPhone adds Last week, Since reset and Billing cycle ranges, Not in any project reconciliation,
-            sortable project session lists, long-press pin and hide, usage share cards, and output speed &amp; TTFT.
-          </p>
-          <p className="kj-body max-w-[62ch]">
-            <strong className="font-medium text-[var(--kj-ink)]">v{LATEST_VERSION} 更新：</strong>订阅支持彻底移除（Mac 与 Windows 端支持行内一键移除及 Antigravity 按账号清除）；iPhone 版补齐上周、自重置以来与本账期时间范围、「不属于任何项目」明细与对账行、可排序项目会话列表、长按置顶/隐藏、分享卡片以及输出速度与首 Token 延迟。
-          </p>
         </section>
 
         <section className="kj-wrap kj-section" id="features" aria-labelledby="features-heading">
@@ -469,10 +438,10 @@ export default function KanjoPage() {
                 </p>
                 <p className="kj-body">
                   Needs a snapshot from Kanjo for Mac on a Mac signed in to the same Apple ID. iCloud sync is off by
-                  default in the Mac app; turn it on in Settings.
+                  default in the Mac app; turn it on in Settings → Sync.
                 </p>
                 <p className="kj-body">
-                  需要同一 Apple ID 下的 Mac 版 Kanjo 先同步一次快照。Mac 版的 iCloud 同步默认关闭，在设置里打开即可。
+                  需要同一 Apple ID 下的 Mac 版 Kanjo 先同步一次快照。Mac 版的 iCloud 同步默认关闭，在「设置 → 同步」里打开即可。
                 </p>
               </div>
             </div>
@@ -484,14 +453,19 @@ export default function KanjoPage() {
                   macOS 13 or later, one universal build, Apple signed and notarized, with Sparkle in-app updates.
                 </p>
                 <p className="kj-body">macOS 13 及以上，Apple 签名公证通用包，内置 Sparkle 应用内更新。</p>
+                <p className="kj-body mt-2">
+                  <a href={DOWNLOAD_MAC_PATH} className="kj-link">
+                    Download for Mac (v{latestVersion}) · Mac 下载
+                  </a>
+                </p>
                 <p className="kj-code">{BREW_COMMAND}</p>
                 <p className="kj-body">
                   Upgrade later with <code className="font-mono text-[13px]">brew upgrade --cask kanjo</code>, inside
-                  the app via Sparkle, or grab the DMG from{" "}
+                  the app via Sparkle, or grab all files from{" "}
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                     Releases
                   </a>{" "}
-                  (latest: v{LATEST_VERSION}).
+                  (latest: v{latestVersion}).
                 </p>
                 <p className="kj-body">
                   后续可通过 <code className="font-mono text-[13px]">brew upgrade --cask kanjo</code> 或应用内 Sparkle
@@ -499,7 +473,7 @@ export default function KanjoPage() {
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                     Releases
                   </a>{" "}
-                  直接下载 DMG（当前最新版 v{LATEST_VERSION}）。
+                  查看全部文件（当前最新版 v{latestVersion}）。
                 </p>
               </div>
             </div>
@@ -508,14 +482,26 @@ export default function KanjoPage() {
               <div className="kj-row-head">Windows</div>
               <div className="kj-row-body">
                 <p className="kj-body">
-                  Windows 10 or later, x64 and Arm64 per-user installers with the CLI and auto-updater bundled, from{" "}
+                  Windows 10 or later, x64 and Arm64 per-user installers with the CLI and auto-updater bundled.
+                </p>
+                <p className="kj-body">
+                  Windows 10 及以上，提供 x64 与 Arm64 按用户安装包，附带命令行工具与自动更新。
+                </p>
+                <p className="kj-body mt-2">
+                  <a href={DOWNLOAD_WINDOWS_PATH} className="kj-link">
+                    Download for Windows (x64) · Windows 下载
+                  </a>
+                  {" · "}
+                  <a href={DOWNLOAD_WINDOWS_ARM64_PATH} className="kj-link">
+                    Arm64
+                  </a>
+                  {" · "}
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                     Releases
                   </a>
-                  .
                 </p>
-                <p className="kj-body">
-                  Windows 10 及以上，提供 x64 与 Arm64 按用户安装包，附带命令行工具与自动更新，在 Releases 下载。
+                <p className="kj-body mt-2">
+                  Kanjo for Windows can&apos;t sync to iPhone yet. · Windows 版暂时不能同步到 iPhone。
                 </p>
               </div>
             </div>
