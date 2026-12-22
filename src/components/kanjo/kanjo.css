@@ -112,11 +112,12 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 20px;
+    padding: 10px 20px;
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.3;
+    text-align: center;
     color: var(--kj-brand-ink);
     background: var(--kj-brand);
     border: 1px solid transparent;
@@ -130,11 +131,12 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 20px;
+    padding: 10px 20px;
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.3;
+    text-align: center;
     color: var(--kj-ink);
     background: transparent;
     border: 1px solid var(--kj-line);
@@ -149,7 +151,7 @@
   }
 
   .kj-root .kj-btn-sm {
-    padding: 8px 14px;
+    padding: 6px 14px;
     font-size: 14px;
   }
 
@@ -164,6 +166,21 @@
     color: var(--kj-muted);
     border: 1px solid var(--kj-line);
     border-radius: 8px;
+  }
+
+  .kj-root .kj-btn-stack {
+    display: block;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .kj-root .kj-btn-stack > span {
+    display: block;
+  }
+
+  .kj-root .kj-btn-stack-zh {
+    font-size: 13px;
+    font-weight: 500;
   }
 
   .kj-root .kj-btn-primary:focus-visible,

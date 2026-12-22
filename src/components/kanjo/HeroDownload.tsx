@@ -103,6 +103,15 @@ function ShareIcon() {
   );
 }
 
+function StackedLabel({ en, zh }: { en: string; zh: string }) {
+  return (
+    <span className="kj-btn-stack">
+      <span>{en}</span>{" "}
+      <span className="kj-btn-stack-zh">{zh}</span>
+    </span>
+  );
+}
+
 export default function HeroDownload({ latestVersion }: { latestVersion: string }) {
   const platform = useSyncExternalStore(subscribe, detectPlatform, getServerSnapshot);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
@@ -152,19 +161,24 @@ export default function HeroDownload({ latestVersion }: { latestVersion: string 
       <div className="flex flex-wrap items-center gap-3">
         {platform === "mobile" ? (
           <>
-            <button type="button" onClick={handleShare} className="kj-btn-primary">
+            <button type="button" onClick={handleShare} className="kj-btn-primary w-full sm:w-auto">
               <ShareIcon />
-              Send this page to your computer · 把这个页面发到电脑
+              <StackedLabel en="Send this page to your computer" zh="把这个页面发到电脑" />
             </button>
             {APP_STORE_LIVE ? (
-              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="kj-btn-secondary">
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kj-btn-secondary w-full sm:w-auto"
+              >
                 <AppleLogo className="size-4 shrink-0" />
-                Download on the App Store · App Store 下载
+                <StackedLabel en="Download on the App Store" zh="App Store 下载" />
               </a>
             ) : (
-              <span aria-disabled="true" className="kj-btn-disabled">
+              <span aria-disabled="true" className="kj-btn-disabled w-full justify-center text-center sm:w-auto">
                 <AppleLogo className="size-4 shrink-0" />
-                App Store · 即将上架
+                <StackedLabel en="App Store" zh="即将上架" />
               </span>
             )}
           </>
@@ -206,7 +220,14 @@ export default function HeroDownload({ latestVersion }: { latestVersion: string 
       ) : null}
 
       <p className="kj-body mt-4 max-w-[62ch]">
-        Then turn on Sync to iCloud in Settings → Sync, and your iPhone picks it up. · 装好后在「设置 → 同步」打开「同步到 iCloud」，iPhone 会自动显示。
+        {platform === "windows"
+          ? "Kanjo for Windows can't sync to iPhone yet."
+          : "Install Kanjo on your Mac, then turn on Sync to iCloud in Settings → Sync. Your iPhone shows the numbers by itself."}
+      </p>
+      <p className="kj-body max-w-[62ch]">
+        {platform === "windows"
+          ? "Windows 版暂时不能同步到 iPhone。"
+          : "在 Mac 上装好 Kanjo，再到「设置 → 同步」打开「同步到 iCloud」，iPhone 会自动显示数据。"}
       </p>
 
       <p className="mt-3 text-[15px] text-[var(--kj-muted)]">
