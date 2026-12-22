@@ -21,7 +21,7 @@ import {
 
 const title = "Kanjo — AI coding cost per repo";
 const description =
-  "Kanjo for iPhone shows what your AI coding agents cost per git repository: total cost, tokens and sessions, split by project, agent and model. Free and open source, synced through your own iCloud.";
+  "Kanjo for iPhone shows what your AI coding agents cost per git repository: total cost, tokens and sessions, split by project, agent and model. Free to download and open source, synced through your own iCloud.";
 
 export const metadata: Metadata = {
   title,
@@ -64,8 +64,8 @@ const FEATURES: { name: Bilingual; body: Bilingual }[] = [
   {
     name: { en: "Overview", zh: "总览" },
     body: {
-      en: "Total cost and tokens for today, 7 days, 30 days or all time.",
-      zh: "今天、7 天、30 天或全部时间的总花费和 token。",
+      en: "Total cost and tokens. Today and all time are free; 7 days, 30 days and other ranges come with Kanjo Pro.",
+      zh: "总花费和 token。今天和全部时间免费；7 天、30 天及其他时间范围包含在 Kanjo Pro 中。",
     },
   },
   {
@@ -95,8 +95,8 @@ const STEPS: { name: Bilingual; body: Bilingual }[] = [
   {
     name: { en: "Your Mac reads its own logs", zh: "Mac 读取本机日志" },
     body: {
-      en: "Kanjo for Mac reads the logs your coding agents already keep on your Mac and computes usage from token counts, file paths and timestamps. It never stores conversation text.",
-      zh: "Mac 版 Kanjo 读取 AI 编程工具已保存在你 Mac 上的日志，只根据 token 数、文件路径和时间戳计算用量，从不保存对话内容。",
+      en: "Kanjo for Mac reads the logs your coding agents already keep on your Mac and computes usage from token counts, file paths and timestamps. It does not store conversations, only a short title per session on the Mac (the tool's own title or the start of the first message, up to about 80 characters). Titles never go into the iCloud snapshot.",
+      zh: "Mac 版 Kanjo 读取 AI 编程工具已保存在你 Mac 上的日志，根据 token 数、文件路径和时间戳计算用量。它不保存对话，只在 Mac 本机为每个会话保存一个短标题（工具自带标题或第一条消息开头，约 80 个字符以内）。标题不会进入 iCloud 快照。",
     },
   },
   {
@@ -121,19 +121,19 @@ const PRIVACY: Bilingual[] = [
     zh: "没有账号，开发者不运营任何服务器，没有统计分析，没有广告，也不跨 App 或网站追踪。",
   },
   {
-    en: "The snapshot lives in your own iCloud private database, which I cannot access. It holds usage totals and the names of your projects, tools and models, never conversation text.",
-    zh: "快照存在你自己的 iCloud 私有数据库里，开发者无法访问。它只包含用量汇总和项目、工具、模型的名称，不包含任何对话内容。",
+    en: "The snapshot lives in your own iCloud (the CloudKit private database and iCloud key-value storage), which I cannot access. It holds the Mac's computer name, cost, token, session and daily totals, per-session summaries (tool, start and end time, cost, tokens and models), response-speed stats, project, tool and model names (project names can be hidden in the Mac app), subscription plan and price, quota windows and provider balances. No conversation text, session titles, project file paths or account emails. A local model appears under the name its server reports, which can be a file path.",
+    zh: "快照存在你自己的 iCloud（CloudKit 私有数据库和 iCloud 键值存储）里，开发者无法访问。它包含 Mac 的电脑名称，费用、token、会话和每日合计，单次会话摘要（工具、起止时间、费用、token 和模型），响应速度统计，项目、工具和模型名称（可在 Mac 版隐藏项目名），订阅方案与价格，额度窗口，以及服务商余额。不含对话内容、会话标题、项目文件路径或账号邮箱。本地模型会显示它的服务器上报的名称，这个名称可能是文件路径。",
   },
   {
-    en: "Quota lookups are optional: Kanjo can ask each provider for your usage with the credentials those tools already keep on your Mac. Credentials stay in memory and go only to that provider; no_network = true turns all of it off.",
-    zh: "额度查询是可选的：Kanjo 可以用这些工具已保存在你 Mac 上的凭据，直接向对应服务商查询用量。凭据只保存在内存中，只发给对应的服务商；设置 no_network = true 可全部关闭。",
+    en: "Quota lookups are optional: Kanjo reads the credentials those tools keep on your Mac when needed, holds them in memory and sends them only to that provider. Setting no_network = true turns all lookups off. If you use the Antigravity CLI, Kanjo automatically keeps a copy of its sign-in in the macOS Keychain, so you can switch accounts.",
+    zh: "额度查询是可选的：Kanjo 按需读取这些工具保存在你 Mac 上的凭据，仅保留在内存中，并只发给对应的服务商。设置 no_network = true 可全部关闭。如果你使用 Antigravity CLI，Kanjo 会自动在 macOS 钥匙串里保存一份它的登录凭据，方便你切换账号。",
   },
 ];
 
 const AGENTS = [
   "Claude Code",
   "Codex CLI",
-  "Gemini / Antigravity",
+  "Antigravity",
   "Grok CLI",
   "Qwen Code",
   "OpenCode",
@@ -240,13 +240,13 @@ export default async function KanjoPage() {
           <h1 className="kj-h1">
             How much did your AI coding agents cost, per project?
             <br />
-            <span className="kj-h1-accent">你的 AI 编程助手，每个项目花了多少钱？</span>
+            <span className="kj-h1-accent" lang="zh-CN">你的 AI 编程助手，每个项目花了多少钱？</span>
           </h1>
           <p className="kj-lead">
             Kanjo for iPhone shows the numbers Kanjo for Mac works out from your local agent logs: total cost, tokens,
             sessions, and the split by project, agent and model.
           </p>
-          <p className="kj-lead-zh">
+          <p className="kj-lead-zh" lang="zh-CN">
             Kanjo iPhone 版展示 Mac 版 Kanjo 根据本机 AI 编程工具日志算出的结果：总花费、token、会话数，以及按项目、按工具、按模型的拆分。
           </p>
 
@@ -254,8 +254,10 @@ export default async function KanjoPage() {
 
           <ul className="kj-meta">
             <li>Free and open source (MIT)</li>
-            <li>免费开源（MIT）</li>
-            <li>iPhone 版是 Mac 版的只读配套 App</li>
+            <li lang="zh-CN">免费开源（MIT）</li>
+            <li>Optional one-time purchase on iPhone (Kanjo Pro)</li>
+            <li lang="zh-CN">iPhone 版含一项可选买断内购（Kanjo Pro）</li>
+            <li lang="zh-CN">iPhone 版是 Mac 版的只读配套 App</li>
           </ul>
         </section>
 
@@ -272,17 +274,17 @@ export default async function KanjoPage() {
                 </div>
                 <div className="kj-row-body">
                   <p className="kj-body">{feature.body.en}</p>
-                  <p className="kj-body">{feature.body.zh}</p>
+                  <p className="kj-body" lang="zh-CN">{feature.body.zh}</p>
                 </div>
               </div>
             ))}
           </div>
           <p className="kj-body mt-6 max-w-[62ch]">
-            Home and Lock Screen widgets show the same numbers. With no snapshot in iCloud, tap Preview Sample Data to
-            try the full interface.
+            Home and Lock Screen widgets show the same numbers and are part of Kanjo Pro. With no snapshot in iCloud,
+            tap Preview Sample Data to look around before connecting a Mac.
           </p>
-          <p className="kj-body max-w-[62ch]">
-            主屏和锁屏小组件显示同样的数据。iCloud 里还没有快照时，点 Preview Sample Data 就能体验完整界面。
+          <p className="kj-body max-w-[62ch]" lang="zh-CN">
+            主屏和锁屏小组件显示同样的数据，包含在 Kanjo Pro 中。iCloud 里还没有快照时，点「预览示例数据」，可以在连接 Mac 前先看看。
           </p>
         </section>
 
@@ -304,7 +306,7 @@ export default async function KanjoPage() {
                 </div>
                 <div className="kj-row-body">
                   <p className="kj-body">{step.body.en}</p>
-                  <p className="kj-body">{step.body.zh}</p>
+                  <p className="kj-body" lang="zh-CN">{step.body.zh}</p>
                 </div>
               </div>
             ))}
@@ -320,7 +322,7 @@ export default async function KanjoPage() {
             {PRIVACY.map((item) => (
               <li key={item.en}>
                 <p className="kj-body">{item.en}</p>
-                <p className="kj-body">{item.zh}</p>
+                <p className="kj-body" lang="zh-CN">{item.zh}</p>
               </li>
             ))}
           </ul>
@@ -339,11 +341,11 @@ export default async function KanjoPage() {
           <p className="kj-lead text-[15px]">
             Every amount is an API-equivalent estimate: tokens × public API price. It is what the same work would have
             cost on pay-as-you-go billing, not what you paid. If you pay a subscription, the app shows your plan&apos;s
-            flat fee next to that number so you can see the multiplier. The note sits next to every total and cannot be
-            hidden.
+            flat fee next to that number so you can see the multiplier. The app explains this wherever it shows the
+            overall cost.
           </p>
-          <p className="kj-lead-zh text-[15px]">
-            所有金额都是 API 等价估算：token 数 × 公开 API 价格，也就是同样的工作量按按量计费要花多少钱，不是你实际付的钱。如果你用的是订阅，App 会把订阅的固定月费放在这个数字旁边，让你看到倍数。这个说明出现在每个总额旁边，且不能隐藏。
+          <p className="kj-lead-zh text-[15px]" lang="zh-CN">
+            所有金额都是 API 等价估算：token 数 × 公开 API 价格，也就是同样的工作量按按量计费要花多少钱，不是你实际付的钱。如果你用的是订阅，App 会把订阅的固定月费放在这个数字旁边，让你看到倍数。App 在显示总花费的地方都会给出这个说明。
           </p>
         </section>
 
@@ -355,7 +357,7 @@ export default async function KanjoPage() {
           <p className="kj-lead text-[15px]">
             Kanjo for Mac and Windows, with bundled sample data. The iPhone app shows the same numbers.
           </p>
-          <p className="kj-lead-zh text-[15px]">Mac 版与 Windows 版截图，使用内置示例数据。iPhone 版展示同样的数据。</p>
+          <p className="kj-lead-zh text-[15px]" lang="zh-CN">Mac 版与 Windows 版截图，使用内置示例数据。iPhone 版展示同样的数据。</p>
           <div className="kj-shots">
             {SCREENSHOTS.map((shot) => (
               <figure className="kj-figure" key={shot.src}>
@@ -410,7 +412,7 @@ export default async function KanjoPage() {
           <p className="kj-lead text-[15px]">
             Kanjo for Mac reads the logs of 31 coding agents, including:
           </p>
-          <p className="kj-lead-zh text-[15px]">Mac 版可读取 31 种 AI 编程工具的日志，包括：</p>
+          <p className="kj-lead-zh text-[15px]" lang="zh-CN">Mac 版可读取 31 种 AI 编程工具的日志，包括：</p>
           <ul className="kj-agents" aria-label="Supported agents">
             {AGENTS.map((agent) => (
               <li key={agent}>{agent}</li>
@@ -437,10 +439,17 @@ export default async function KanjoPage() {
                   )}
                 </p>
                 <p className="kj-body">
+                  Free to download. Kanjo Pro is a one-time US$0.99 purchase (price may vary by region) that unlocks
+                  Home and Lock Screen widgets, widget order, the share image, and the extra time ranges.
+                </p>
+                <p className="kj-body" lang="zh-CN">
+                  免费下载。Kanjo Pro 为一次性买断，售价 US$0.99（各地区价格可能不同），解锁主屏和锁屏小组件、小组件排序、分享图片和其他时间范围。
+                </p>
+                <p className="kj-body">
                   Needs a snapshot from Kanjo for Mac on a Mac signed in to the same Apple ID. iCloud sync is off by
                   default in the Mac app; turn it on in Settings → Sync.
                 </p>
-                <p className="kj-body">
+                <p className="kj-body" lang="zh-CN">
                   需要同一 Apple ID 下的 Mac 版 Kanjo 先同步一次快照。Mac 版的 iCloud 同步默认关闭，在「设置 → 同步」里打开即可。
                 </p>
               </div>
@@ -452,7 +461,14 @@ export default async function KanjoPage() {
                 <p className="kj-body">
                   macOS 13 or later, one universal build, Apple signed and notarized, with Sparkle in-app updates.
                 </p>
-                <p className="kj-body">macOS 13 及以上，Apple 签名公证通用包，内置 Sparkle 应用内更新。</p>
+                <p className="kj-body" lang="zh-CN">macOS 13 及以上，Apple 签名公证通用包，内置 Sparkle 应用内更新。</p>
+                <p className="kj-body">
+                  Requires Python 3.9 or later. Apple&apos;s free Command Line Tools include it, and the app tells you
+                  if it is missing.
+                </p>
+                <p className="kj-body" lang="zh-CN">
+                  需要 Python 3.9 或更高版本。Apple 免费的 Command Line Tools 已包含，缺失时 App 会提示你。
+                </p>
                 <p className="kj-body mt-2">
                   <a href={DOWNLOAD_MAC_PATH} className="kj-link">
                     {latestVersion
@@ -469,7 +485,7 @@ export default async function KanjoPage() {
                   </a>
                   {latestVersion ? ` (latest: v${latestVersion})` : null}.
                 </p>
-                <p className="kj-body">
+                <p className="kj-body" lang="zh-CN">
                   后续可通过 <code className="font-mono text-[13px]">brew upgrade --cask kanjo</code> 或应用内 Sparkle
                   更新，也可以在{" "}
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
@@ -486,7 +502,7 @@ export default async function KanjoPage() {
                 <p className="kj-body">
                   Windows 10 or later, x64 and Arm64 per-user installers with the CLI and auto-updater bundled.
                 </p>
-                <p className="kj-body">
+                <p className="kj-body" lang="zh-CN">
                   Windows 10 及以上，提供 x64 与 Arm64 按用户安装包，附带命令行工具与自动更新。
                 </p>
                 <p className="kj-body mt-2">
@@ -515,7 +531,7 @@ export default async function KanjoPage() {
                   Python 3.9+ and the standard library only. <code className="font-mono text-[13px]">kanjo usage</code>{" "}
                   is an htop-style view of the same numbers, for a Linux server over SSH.
                 </p>
-                <p className="kj-body">
+                <p className="kj-body" lang="zh-CN">
                   只依赖 Python 3.9+ 标准库。
                   <code className="font-mono text-[13px]">kanjo usage</code> 是同样数据的 htop 式终端界面，适合通过 SSH 在 Linux 服务器上查看。
                 </p>

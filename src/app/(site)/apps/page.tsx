@@ -174,8 +174,8 @@ const SHOWCASE: ShowcaseApp[] = [
     ],
     highlights: [
       {
-        en: "Local-first: Kanjo for Mac reads the logs your coding agents already keep on your Mac and computes usage from token counts, file paths and timestamps. It never stores conversation text.",
-        zh: "本地优先：Mac 版读取 AI 编程工具已保存在本机的日志，只根据 token 数、文件路径和时间戳计算用量，从不保存对话内容。",
+        en: "Local-first: Kanjo for Mac reads the logs your coding agents already keep on your Mac and computes usage from token counts, file paths and timestamps. It does not store conversations; only a short session title stays on the Mac.",
+        zh: "本地优先：Mac 版读取 AI 编程工具已保存在本机的日志，根据 token 数、文件路径和时间戳计算用量。它不保存对话，只在 Mac 本机保留一个简短的会话标题。",
       },
       {
         en: "Attribution by what a session touched, not where it started: one repo with 80% or more of the points takes the whole session, otherwise the cost splits by points, and a project is identified by its git remote so worktrees and clones count once. Whatever cannot be placed stays in an explicit unattributed bucket.",

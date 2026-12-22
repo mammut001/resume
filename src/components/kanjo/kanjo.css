@@ -197,7 +197,7 @@
   .kj-root .kj-link {
     color: var(--kj-ink);
     text-decoration: underline;
-    text-decoration-color: var(--kj-line);
+    text-decoration-color: var(--kj-muted);
     text-underline-offset: 4px;
     transition: text-decoration-color 0.15s ease;
   }
