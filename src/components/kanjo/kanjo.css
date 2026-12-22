@@ -112,18 +112,46 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 20px;
+    padding: 10px 20px;
+    font-family: inherit;
     font-size: 15px;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.3;
+    text-align: center;
     color: var(--kj-brand-ink);
     background: var(--kj-brand);
+    border: 1px solid transparent;
     border-radius: 8px;
     text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kj-root .kj-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--kj-ink);
+    background: transparent;
+    border: 1px solid var(--kj-line);
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+
+  .kj-root .kj-btn-secondary:hover {
+    border-color: var(--kj-brand);
   }
 
   .kj-root .kj-btn-sm {
-    padding: 8px 14px;
+    padding: 6px 14px;
     font-size: 14px;
   }
 
@@ -140,7 +168,23 @@
     border-radius: 8px;
   }
 
+  .kj-root .kj-btn-stack {
+    display: block;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .kj-root .kj-btn-stack > span {
+    display: block;
+  }
+
+  .kj-root .kj-btn-stack-zh {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
   .kj-root .kj-btn-primary:focus-visible,
+  .kj-root .kj-btn-secondary:focus-visible,
   .kj-root .kj-link:focus-visible,
   .kj-root .kj-icon-btn:focus-visible,
   .kj-root .kj-nav a:focus-visible,
@@ -504,7 +548,8 @@
     }
 
     .kj-root .kj-link,
-    .kj-root .kj-nav a {
+    .kj-root .kj-nav a,
+    .kj-root .kj-btn-secondary {
       transition: none;
     }
   }
