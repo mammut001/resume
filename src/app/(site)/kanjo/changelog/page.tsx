@@ -7,7 +7,7 @@ import { CHANGELOG_PATH, KANJO_PATH, OG_IMAGE, RELEASES_URL } from "@/components
 
 const title = "Kanjo Changelog";
 const description =
-  "Every Kanjo release, newest first: what changed in Kanjo for Mac, the CLI and the iPhone app, in English and Chinese.";
+  "Recent Kanjo releases, newest first: what changed in Kanjo for Mac, the CLI and the iPhone app, straight from GitHub. Some notes are in English only.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -59,13 +59,12 @@ export default async function KanjoChangelogPage() {
           <h1 className="kj-h1">
             Changelog
             <br />
-            <span className="kj-h1-accent">更新日志</span>
+            <span className="kj-h1-accent" lang="zh-CN">更新日志</span>
           </h1>
           <p className="kj-lead">
-            Every Kanjo release, newest first. The notes come straight from the GitHub releases, in English and
-            Chinese.
+            Recent Kanjo releases, newest first, straight from GitHub Releases. Some notes are in English only.
           </p>
-          <p className="kj-lead-zh">每个 Kanjo 版本，最新的在最上面。内容直接来自 GitHub Releases，中英对照。</p>
+          <p className="kj-lead-zh" lang="zh-CN">近期的 Kanjo 版本，最新的在最上面，直接来自 GitHub Releases。部分说明只有英文。</p>
         </section>
 
         <section className="kj-wrap kj-section" aria-labelledby="releases-heading">
@@ -95,7 +94,7 @@ export default async function KanjoChangelogPage() {
                       </ul>
                     ) : null}
                     {release.zh.length > 0 ? (
-                      <ul className="mt-4 list-disc space-y-2 pl-5">
+                      <ul className="mt-4 list-disc space-y-2 pl-5" lang="zh-CN">
                         {release.zh.map((note) => (
                           <li className="kj-body" key={note}>
                             {note}
@@ -120,7 +119,7 @@ export default async function KanjoChangelogPage() {
               </a>
               .
               <br />
-              版本记录暂时加载不出来，请到 GitHub Releases 查看。
+              <span lang="zh-CN">版本记录暂时加载不出来，请到 GitHub Releases 查看。</span>
             </p>
           )}
         </section>

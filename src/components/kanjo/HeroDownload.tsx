@@ -232,12 +232,12 @@ export default function HeroDownload({ latestVersion }: { latestVersion: string 
       <p className="kj-body mt-4 max-w-[62ch]">
         {platform === "windows"
           ? "Kanjo for Windows can't sync to iPhone yet."
-          : "Install Kanjo on your Mac, then turn on Sync to iCloud in Settings → Sync. Your iPhone shows the numbers by itself."}
+          : "Install Kanjo on your Mac and turn on Sync to iCloud in Settings → Sync. Then open Kanjo on your iPhone. If it is already open, close it and open it again."}
       </p>
-      <p className="kj-body max-w-[62ch]">
+      <p className="kj-body max-w-[62ch]" lang="zh-CN">
         {platform === "windows"
           ? "Windows 版暂时不能同步到 iPhone。"
-          : "在 Mac 上装好 Kanjo，再到「设置 → 同步」打开「同步到 iCloud」，iPhone 会自动显示数据。"}
+          : "在 Mac 上装好 Kanjo，再到「设置 → 同步」打开「同步到 iCloud」。然后打开 iPhone 版 Kanjo；如果已经开着，关掉重开一次。"}
       </p>
 
       <p className="mt-3 text-[15px] text-[var(--kj-muted)]">

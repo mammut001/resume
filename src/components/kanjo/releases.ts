@@ -36,6 +36,8 @@ const stripInline = (text: string) =>
     .replace(/`([^`]+)`/g, "$1")
     .trim();
 
+const hasContent = (text: string) => text.length > 0 && text !== "---";
+
 /**
  * Kanjo's release notes are written as an English section followed by a Chinese one, both bulleted. Split them on the
  * headings; a heading with Han characters starts the Chinese notes, anything else the English ones.
@@ -44,9 +46,15 @@ function parseNotes(body: string): { en: string[]; zh: string[] } {
   const notes: { en: string[]; zh: string[] } = { en: [], zh: [] };
   let current: "en" | "zh" = "en";
 
+  let inCodeBlock = false;
+
   for (const raw of body.split("\n")) {
     const line = raw.trim();
-    if (!line) continue;
+    if (/^(?:```|~~~)/.test(line)) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+    if (inCodeBlock || !line || line === "---") continue;
 
     const heading = /^#{1,6}\s+(.*)$/.exec(line);
     if (heading) {
@@ -59,12 +67,18 @@ function parseNotes(body: string): { en: string[]; zh: string[] } {
     if (bullet) {
       target.push(stripInline(bullet[1]));
     } else if (target.length > 0) {
-      // A bullet wrapped over several lines continues the one before it.
-      target[target.length - 1] += ` ${stripInline(line)}`;
+      const cleaned = stripInline(line);
+      if (cleaned && cleaned !== "---" && !/^[^:：]+[:：]$/.test(cleaned)) {
+        // A bullet wrapped over several lines continues the one before it.
+        target[target.length - 1] += ` ${cleaned}`;
+      }
     }
   }
 
-  return notes;
+  return {
+    en: notes.en.map((note) => note.trim()).filter(hasContent),
+    zh: notes.zh.map((note) => note.trim()).filter(hasContent),
+  };
 }
 
 async function fetchRawReleases(): Promise<GitHubRelease[] | null> {
@@ -72,6 +86,7 @@ async function fetchRawReleases(): Promise<GitHubRelease[] | null> {
     const response = await fetch(RELEASES_API, {
       headers: { Accept: "application/vnd.github+json" },
       next: { revalidate: REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) return null;
 
