@@ -112,7 +112,7 @@ function StackedLabel({ en, zh }: { en: string; zh: string }) {
   );
 }
 
-export default function HeroDownload({ latestVersion }: { latestVersion: string }) {
+export default function HeroDownload({ latestVersion }: { latestVersion: string | null }) {
   const platform = useSyncExternalStore(subscribe, detectPlatform, getServerSnapshot);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -211,11 +211,21 @@ export default function HeroDownload({ latestVersion }: { latestVersion: string 
         )}
       </div>
 
-      {platform === "mobile" && shareStatus !== "idle" ? (
-        <p role="status" aria-live="polite" className="kj-body mt-3 text-[var(--kj-ink)]">
+      {platform === "mobile" ? (
+        <p
+          role="status"
+          aria-live="polite"
+          className={
+            shareStatus === "idle"
+              ? "kj-body text-[var(--kj-ink)]"
+              : "kj-body mt-3 text-[var(--kj-ink)]"
+          }
+        >
           {shareStatus === "copied"
             ? "Link copied · 已复制链接"
-            : "Couldn't copy link — copy the URL from your address bar. · 无法复制，请从地址栏复制链接。"}
+            : shareStatus === "failed"
+              ? "Couldn't copy link — copy the URL from your address bar. · 无法复制，请从地址栏复制链接。"
+              : ""}
         </p>
       ) : null}
 
@@ -250,7 +260,7 @@ export default function HeroDownload({ latestVersion }: { latestVersion: string 
         )}
         {" · "}
         <Link href={CHANGELOG_PATH} className="kj-link">
-          v{latestVersion} Changelog · 更新日志
+          {latestVersion ? `v${latestVersion} Changelog · 更新日志` : "Changelog · 更新日志"}
         </Link>
         {" · "}
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="kj-link">

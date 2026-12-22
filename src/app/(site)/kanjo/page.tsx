@@ -455,7 +455,9 @@ export default async function KanjoPage() {
                 <p className="kj-body">macOS 13 及以上，Apple 签名公证通用包，内置 Sparkle 应用内更新。</p>
                 <p className="kj-body mt-2">
                   <a href={DOWNLOAD_MAC_PATH} className="kj-link">
-                    Download for Mac (v{latestVersion}) · Mac 下载
+                    {latestVersion
+                      ? `Download for Mac (v${latestVersion}) · Mac 下载`
+                      : "Download for Mac · Mac 下载"}
                   </a>
                 </p>
                 <p className="kj-code">{BREW_COMMAND}</p>
@@ -464,8 +466,8 @@ export default async function KanjoPage() {
                   the app via Sparkle, or grab all files from{" "}
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                     Releases
-                  </a>{" "}
-                  (latest: v{latestVersion}).
+                  </a>
+                  {latestVersion ? ` (latest: v${latestVersion})` : null}.
                 </p>
                 <p className="kj-body">
                   后续可通过 <code className="font-mono text-[13px]">brew upgrade --cask kanjo</code> 或应用内 Sparkle
@@ -473,7 +475,7 @@ export default async function KanjoPage() {
                   <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                     Releases
                   </a>{" "}
-                  查看全部文件（当前最新版 v{latestVersion}）。
+                  查看全部文件{latestVersion ? `（当前最新版 v${latestVersion}）` : null}。
                 </p>
               </div>
             </div>

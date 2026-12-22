@@ -1,5 +1,3 @@
-import { LATEST_VERSION } from "./site";
-
 const RELEASES_API = "https://api.github.com/repos/mammut001/kanjo/releases?per_page=30";
 const INSTALLER_URL_PREFIX = "https://github.com/mammut001/kanjo/releases/download/";
 const REVALIDATE_SECONDS = 30 * 60;
@@ -117,12 +115,12 @@ export async function getInstallerUrl(kind: InstallerKind): Promise<string | nul
   return null;
 }
 
-/** Latest published version without a leading "v", falling back to LATEST_VERSION when GitHub is unreachable. */
-export async function getLatestVersion(): Promise<string> {
+/** Latest published version without a leading "v", or null when GitHub cannot be read, no release is published, or the tag is empty. */
+export async function getLatestVersion(): Promise<string | null> {
   const releases = await fetchRawReleases();
   const latest = releases?.find((release) => !release.draft && !release.prerelease && release.tag_name);
-  if (!latest) return LATEST_VERSION;
-  return latest.tag_name.replace(/^v/, "") || LATEST_VERSION;
+  if (!latest) return null;
+  return latest.tag_name.replace(/^v/, "") || null;
 }
 
 /** Kanjo's published releases, newest first. Empty when GitHub is unreachable or rate-limited. */
