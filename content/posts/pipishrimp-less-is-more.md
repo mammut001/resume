@@ -51,7 +51,7 @@ Codex 总是撞 usage limit。后来我就开始用 MiniMax，想着把 MiniMax 
 
 ## 微软的论文
 
-差不多同时，我看到了微软研究院和几所大学合写的 [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442)，12 月 1 日挂上 arXiv 的。
+然后我又看到了微软研究院和几所大学合写的 [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442)，12 月 1 日挂上 arXiv 的。
 
 他们做得很极端：系统提示词两百个词左右，工具只有一个 bash，上下文让模型自己管，每一轮告诉它用了多少 token、花了多少钱、过了多久。别的都不管。
 
@@ -67,7 +67,7 @@ Swarm 删了，旧的 AutoResearch 删了，路径和命令的沙箱也删了，
 
 TypeScript 从二十万行变成了五千行。
 
-不过你看图最右边那根柱子，不到两个星期， Rust 又从 11 万行长到了 14.5 万行。里面差不多一半是测试，可它确实又在长。
+不过你看图最右边那根柱子，不到两个星期，Rust 又从 11 万行长到了 14.5 万行。里面差不多一半是测试，可它确实又在长。
 
 ## 所以我开始做实验
 
