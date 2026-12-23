@@ -46,5 +46,5 @@ runs the full suite.
 - `Accepted, but check these first:` means not accepted yet: read every line of it.
 - `out of usage`: the work may be incomplete. The next agent goes on, or relay exits 1.
 - `acceptance: UNAVAILABLE`: the remote machine, not the agent. The branch is kept.
-- `pipishrimp relay-log last` shows the end of each log. `pipishrimp relay-clean` previews old worktrees, `--yes` removes them.
+- `pipishrimp relay-log last` shows the end of each log. `pipishrimp relay-clean` previews worktrees older than 3 days, `--yes` removes them.
 - Full reference: `pipishrimp skill show`.
