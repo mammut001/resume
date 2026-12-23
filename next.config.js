@@ -62,7 +62,7 @@ const nextConfig = {
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
               "connect-src 'self' https://vitals.vercel-insights.com https://*.vercel.com https://github-contributions-api.jogruber.de",
-              "frame-src 'self' https://french.paytonpei.top",
+              "frame-src 'self' https://french.paytonpei.top https://www.youtube-nocookie.com",
             ].join("; "),
           },
         ],
