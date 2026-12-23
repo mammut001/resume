@@ -7,8 +7,10 @@ A model or executor named in the user's request always wins for that run.
 - planner: session
   # `session` = whatever model this Claude Code session runs.
   # Or a subagent model override: opus | sonnet | haiku | fable.
-- executor: agy
-  # One of the files in executors/: agy | commandcode
+- executor: pipishrimp
+  # One of the files in executors/: pipishrimp | agy | commandcode
+- relay_chain:
+  # For pipishrimp: agents in order, e.g. agy,claude:<model>. Filled in by the setup.
 - fallback: ask
   # When the default executor's quota runs out: auto | ask | stop
 - ship: pr
