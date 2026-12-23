@@ -2,8 +2,8 @@
 name: code-supervisor
 description: >-
   Supervisor workflow where the planner model (user-selectable; defaults to the session model) does NOT write product code itself: it writes a task prompt for
-  an executor coding agent (Antigravity CLI `agy` by default, or Command Code `cmd`), runs it in an isolated git worktree, monitors it, reviews the diff, runs the tests
-  itself, then opens/merges the PR and installs. Use when the user asks to "让 agy 写 / 让 cmd 写 /
+  an executor coding agent (`pipishrimp relay` by default, which drives agy, claude, cursor-agent and grok; or `agy` / Command Code `cmd` directly), runs it in an isolated git worktree, monitors it, reviews the diff, runs the tests
+  itself, then opens/merges the PR and installs. Use when the user asks to "用皮皮虾 relay / 让 agy 写 / 让 cmd 写 /
   你来监工", or to delegate implementation to another coding agent.
 ---
 
@@ -19,9 +19,10 @@ Before any other step, ask the user a few questions in one round (use the AskUse
 available, otherwise ask in chat), in the user's language:
 1. **Planner model** — who writes prompts and reviews: "same as this session" (recommended), or
    opus / sonnet / haiku / fable.
-2. **Default executor** — who writes code: one of the profiles in `executors/` (agy recommended).
-   Only offer executors whose CLI exists on this machine (e.g. `command -v agy`, `command -v cmd`);
-   mention the ones you skipped.
+2. **Default executor** — who writes code: one of the profiles in `executors/` (pipishrimp recommended).
+   Only offer executors whose CLI exists on this machine (e.g. `command -v pipishrimp`, `command -v agy`,
+   `command -v cmd`); mention the ones you skipped. If pipishrimp is missing, show its install command from the
+   profile and let the user decide; for pipishrimp also ask which of the agents in `pipishrimp agents` to use, in order.
 3. **Fallback when the default executor's quota runs out** — switch automatically, ask first, or stop.
 4. **Shipping** — after verifying: merge the PR automatically, or stop at an open PR for review.
 Then write the answers into `config.md`, set `configured: yes`, show the user the saved values in
@@ -48,7 +49,8 @@ known failure modes, which this file deliberately does not repeat.
 
 | Executor | Profile | When |
 |---|---|---|
-| Antigravity CLI `agy` | `executors/agy.md` | Default |
+| `pipishrimp relay` | `executors/pipishrimp.md` | Default: several agents in turn, with a check after each |
+| Antigravity CLI `agy` | `executors/agy.md` | pipishrimp is not installed, or the user asks |
 | Command Code `cmd` | `executors/commandcode.md` | agy quota exhausted, or the user asks |
 
 If there are notes for the current repo in `repos/<repo>.md`, read them too (create one to record a
@@ -63,6 +65,7 @@ git worktree add -b <branch> <scratchpad>/<name> origin/main   # always from fre
 ```
 
 ## 2. Write the prompt (save it to a file in the scratchpad)
+Where the executor's profile says something else (who commits, which directory), the profile wins.
 Sections, in this order:
 - **Worktree path + branch + base commit.**
 - **Hard rules:** only modify this worktree; commit on the branch; no push / PR / merge / touching
