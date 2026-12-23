@@ -164,13 +164,16 @@ tags: [AI 编程, 订阅评测, Claude Code, Codex, Antigravity, Kanjo]
 
 以后想换一个执行器，只要加一份配置，流程不用改。**做规划和验收的模型也不写死**：默认就是当前会话用的模型，也可以在一份默认配置里改，或者直接说"这次用 Sonnet 规划"。我自己默认用 Opus 5.5，但预算紧的时候换便宜一档的模型来规划，流程完全一样。第一次用的时候，它会先问几个问题：用哪个模型规划、默认让谁写代码、额度用完了自动换人还是先问我、验收后直接合并还是停在 PR 等我看，答完写进配置，以后就不再问了。
 
-通用版我放到了 GitHub 上，想用的话可以直接装：[mammut001/resume/skills/code-supervisor](https://github.com/mammut001/resume/tree/main/skills/code-supervisor)。在终端里运行下面这一行，再新开一个 Claude Code 会话就能用：
+**12 月 23 日更新：** 这个技能我不再单独放出来下载了。开独立目录、每一步验收、不合格打回去、额度用完换人，这些现在都做进了我自己写的命令行工具皮皮虾（pipishrimp）的 `relay` 命令里。想用的话装皮皮虾，再让它把用法教给 Claude Code：
 
 ```bash
-npx degit mammut001/resume/skills/code-supervisor ~/.claude/skills/code-supervisor
+brew tap mammut001/tap
+brew trust mammut001/tap
+brew install pipishrimp
+pipishrimp skill install
 ```
 
-原来的 `agy-supervisor` 保留成别名，直接指向新版本加 agy 配置。
+电脑上还要有至少一个已经登录的 agent，比如 `agy` 或 `claude`。然后新开一个 Claude Code 会话，让它"用 pipishrimp relay 让 agy 写，你来验收"。皮皮虾是怎么来的，我写在[另一篇](/posts/pipishrimp-less-is-more)里。
 
 简单说，Antigravity 自带的是"同一个模型分身协作"，适合在一个工具里并行拆活；我的是"跨厂商分工"，核心是让更强的模型做规划和验收，让额度更便宜的模型写代码，并且验收的一方和干活的一方不是同一个模型，不会自己给自己打分。
 
