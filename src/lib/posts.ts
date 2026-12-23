@@ -24,6 +24,7 @@ export interface Post extends PostMeta {
 
 const POSTS_DIR = path.join(process.cwd(), "content/posts");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
+const YOUTUBE_HOST = "www.youtube-nocookie.com";
 
 export function getImageDimensions(
   src: string
@@ -242,13 +243,19 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
           "data-auto-height",
         ],
       },
-      allowedIframeHostnames: ["french.paytonpei.top"],
+      allowedIframeHostnames: ["french.paytonpei.top", YOUTUBE_HOST],
       transformTags: {
         iframe: (tagName, attribs) => ({
           tagName,
           attribs: {
             ...attribs,
-            sandbox: "allow-scripts allow-same-origin",
+            ...(attribs.src?.startsWith(`https://${YOUTUBE_HOST}/embed/`)
+              ? {
+                  sandbox:
+                    "allow-scripts allow-same-origin allow-presentation allow-popups",
+                  allow: "encrypted-media; picture-in-picture; fullscreen",
+                }
+              : { sandbox: "allow-scripts allow-same-origin" }),
           },
         }),
       },

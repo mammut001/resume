@@ -171,6 +171,12 @@
   & .post-embed iframe {
     @apply block w-full border-0 min-h-[900px] bg-transparent;
   }
+  & .post-video {
+    @apply my-6 aspect-video w-full overflow-hidden rounded-lg border border-border;
+  }
+  & .post-video iframe {
+    @apply block h-full w-full border-0;
+  }
 }
 
 @utility post-embed {
