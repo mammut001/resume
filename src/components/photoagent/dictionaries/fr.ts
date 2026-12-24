@@ -160,8 +160,8 @@ export const fr: Dictionary = {
             },
             similar: { title: 'Plus de photos comme celle-ci', body: 'Ouvrez une photo et trouvez celles qui lui ressemblent.' },
             languages: {
-                title: 'Demandez en 10 langues',
-                body: 'Anglais, chinois (simplifié et traditionnel), japonais, coréen, français, espagnol, allemand, italien et portugais.',
+                title: 'Demandez en 11 langues',
+                body: 'Anglais, chinois (simplifié et traditionnel), japonais, coréen, français, espagnol, allemand, italien, portugais et hindi.',
             },
             siri: { title: 'Siri et Raccourcis', body: '« Ask PhotoAgent » (Siri en anglais ou en chinois), ou lancez un tri depuis Raccourcis. Rien n’est supprimé sans vérification.' },
         },
@@ -176,7 +176,7 @@ export const fr: Dictionary = {
             review: 'Vérification : choisissez ce qui part',
             confirm: 'La première confirmation, avec la taille totale',
             duplicates: 'Doublons, avec la meilleure prise marquée',
-            viewer: '« Pourquoi cette photo »',
+            viewer: 'Affichage plein écran',
             library: 'Photothèque',
             settings: 'Réglages : la confidentialité en clair',
         },
@@ -209,7 +209,7 @@ export const fr: Dictionary = {
         subtitleSoon: 'PhotoAgent arrive bientôt sur l’App Store pour iPhone.',
         subtitleLive: 'PhotoAgent est téléchargeable gratuitement sur l’App Store pour iPhone.',
         footnote: 'Nécessite iOS 26 ou version ultérieure.',
-        languageNote: 'L’app est en anglais et en chinois simplifié. Elle comprend les demandes en 10 langues.',
+        languageNote: 'L’app et les demandes fonctionnent en 11 langues.',
     },
     footer: {
         description: 'Retrouvez, rangez et triez vos photos en une phrase. Sur votre iPhone.',

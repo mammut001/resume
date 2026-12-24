@@ -20,6 +20,60 @@ export const initialReleaseDate = '2026-11-28';
 
 export const releases: readonly Release[] = [
   {
+    version: '1.1.1',
+    date: '2026-12-24',
+    notes: {
+      en: [
+        'A new look across the app and a new app icon. Illustrated Tidy up cards show what you can clear, and results appear as a wall of photos.',
+        'Say what to leave out, such as “beach photos without people”.',
+        'Videos play in the full-screen viewer: tap to play, scrub and mute.',
+        'The introduction has a new practice step where you name a thing on drawn sample photos before using your own, and Library shows a one-time tip on naming a person or thing.',
+        'Search, places, dates, albums and questions now work in Hindi, and short Portuguese requests are no longer read as Spanish.',
+        'A button in the delete message turns off the 7-day protection for recent photos.',
+      ],
+      zh: [
+        '全应用换了新外观和新的 App 图标。首页用插画卡片列出可以整理的照片，搜索结果排成一面照片墙。',
+        '可以直接说不要什么，例如“没有人的海滩照片”。',
+        '全屏查看时可以播放视频：点按播放、拖动进度、静音。',
+        '引导里新增练习页，先在画出来的示例照片上给东西起名；图库里新增一次性提示，教你给人或物起名。',
+        '印地语的搜索、地点、日期、相册和提问现在都能读懂，简短的葡萄牙语请求不再被当成西班牙语。',
+        '删除提示里新增按钮，可关闭最近 7 天保护。',
+      ],
+      ja: [
+        'アプリ全体が新しいデザインと新しいアイコンになりました。ホームではイラストのカードで整理できる写真がわかり、検索結果は写真の壁のように並びます。',
+        '「人が写っていない海の写真」のように、除きたいものを指定して検索できます。',
+        '全画面ビューアで動画を再生できます。タップで再生、スクラブ、ミュート。',
+        'イントロに、描かれたサンプル写真で名前を付ける練習ページを追加しました。ライブラリには、人やモノに名前を付ける方法を一度だけ表示します。',
+        'ヒンディー語の検索、場所、日付、アルバム、質問に対応し、短いポルトガル語がスペイン語と誤認されなくなりました。',
+        '削除の確認メッセージに、直近 7 日間の保護をオフにするボタンを追加しました。',
+      ],
+      ko: [
+        '앱 전체의 디자인과 앱 아이콘이 새로워졌습니다. 홈의 그림 카드에서 정리할 수 있는 사진을 확인하고, 검색 결과는 사진 벽처럼 볼 수 있습니다.',
+        '“사람 없는 바다 사진”처럼 빼고 싶은 것을 말해 검색할 수 있습니다.',
+        '전체 화면 보기에서 동영상을 재생할 수 있습니다. 탭하여 재생, 탐색, 음소거.',
+        '소개에 그려진 샘플 사진으로 이름 붙이기를 연습하는 페이지가 추가되었고, 라이브러리에는 사람이나 사물에 이름을 붙이는 방법을 알려 주는 일회성 팁이 생겼습니다.',
+        '힌디어 검색, 장소, 날짜, 앨범, 질문을 이해하며, 짧은 포르투갈어 요청이 스페인어로 잘못 인식되지 않습니다.',
+        '삭제 안내 메시지에 최근 7일 보호를 끌 수 있는 버튼이 추가되었습니다.',
+      ],
+      es: [
+        'Nuevo aspecto en toda la app y un nuevo icono. Las tarjetas ilustradas muestran lo que puedes ordenar y los resultados aparecen como un mural de fotos.',
+        'Di qué quieres dejar fuera, por ejemplo «fotos de la playa sin personas».',
+        'Los vídeos se reproducen en el visor a pantalla completa: toca para reproducir, desplaza y silencia.',
+        'La introducción incluye un paso de práctica para poner nombres en fotos de muestra dibujadas, y la Biblioteca muestra una vez un consejo para nombrar una persona o cosa.',
+        'Ahora se entienden en hindi la búsqueda, los lugares, las fechas, los álbumes y las preguntas, y las peticiones cortas en portugués ya no se leen como español.',
+        'Un botón en el aviso de borrado desactiva la protección de 7 días de las fotos recientes.',
+      ],
+      fr: [
+        'Nouveau look dans toute l’app et nouvelle icône. Des cartes illustrées montrent ce que vous pouvez trier, et les résultats s’affichent en mur de photos.',
+        'Dites ce qu’il faut exclure, par exemple « photos de plage sans personnes ».',
+        'Les vidéos se lisent dans la visionneuse plein écran : touchez pour lire, faites défiler et coupez le son.',
+        'L’introduction propose une étape d’entraînement sur des photos d’exemple dessinées, et la Photothèque affiche une fois une astuce pour nommer une personne ou un objet.',
+        'La recherche, les lieux, les dates, les albums et les questions fonctionnent en hindi, et les demandes courtes en portugais ne sont plus lues comme de l’espagnol.',
+        'Un bouton dans le message de suppression désactive la protection de 7 jours des photos récentes.',
+      ],
+    },
+  },
+  {
     version: '1.1.0',
     date: '2026-12-19',
     notes: {
