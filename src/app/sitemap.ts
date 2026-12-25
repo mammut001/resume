@@ -187,6 +187,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...photoAgentEntries,
     ...guideEntries,
+    ...["en", "zh"].map(lang => ({
+      url: baseUrl + "/photoagent/" + lang + "/demo",
+      lastModified: new Date("2026-12-25"),
+      alternates: { languages: { en: baseUrl + "/photoagent/en/demo", "zh-CN": baseUrl + "/photoagent/zh/demo" } },
+    })),
     {
       url: `${baseUrl}/photoagent/privacy`,
       lastModified: new Date("2026-12-19"),

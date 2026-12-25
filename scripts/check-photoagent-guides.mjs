@@ -104,3 +104,32 @@ for (const lang of ["fr", "ja", "ko", "es"]) {
     ),
   );
 }
+
+for (const lang of ["en", "zh"]) {
+  const path = "/photoagent/" + lang + "/demo";
+  assert((await read("/photoagent/" + lang)).includes('href="' + path + '"'));
+  assert(sitemap.includes("<loc>" + site + path + "</loc>"));
+  const demo = await read(path);
+  assert(demo.includes('rel="canonical" href="' + site + path + '"'));
+  assert(
+    demo.includes("2026年4月在东京拍的照片") &&
+      demo.includes("Photos in Tokyo in April 2026"),
+  );
+  assert.equal(demo.match(/aria-controls="recorded-result"/g)?.length, 10);
+  assert.equal(demo.match(/aria-pressed="true"/g)?.length, 1);
+  assert(
+    demo.includes('href="/photoagent/demo/japan.zip"') && demo.includes(store),
+  );
+}
+await read("/photoagent/fr/demo", 404);
+for (let i = 0; i < 8; i++) {
+  const r = await fetch(
+    new URL("/photoagent/demo/travel-" + i + ".webp", origin),
+    { method: "HEAD" },
+  );
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("content-type"), "image/webp");
+}
+const japan = await fetch(new URL("/photoagent/demo/japan.zip", origin));
+assert.equal(Buffer.from(await japan.arrayBuffer()).readUInt32LE(), 0x04034b50);
+console.log("OK bilingual search demo, recorded screenshots and Japan ZIP");
