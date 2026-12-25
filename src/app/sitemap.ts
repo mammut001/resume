@@ -1,11 +1,11 @@
-import { guidePath, guides } from "@/components/photoagent/guides";
+import {
+  initialReleaseDate,
+  releases,
+} from "@/components/photoagent/changelog";
+import { guidePath, guides, guideDates } from "@/components/photoagent/guides";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
-import {
-  HREFLANG,
-  LOCALES,
-  pageUrl,
-} from "@/components/photoagent/site";
+import { HREFLANG, LOCALES, pageUrl } from "@/components/photoagent/site";
 import {
   HREFLANG as DOGETHER_HREFLANG,
   LOCALES as DOGETHER_LOCALES,
@@ -31,6 +31,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const publishedRelease =
+    releases.find((r) => r.date)?.date ?? initialReleaseDate;
+  const guideEntries = guides.flatMap(({ slug }) =>
+    (["en", "zh"] as const).map((lang) => ({
+      url: baseUrl + guidePath(slug, lang),
+      lastModified: new Date(guideDates(slug, lang).modified),
+      alternates: {
+        languages: {
+          en: baseUrl + guidePath(slug),
+          "zh-CN": baseUrl + guidePath(slug, "zh"),
+        },
+      },
+    })),
+  );
+  function productDate(lang: string, subpath: string) {
+    if (subpath || (lang !== "en" && lang !== "zh")) return publishedRelease;
+    return guides.reduce((latest, guide) => {
+      const updated = guideDates(guide.slug, lang).modified;
+      return updated > latest ? updated : latest;
+    }, publishedRelease);
+  }
   // The PhotoAgent page and changelog in each of its six languages.
   const photoAgentEntries: MetadataRoute.Sitemap = [
     { subpath: "", priority: 0.6 },
@@ -38,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].flatMap(({ subpath, priority }) =>
     LOCALES.map((lang) => ({
       url: `${baseUrl}${pageUrl(lang, subpath)}`,
-      lastModified: new Date("2026-12-07"),
+      lastModified: new Date(productDate(lang, subpath)),
       changeFrequency: "monthly" as const,
       priority,
       alternates: {
@@ -165,7 +186,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     ...photoAgentEntries,
-    ...guides.map(({ slug }) => ({ url: baseUrl + guidePath(slug) })),
+    ...guideEntries,
     {
       url: `${baseUrl}/photoagent/privacy`,
       lastModified: new Date("2026-12-19"),

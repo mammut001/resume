@@ -111,7 +111,7 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
           <VoiceSection dict={dict.voice} initial={lang} />
           <FeatureGrid dict={dict.features} />
           <ProductGallery dict={dict.gallery} screenshotLocale={screenshotLocale} />
-          {lang === 'en' && <GuideLinks />}
+          {(lang === 'en' || lang === 'zh') && <GuideLinks lang={lang} />}
           <ProSection dict={dict.pro} />
           <DownloadCTA dict={dict.download} appStore={dict.appStore} />
         </div>

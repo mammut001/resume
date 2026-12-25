@@ -1,24 +1,23 @@
 import type { Metadata } from 'next';
-import LanguageRedirect from '@/components/photoagent/LanguageRedirect';
 import { en } from '@/components/photoagent/dictionaries/en';
-import { LANGUAGE_NAMES, LOCALES, HREFLANG, OG_IMAGE, pageUrl } from '@/components/photoagent/site';
+import { guides, guidePath } from '@/components/photoagent/guides';
+import {
+  APP_STORE_LIVE,
+  APP_STORE_URL,
+  LANGUAGE_NAMES,
+  LOCALES,
+  HREFLANG,
+  OG_IMAGE,
+  SITE_URL,
+  pageUrl,
+  localeAlternates,
+} from '@/components/photoagent/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'PhotoAgent' },
-  description: 'PhotoAgent for iPhone: find any photo with one sentence.',
-  alternates: {
-    canonical: pageUrl('en'),
-    languages: Object.fromEntries([
-      ...LOCALES.map((l) => [HREFLANG[l], pageUrl(l)]),
-      ['x-default', pageUrl('en')],
-    ]),
-  },
-  robots: { index: false, follow: true },
-  icons: {
-    icon: [{ url: '/photoagent/favicon.png', type: 'image/png' }],
-    apple: '/photoagent/apple-touch-icon.png',
-  },
-  // Its own card, so a shared /photoagent link doesn't show the résumé's (scrapers don't follow the JS redirect).
+  title: { absolute: en.metadata.title },
+  description: en.metadata.description,
+  alternates: localeAlternates('en'),
+  icons: { icon: '/photoagent/favicon.png', apple: '/photoagent/apple-touch-icon.png' },
   openGraph: {
     type: 'website',
     siteName: 'PhotoAgent',
@@ -35,29 +34,56 @@ export const metadata: Metadata = {
   },
 };
 
-// Pick the visitor's language before React loads, so the redirect happens at once. Same rule as pickLocale().
-const redirectScript = `(function(){var l=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();var c='en';var s=${JSON.stringify(
-  LOCALES
-)};for(var i=0;i<s.length;i++){if(l.indexOf(s[i])===0){c=s[i];break;}}location.replace('/photoagent/'+c+location.hash);})();`;
+// Keep campaign parameters and deep links. The initial HTML also works without JS.
+const redirectScript = `(function(){var l=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();var s=${JSON.stringify(
+  LOCALES,
+)};var c=s.find(function(code){return l===code||l.indexOf(code+'-')===0})||'en';location.replace('/photoagent/'+c+location.search+location.hash);})();`;
 
 export default function PhotoAgentRoot() {
+  const product = {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'PhotoAgent',
+    operatingSystem: 'iOS',
+    applicationCategory: 'PhotographyApplication',
+    url: SITE_URL + pageUrl('en'),
+    description: en.metadata.description,
+    ...(APP_STORE_LIVE ? { downloadUrl: APP_STORE_URL } : {}),
+  };
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 text-center font-sans">
+    <main className="mx-auto max-w-2xl space-y-6 px-6 py-16 leading-relaxed">
       <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
-      <noscript>
-        <meta httpEquiv="refresh" content={`0; url=${pageUrl('en')}`} />
-      </noscript>
-      <LanguageRedirect />
-      <p className="text-lg font-semibold">
-        <a href={pageUrl('en')} className="underline underline-offset-4">
-          PhotoAgent
-        </a>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, '\\u003c') }}
+      />
+      <h1 className="text-3xl font-bold">
+        <a href={pageUrl('en')}>PhotoAgent for iPhone and iPad</a>
+      </h1>
+      <p>
+        Search your library by voice or text. Try “screenshots older than a year”, compare similar photos and
+        review your selection before deleting. PhotoAgent analyzes photos on your device without uploading
+        them.
       </p>
-      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+      <p>{en.pro.description}</p>
+      {APP_STORE_LIVE && (
+        <a className="inline-block rounded-lg bg-orange-800 px-5 py-3 text-white" href={APP_STORE_URL}>
+          {en.appStore.download}
+        </a>
+      )}
+      <nav aria-label="Languages" className="flex flex-wrap gap-4 underline">
         {LOCALES.map((l) => (
-          <li key={l}>
-            <a href={pageUrl(l)} hrefLang={HREFLANG[l]} lang={HREFLANG[l]} className="underline underline-offset-4">
-              {LANGUAGE_NAMES[l]}
+          <a key={l} href={pageUrl(l)} hrefLang={HREFLANG[l]} lang={HREFLANG[l]}>
+            {LANGUAGE_NAMES[l]}
+          </a>
+        ))}
+      </nav>
+      <h2 className="text-xl font-semibold">PhotoAgent guides</h2>
+      <ul className="space-y-3">
+        {guides.map((g) => (
+          <li key={g.slug}>
+            <a href={guidePath(g.slug)} className="underline">
+              {g.title}
             </a>
           </li>
         ))}

@@ -1,31 +1,106 @@
-// Run against a local production build with node scripts/check-photoagent-guides.mjs http://127.0.0.1:3000
+// With a local production server: node scripts/check-photoagent-guides.mjs http://127.0.0.1:3000
 import assert from "node:assert/strict";
-
+import vm from "node:vm";
 const origin = process.argv[2] ?? "http://127.0.0.1:3000";
+const site = "https://cv.paytonpei.top";
+const store = 'href="https://apps.apple.com/app/id6838622854"';
 async function read(path, expected = 200) {
   const response = await fetch(new URL(path, origin), { redirect: "manual" });
   assert.equal(response.status, expected, path);
   return response.text();
 }
-const homepage = await read("/photoagent/en");
-const sitemap = await read("/sitemap.xml");
-const links = [...homepage.matchAll(/href="(\/photoagent\/en\/guides\/[a-z-]+)"/g)].map(m => m[1]);
-assert.equal(new Set(links).size, 5);
-for (const path of new Set(links)) {
-  const canonical = "https://cv.paytonpei.top" + path;
-  assert(sitemap.includes("<loc>" + canonical + "</loc>"), path);
-  const html = await read(path);
-  assert(html.includes('rel="canonical" href="' + canonical + '"'));
-  assert(html.includes('href="https://apps.apple.com/app/id6838622854"'));
-  assert(html.includes("How did you find PhotoAgent?"));
-  const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]);
-  assert.equal(data.url, canonical);
-  assert.equal(data["@type"], "Article");
-  assert.equal((await fetch(new URL(new URL(data.image).pathname, origin), { method: "HEAD" })).status, 200);
-  console.log("OK", path);
+const root = await read("/photoagent");
+assert(
+  !root.includes("noindex") &&
+    root.includes(store) &&
+    root.includes("screenshots older than a year"),
+);
+const redirect = root.match(
+  /<script>([^<]+location\.replace[^<]+)<\/script>/,
+)?.[1];
+for (const [language, expected] of [
+  ["zh-CN", "zh"],
+  ["fr-CA", "fr"],
+  ["nl", "en"],
+]) {
+  let target;
+  vm.runInNewContext(redirect, {
+    navigator: { language },
+    location: {
+      search: "?pa_test=1",
+      hash: "#guides",
+      replace: (value) => {
+        target = value;
+      },
+    },
+  });
+  assert.equal(target, "/photoagent/" + expected + "?pa_test=1#guides");
 }
+const sitemap = await read("/sitemap.xml");
+for (const lang of ["en", "zh"]) {
+  const homepage = await read("/photoagent/" + lang);
+  const links = new Set(
+    [
+      ...homepage.matchAll(
+        /href="(\/photoagent\/(?:en|zh)\/guides\/[a-z-]+)"/g,
+      ),
+    ].map((m) => m[1]),
+  );
+  assert.equal(links.size, 7);
+  for (const path of links) {
+    assert(path.startsWith("/photoagent/" + lang + "/guides/"));
+    const canonical = site + path;
+    const html = await read(path);
+    assert(html.includes('rel="canonical" href="' + canonical + '"'));
+    assert(html.includes(store));
+    assert.equal(html.includes("How did you find PhotoAgent?"), lang === "en");
+    assert(
+      html.includes(
+        'href="' +
+          path.replace("/" + lang + "/", lang === "zh" ? "/en/" : "/zh/") +
+          '"',
+      ),
+    );
+    const data = JSON.parse(
+      html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1],
+    );
+    assert.equal(data.url, canonical);
+    assert.equal(data["@type"], "Article");
+    assert(data.dateModified >= data.datePublished);
+    const entry = sitemap
+      .split("<url>")
+      .find((x) => x.includes("<loc>" + canonical + "</loc>"));
+    assert(entry?.includes("<lastmod>" + data.dateModified));
+    assert.equal(
+      (
+        await fetch(new URL(new URL(data.image).pathname, origin), {
+          method: "HEAD",
+        })
+      ).status,
+      200,
+    );
+    if (path.endsWith("/delete-old-screenshots"))
+      assert(
+        html.includes("screenshot-samples.zip") &&
+          html.includes("一年前的截图"),
+      );
+    console.log("OK", path);
+  }
+}
+const archive = await fetch(
+  new URL("/photoagent/screenshot-samples.zip", origin),
+);
+assert.equal(archive.status, 200);
+assert.equal(
+  Buffer.from(await archive.arrayBuffer()).readUInt32LE(),
+  0x04034b50,
+);
 await read("/photoagent/en/guides/missing", 404);
-await read(links[0].replace("/en/", "/zh/"), 404);
-for (const lang of ["zh", "fr", "ja", "ko", "es"]) {
-  assert(!(await read("/photoagent/" + lang)).includes("How did you find PhotoAgent?"));
+await read("/photoagent/fr/guides/private-photo-search", 404);
+for (const lang of ["fr", "ja", "ko", "es"]) {
+  assert(
+    !(await read("/photoagent/" + lang)).includes(
+      "How did you find PhotoAgent?",
+    ),
+  );
 }
