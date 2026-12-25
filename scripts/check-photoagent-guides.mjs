@@ -112,8 +112,8 @@ for (const lang of ["en", "zh"]) {
   const demo = await read(path);
   assert(demo.includes('rel="canonical" href="' + site + path + '"'));
   assert(
-    demo.includes("2026年4月在东京拍的照片") &&
-      demo.includes("Photos in Tokyo in April 2026"),
+    demo.includes("2016年3月在东京拍的照片") &&
+      demo.includes("Photos in Tokyo in March 2016"),
   );
   assert.equal(demo.match(/aria-controls="recorded-result"/g)?.length, 10);
   assert.equal(demo.match(/aria-pressed="true"/g)?.length, 1);

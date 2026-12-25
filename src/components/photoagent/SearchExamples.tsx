@@ -23,8 +23,8 @@ export default function SearchExamples({ zh }: { zh: boolean }) {
             <h2 className="pa-kicker mb-2">
               {group === 'travel'
                 ? zh
-                  ? '日本旅行 · 8 张样图'
-                  : 'Japan trip · 8 samples'
+                  ? '日本旅行 · 8 张真实照片'
+                  : 'Japan travel · 8 real photos'
                 : zh
                   ? '截图整理 · 10 张样图'
                   : 'Screenshot cleanup · 10 samples'}
@@ -75,7 +75,7 @@ export default function SearchExamples({ zh }: { zh: boolean }) {
           />
         </a>
         <p className="mt-2 text-sm text-(--pa-secondary)">
-          {zh ? '点图放大 · 英文界面' : 'Open image for detail · English interface'}
+          {zh ? '点图放大' : 'Open image for detail'}
         </p>
         <a href="#requests" className="mt-4 inline-block underline md:hidden">
           {zh ? '返回搜索列表' : 'Back to requests'}
