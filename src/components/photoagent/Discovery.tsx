@@ -1,0 +1,97 @@
+'use client';
+
+import { track } from '@vercel/analytics';
+import { useEffect, useState } from 'react';
+
+const choices = [
+  ['recommendation', 'ChatGPT suggested PhotoAgent when I asked for an app'],
+  ['feature', 'I searched for a specific photo task in ChatGPT'],
+  ['shared', 'Someone shared a PhotoAgent link with me in ChatGPT'],
+  ['other', 'Another way or unsure'],
+] as const;
+
+// Keep preview runs and explicitly marked production QA out of these two events.
+function entrySource() {
+  if (location.hostname !== 'cv.paytonpei.top') return;
+  const params = new URLSearchParams(location.search);
+  try {
+    if (params.get('pa_test') === '1') sessionStorage.setItem('pa_test', '1');
+    if (sessionStorage.getItem('pa_test') === '1') return;
+    const key = 'pa_entry';
+    const source = params.get('utm_source');
+    if (source === 'pa_share') sessionStorage.setItem(key, 'shared_link');
+    else if (source === 'chatgpt.com' || document.referrer.startsWith('https://chatgpt.com/'))
+      sessionStorage.setItem(key, 'chatgpt');
+    else if (!document.referrer.startsWith(location.origin + '/')) sessionStorage.removeItem(key);
+    const entry = sessionStorage.getItem(key);
+    return entry === 'chatgpt' || entry === 'shared_link' ? entry : 'unknown';
+  } catch {
+    return;
+  }
+}
+
+export function recordDiscovery(event: 'pa_discovery' | 'pa_store_click', page: string, choice?: string) {
+  const entry = entrySource();
+  if (entry) track(event, { page, entry, ...(choice && { choice }) });
+}
+
+export function ShareGuide() {
+  const [message, setMessage] = useState('');
+  async function copy() {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('utm_source', 'pa_share');
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setMessage('Link copied');
+    } catch {
+      setMessage(url.href);
+    }
+  }
+  return (
+    <div className="min-w-0">
+      <button type="button" className="py-3 font-semibold underline" onClick={copy}>
+        Copy guide link
+      </button>
+      <p className="break-all text-sm" role="status">
+        {message}
+      </p>
+    </div>
+  );
+}
+
+export default function Discovery({ page }: { page: string }) {
+  useEffect(() => {
+    entrySource();
+  }, []);
+  const [answered, setAnswered] = useState(false);
+  return (
+    <details className="pa-clay mx-auto max-w-2xl p-5">
+      <summary className="cursor-pointer font-semibold">How did you find PhotoAgent? (optional)</summary>
+      <div aria-live="polite">
+        {answered ? (
+          <p className="mt-3">Thanks for your feedback.</p>
+        ) : (
+          <>
+            <p className="my-3 text-sm">
+              Choose the closest answer to share it with our website analytics. We don’t ask for your chat or
+              photos.
+            </p>
+            {choices.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                className="block w-full border-t border-(--pa-card-border) py-3 text-left hover:underline"
+                onClick={() => {
+                  setAnswered(true);
+                  recordDiscovery('pa_discovery', page, id);
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </>
+        )}
+      </div>
+    </details>
+  );
+}

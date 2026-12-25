@@ -1,3 +1,4 @@
+import { guidePath, guides } from "@/components/photoagent/guides";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
 import {
@@ -164,6 +165,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     ...photoAgentEntries,
+    ...guides.map(({ slug }) => ({ url: baseUrl + guidePath(slug) })),
     {
       url: `${baseUrl}/photoagent/privacy`,
       lastModified: new Date("2026-12-19"),
