@@ -1,10 +1,19 @@
-import { guides, guidePath } from './guides';
+import { guides, guidePath, chineseGuides, type GuideLanguage } from './guides';
 
-export default function GuideLinks({ current }: { current?: string }) {
+export default function GuideLinks({ current, lang }: { current?: string; lang: GuideLanguage }) {
+  const zh = lang === 'zh';
   return (
     <section id="guides" className="pa-section mx-auto max-w-5xl px-6">
-      <p className="pa-kicker">PhotoAgent guides</p>
-      <h2 className="pa-h2 mt-3">{current ? 'More iPhone photo questions' : 'What would you like to do?'}</h2>
+      <p className="pa-kicker">{zh ? 'PhotoAgent 使用指南' : 'PhotoAgent guides'}</p>
+      <h2 className="pa-h2 mt-3">
+        {zh
+          ? current
+            ? '更多相册问题'
+            : '你想怎样整理照片？'
+          : current
+            ? 'More iPhone photo questions'
+            : 'What would you like to do?'}
+      </h2>
       <ul className="mt-6 divide-y divide-(--pa-card-border)">
         {guides
           .filter((g) => g.slug !== current)
@@ -12,9 +21,9 @@ export default function GuideLinks({ current }: { current?: string }) {
             <li key={g.slug}>
               <a
                 className="flex items-center justify-between gap-4 py-5 font-semibold text-(--pa-title) hover:underline"
-                href={guidePath(g.slug)}
+                href={guidePath(g.slug, lang)}
               >
-                {g.title}
+                {zh ? chineseGuides[g.slug].title : g.title}
                 <span aria-hidden="true">→</span>
               </a>
             </li>
