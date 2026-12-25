@@ -1,0 +1,167 @@
+import '@/components/photoagent/photoagent.css';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import AppStoreButton from '@/components/photoagent/AppStoreButton';
+import ThemeToggle from '@/components/photoagent/ThemeToggle';
+import SearchExamples from '@/components/photoagent/SearchExamples';
+import { getDictionary } from '@/components/photoagent/get-dictionary';
+import { guidePath } from '@/components/photoagent/guides';
+import { ICON_SRC, OG_IMAGE, pageUrl } from '@/components/photoagent/site';
+
+type Props = { params: Promise<{ lang: string }> };
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'zh' }];
+}
+
+const copy = {
+  en: {
+    title: 'Find iPhone photos by place and month',
+    description:
+      'Four sample photos were taken in Tokyo. Add April 2026 and three remain. Compare the recorded PhotoAgent searches in English and Chinese, then try the same files.',
+    method: 'How we tested',
+    notes: [
+      'On December 25, 2026 we typed each request into a development build of PhotoAgent 1.1.1 on an iPhone 17 Pro simulator running iOS 26.5. The screenshots show saved results. This page never reads your library.',
+      'The travel set contains eight synthetic JPEGs with dates and GPS coordinates. The Tokyo files are dated March 29 and April 3, 5 and 10. Filtering for April leaves out Cat Street, the March image. The other files represent Kyoto, Osaka, Nara and Sapporo.',
+      'This checks how search combines saved dates and locations. A photo without coordinates may be missing. The images are illustrations, so this test does not measure landmark recognition.',
+      'The separate screenshot set has seven marked PNGs and three JPEGs. Six screenshots date from 2024 and one from September 2026. The 365-day cutoff moves as time passes.',
+    ],
+    try: 'Try the same searches',
+    steps:
+      'Unzip one set at a time. Save the originals to Photos, allow access and wait for indexing. Check that the dates, locations or screenshot flags survived import. Other photos in your library can change the counts. No deletion is needed.',
+    simulator:
+      'For a simulator test on Mac, open the extracted folder in Terminal and run the matching command with one test simulator booted.',
+    travel: 'Japan trip · 8 JPEGs',
+    screens: 'Screenshot cleanup · 10 files',
+    guide: 'How to review old screenshots',
+    more: 'All photo guides',
+  },
+  zh: {
+    title: '试试按地点和月份找 iPhone 照片',
+    description:
+      '搜东京找到 4 张，限定到 2026 年 4 月后剩下 3 张。切换中英文请求，对照 PhotoAgent 当时的结果，也可以下载同一套图片自己试。',
+    method: '我们怎么测的？',
+    notes: [
+      '2026 年 12 月 25 日，我们在 iPhone 17 Pro 模拟器（iOS 26.5）中运行 PhotoAgent 1.1.1 开发版，逐条输入请求。这里展示保存的实测截图，网页不会读取你的相册。',
+      '旅行样本是 8 张带日期和 GPS 坐标的合成 JPEG。东京的 4 张分别标记为 3 月 29 日、4 月 3 日、5 日和 10 日。限定到 4 月后，3 月的猫街图片被排除。其余 4 张分别标记为京都、大阪、奈良和札幌。',
+      '这个测试检查了地点和日期能否一起筛选。缺少坐标的照片可能搜不到。样本使用插画，结果不能用来衡量地标识别准确率。',
+      '截图测试使用另一套样本，包含 7 张带截图标记的 PNG 和 3 张 JPEG。6 张截图来自 2024 年，另 1 张来自 2026 年 9 月。一年按 365 天计算，分界时间会随搜索日期变化。',
+    ],
+    try: '用同一套图片试一试',
+    steps:
+      '每次解压一套样本，把原图存到系统“照片”，授权后等待索引完成。检查导入后是否保留了日期、位置或截图标记。相册中已有的照片也可能符合条件，全程无需删除。',
+    simulator: '使用 Mac 测试时，在终端进入解压后的图片目录，只启动一台测试模拟器，再运行对应命令。',
+    travel: '日本旅行 · 8 张 JPEG',
+    screens: '截图整理 · 10 张图片',
+    guide: '怎样检查一年前的截图',
+    more: '全部相册指南',
+  },
+};
+
+async function language({ params }: Props) {
+  const { lang } = await params;
+  if (lang !== 'en' && lang !== 'zh') notFound();
+  return lang;
+}
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const lang = await language(props);
+  const { title, description } = copy[lang];
+  const url = pageUrl(lang, '/demo');
+  return {
+    title: title + ' | PhotoAgent',
+    description,
+    icons: { icon: ICON_SRC },
+    alternates: {
+      canonical: url,
+      languages: {
+        en: pageUrl('en', '/demo'),
+        'zh-CN': pageUrl('zh', '/demo'),
+        'x-default': pageUrl('en', '/demo'),
+      },
+    },
+    openGraph: { title, description, url, images: [OG_IMAGE] },
+  };
+}
+
+export default async function Demo(props: Props) {
+  const lang = await language(props);
+  const zh = lang === 'zh';
+  const t = copy[lang];
+  const dict = await getDictionary(lang);
+  return (
+    <div className="pa-root min-h-screen">
+      <div className="mx-auto max-w-5xl px-5 pb-16">
+        <header className="flex items-center gap-3 py-6">
+          <a href={pageUrl(lang)} className="flex items-center gap-2 text-xl font-bold">
+            <Image src={ICON_SRC} width={40} height={40} alt="" className="rounded-xl" />
+            PhotoAgent
+          </a>
+          <a className="ml-auto text-sm underline" href={pageUrl(zh ? 'en' : 'zh', '/demo')}>
+            {zh ? 'English' : '简体中文'}
+          </a>
+          <ThemeToggle label={zh ? '切换深浅主题' : 'Switch light or dark mode'} />
+        </header>
+        <main>
+          <div className="py-10">
+            <p className="pa-kicker">PhotoAgent · {zh ? '相册搜索实测' : 'Photo search test'}</p>
+            <h1 className="pa-h1 mt-4 max-w-3xl">{t.title}</h1>
+            <p className="pa-lead mt-5">{t.description}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <AppStoreButton dict={dict.appStore} placement="demo" />
+              <a className="font-semibold underline" href="#samples">
+                {zh ? '下载测试图片' : 'Download samples'} ↓
+              </a>
+            </div>
+          </div>
+          <div id="requests" className="scroll-mt-5 border-y border-(--pa-card-border) py-8">
+            <SearchExamples zh={zh} />
+          </div>
+          <section className="max-w-3xl space-y-4 pt-10 leading-relaxed">
+            <h2 className="pa-h2">{t.method}</h2>
+            {t.notes.map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+            <a
+              className="inline-block underline"
+              href={guidePath('delete-old-screenshots', lang) + '#sample'}
+            >
+              {t.guide} →
+            </a>
+          </section>
+          <section id="samples" className="mt-10 max-w-3xl scroll-mt-5 space-y-4 leading-relaxed">
+            <h2 className="pa-h2">{t.try}</h2>
+            <p>{t.steps}</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <a className="pa-clay p-5 font-semibold underline" href="/photoagent/demo/japan.zip" download>
+                {t.travel} ↓ ZIP
+              </a>
+              <a
+                className="pa-clay p-5 font-semibold underline"
+                href="/photoagent/screenshot-samples.zip"
+                download
+              >
+                {t.screens} ↓ ZIP
+              </a>
+            </div>
+            <details>
+              <summary className="cursor-pointer font-semibold">
+                {zh ? '模拟器导入方法' : 'Simulator instructions'}
+              </summary>
+              <p className="mt-3">{t.simulator}</p>
+              <p className="mt-3">{t.travel}</p>
+              <code className="break-words text-sm">xcrun simctl addmedia booted *.jpg</code>
+              <p className="mt-3">{t.screens}</p>
+              <code className="break-words text-sm">xcrun simctl addmedia booted *.png *.jpg</code>
+            </details>
+            <a className="inline-block underline" href={pageUrl(lang, '#guides')}>
+              {t.more} →
+            </a>
+          </section>
+        </main>
+      </div>
+    </div>
+  );
+}

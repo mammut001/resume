@@ -14,6 +14,22 @@ export default function GuideLinks({ current, lang }: { current?: string; lang: 
             ? 'More iPhone photo questions'
             : 'What would you like to do?'}
       </h2>
+      <a
+        href={`/photoagent/${lang}/demo`}
+        className="pa-clay mt-6 flex items-center justify-between gap-4 p-5 text-(--pa-title) hover:underline"
+      >
+        <span>
+          <strong>
+            {zh ? '看实测：按地点和月份找照片' : 'See how location and month change the results'}
+          </strong>
+          <span className="mt-1 block text-sm text-(--pa-secondary)">
+            {zh
+              ? '中英文搜索记录、结果截图和两套测试图片'
+              : 'Compare English and Chinese searches and download both sample sets.'}
+          </span>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
       <ul className="mt-6 divide-y divide-(--pa-card-border)">
         {guides
           .filter((g) => g.slug !== current)
