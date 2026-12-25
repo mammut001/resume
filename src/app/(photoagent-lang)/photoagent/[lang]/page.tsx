@@ -1,3 +1,5 @@
+import GuideLinks from '@/components/photoagent/GuideLinks';
+import Discovery from '@/components/photoagent/Discovery';
 import '@/components/photoagent/photoagent.css';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
@@ -85,6 +87,7 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
     '@context': 'https://schema.org',
     '@type': 'MobileApplication',
     name: 'PhotoAgent',
+    description: dict.metadata.description,
     operatingSystem: 'iOS',
     applicationCategory: 'PhotographyApplication',
     url: `${SITE_URL}${pageUrl(lang)}`,
@@ -108,9 +111,11 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
           <VoiceSection dict={dict.voice} initial={lang} />
           <FeatureGrid dict={dict.features} />
           <ProductGallery dict={dict.gallery} screenshotLocale={screenshotLocale} />
+          {lang === 'en' && <GuideLinks />}
           <ProSection dict={dict.pro} />
           <DownloadCTA dict={dict.download} appStore={dict.appStore} />
         </div>
+        {lang === 'en' && <div className="px-6 pb-12"><Discovery page="home" /></div>}
       </main>
       <Footer dict={dict.footer} nav={dict.navbar} lang={lang} />
     </div>
