@@ -189,3 +189,20 @@ for (const [lang, tag] of Object.entries({
   console.log("OK", path);
 }
 await read("/photoagent/fr/compare", 404);
+for (const lang of ["en", "zh", "pt", "es"]) {
+  const home = "/photoagent/" + lang;
+  const path = home + "/press";
+  const html = await read(path);
+  assert((await read(home)).includes('href="' + path + '"'));
+  assert(html.includes('rel="canonical" href="' + site + path + '"'));
+  assert(sitemap.includes("<loc>" + site + path + "</loc>"));
+  assert(html.includes(store) && html.includes('data-placement="press"'));
+  assert(html.includes('href="mailto:') && html.includes("CREDITS.txt"));
+  const shots = lang === "zh" ? [1, 3] : [0, 2];
+  for (const file of ["icon.webp", "demo/japan.zip", ...shots.map(i => "demo/travel-" + i + ".webp")]) {
+    assert(html.includes('href="/photoagent/' + file + '"'));
+    assert.equal((await fetch(new URL("/photoagent/" + file, origin), {method:"HEAD"})).status, 200);
+  }
+  console.log("OK", path);
+}
+await read("/photoagent/fr/press", 404);

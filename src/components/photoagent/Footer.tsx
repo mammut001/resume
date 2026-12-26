@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Dictionary } from './dictionaries/en';
 import { APPS_URL, DOGETHER_URL, ICON_SRC, LIFEMINT_URL, licensesUrl, pageUrl, privacyUrl, supportUrl, type Locale } from './site';
+import { hasPress, press, pressPath } from './press';
 import { changelog } from './changelog';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -23,6 +24,7 @@ export default function Footer({ dict, nav, lang }: { dict: Dictionary['footer']
               <li><a href="#search" className={linkClass}>{nav.search}</a></li>
               <li><a href="#cleanup" className={linkClass}>{nav.cleanup}</a></li>
               <li><a href="#pro" className={linkClass}>{nav.pro}</a></li>
+              {hasPress(lang) && <li><a href={pressPath(lang)} className={linkClass}>{press[lang].title}</a></li>}
               <li><a href={pageUrl(lang, '/changelog')} className={linkClass}>{changelog[lang].title}</a></li>
             </ul>
           </div>

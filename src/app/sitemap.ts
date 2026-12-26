@@ -9,6 +9,7 @@ import {
   comparisonPath,
   hasComparison,
 } from "@/components/photoagent/comparison";
+import { pressLocales, pressPath } from "@/components/photoagent/press";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
 import { HREFLANG, LOCALES, pageUrl } from "@/components/photoagent/site";
@@ -195,6 +196,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...photoAgentEntries,
     ...guideEntries,
+    ...pressLocales.map((lang) => ({
+      url: baseUrl + pressPath(lang),
+      lastModified: new Date("2026-12-26"),
+      alternates: {
+        languages: Object.fromEntries(
+          pressLocales.map((l) => [HREFLANG[l], baseUrl + pressPath(l)]),
+        ),
+      },
+    })),
     ...comparisonLocales.map((lang) => ({
       url: baseUrl + comparisonPath(lang),
       lastModified: new Date(comparisonDate),
