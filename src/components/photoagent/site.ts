@@ -1,4 +1,4 @@
-export const LOCALES = ['en', 'zh', 'ja', 'ko', 'es', 'fr'] as const;
+export const LOCALES = ['en', 'zh', 'ja', 'ko', 'es', 'pt', 'fr'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function isLocale(value: string): value is Locale {
@@ -46,6 +46,7 @@ export const HREFLANG: Record<Locale, string> = {
   ja: 'ja',
   ko: 'ko',
   es: 'es',
+  pt: 'pt-BR',
   fr: 'fr',
 };
 
@@ -55,6 +56,7 @@ const OG_LOCALE: Record<Locale, string> = {
   ja: 'ja_JP',
   ko: 'ko_KR',
   es: 'es_ES',
+  pt: 'pt_BR',
   fr: 'fr_FR',
 };
 
@@ -65,6 +67,7 @@ export const LANGUAGE_NAMES: Record<Locale, string> = {
   ja: '日本語',
   ko: '한국어',
   es: 'Español',
+  pt: 'Português (Brasil)',
   fr: 'Français',
 };
 

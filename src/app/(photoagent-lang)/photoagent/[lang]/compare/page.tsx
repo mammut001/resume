@@ -1,0 +1,108 @@
+import '@/components/photoagent/photoagent.css';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import {
+  comparison,
+  comparisonLocales,
+  comparisonPath,
+  hasComparison,
+} from '@/components/photoagent/comparison';
+import { HREFLANG, LANGUAGE_NAMES, isLocale, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
+import { getDictionary } from '@/components/photoagent/get-dictionary';
+import AppStoreButton from '@/components/photoagent/AppStoreButton';
+
+type Props = { params: Promise<{ lang: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return comparisonLocales.map((lang) => ({ lang }));
+}
+function language(lang: string) {
+  if (!isLocale(lang) || !hasComparison(lang)) notFound();
+  return lang;
+}
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const lang = language((await params).lang);
+  const { title, intro: description } = comparison[lang];
+  const url = comparisonPath(lang);
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        ...Object.fromEntries(comparisonLocales.map((l) => [HREFLANG[l], comparisonPath(l)])),
+        'x-default': comparisonPath('en'),
+      },
+    },
+    openGraph: { title, description, url, images: [OG_IMAGE] },
+  };
+}
+
+export default async function ComparePage({ params }: Props) {
+  const lang = language((await params).lang);
+  const copy = comparison[lang];
+  const dict = await getDictionary(lang);
+  const appleLocale = { en: 'en-us', zh: 'zh-cn', es: 'es-lamr', pt: 'pt-br' }[lang];
+  const sources = [
+    ['Apple Photos', 'https://support.apple.com/' + appleLocale + '/guide/iphone/iph1978d9c23/ios'],
+    ['HashPhotos', 'https://www.hashphotos.app/guides/feature/organize/smart-albums/'],
+    ['PhotoAgent', pageUrl(lang, '#cleanup')],
+  ];
+  return (
+    <div className="pa-root min-h-screen px-5 pb-16">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 py-7">
+        <a className="text-xl font-bold" href={pageUrl(lang)}>
+          ← PhotoAgent
+        </a>
+        <nav className="flex flex-wrap gap-4 text-sm" aria-label={dict.footer.language}>
+          {comparisonLocales.map((l) => (
+            <a
+              key={l}
+              href={comparisonPath(l)}
+              lang={HREFLANG[l]}
+              hrefLang={HREFLANG[l]}
+              aria-current={lang === l ? 'page' : undefined}
+              className="underline aria-[current]:font-bold"
+            >
+              {LANGUAGE_NAMES[l]}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <main className="mx-auto max-w-6xl">
+        <h1 className="pa-h2 mt-12 max-w-4xl">{copy.title}</h1>
+        <p className="pa-lead mt-5 max-w-3xl">{copy.intro}</p>
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {copy.tasks.map(([heading, body], i) => (
+            <section className="pa-clay flex flex-col gap-4 p-6" key={heading}>
+              <p className="pa-kicker">{sources[i][0]}</p>
+              <h2 className="text-2xl font-bold text-(--pa-title)">{heading}</h2>
+              <p className="grow leading-relaxed">{body}</p>
+              <a className="underline" href={sources[i][1]}>
+                {copy.label} · {sources[i][0]}
+              </a>
+            </section>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-(--pa-secondary)">{copy.note}</p>
+        <section className="mt-14 max-w-3xl space-y-5">
+          <h2 className="text-3xl font-bold">{copy.proof}</h2>
+          <p>{copy.result}</p>
+          <div className="flex flex-wrap gap-5 underline">
+            <a href={pageUrl(lang, lang === 'pt' || lang === 'es' ? '#search' : '/demo')}>{copy.more}</a>
+            <a href="/photoagent/demo/japan.zip" download>
+              {copy.sample}
+            </a>
+          </div>
+          <p>
+            {dict.download.footnote} {dict.pro.description}{' '}
+            <a className="underline" href={pageUrl(lang, '#pro')}>
+              {dict.pro.eyebrow}
+            </a>
+          </p>
+          <AppStoreButton placement="compare" dict={dict.appStore} />
+        </section>
+      </main>
+    </div>
+  );
+}

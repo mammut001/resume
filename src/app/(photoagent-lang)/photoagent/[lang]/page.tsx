@@ -1,3 +1,5 @@
+import { comparison, comparisonPath, hasComparison } from '@/components/photoagent/comparison';
+import TravelProof from '@/components/photoagent/TravelProof';
 import GuideLinks from '@/components/photoagent/GuideLinks';
 import Discovery from '@/components/photoagent/Discovery';
 import '@/components/photoagent/photoagent.css';
@@ -34,7 +36,7 @@ export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
-// Only the six languages exist; /photoagent/anything-else is a 404. The static privacy and support pages win over [lang].
+// Only the configured languages exist; /photoagent/anything-else is a 404. The static privacy and support pages win over [lang].
 export const dynamicParams = false;
 
 export const viewport: Viewport = {
@@ -81,7 +83,7 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-  // The app's interface is English and Simplified Chinese, so only Chinese pages show Chinese screenshots.
+  // Recorded screenshots are available in English and Simplified Chinese.
   const screenshotLocale = lang === 'zh' ? 'zh' : 'en';
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -105,7 +107,16 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
       <main id="top" className="min-h-screen bg-(--pa-page)">
         <Hero dict={dict.hero} appStore={dict.appStore} screenshotLocale={screenshotLocale} />
         <div>
-          <SearchDemo dict={dict.searchDemo} />
+          {hasComparison(lang) && (
+            <a className="mx-auto block max-w-4xl px-5 py-4 text-center font-semibold underline" href={comparisonPath(lang)}>
+              {comparison[lang].title} →
+            </a>
+          )}
+          {lang === 'pt' || lang === 'es' ? (
+            <TravelProof lang={lang} />
+          ) : (
+            <SearchDemo dict={dict.searchDemo} />
+          )}
           <CleanupDemo dict={dict.cleanupDemo} />
           <PrivacySection dict={dict.privacy} lang={lang} />
           <VoiceSection dict={dict.voice} initial={lang} />

@@ -21,6 +21,8 @@ const redirect = root.match(
 for (const [language, expected] of [
   ["zh-CN", "zh"],
   ["fr-CA", "fr"],
+  ["pt-BR", "pt"],
+  ["es-DO", "es"],
   ["nl", "en"],
 ]) {
   let target;
@@ -47,19 +49,25 @@ for (const lang of ["en", "zh"]) {
     ].map((m) => m[1]),
   );
   assert.equal(links.size, 8);
-  assert(links.has('/photoagent/' + lang + '/guides/iphone-photo-organizer'));
+  assert(links.has("/photoagent/" + lang + "/guides/iphone-photo-organizer"));
   for (const path of links) {
     assert(path.startsWith("/photoagent/" + lang + "/guides/"));
     const canonical = site + path;
     const html = await read(path);
     assert(html.includes('rel="canonical" href="' + canonical + '"'));
     assert(html.includes(store));
-    assert(html.includes(lang === 'en' ? 'How did you find PhotoAgent?' : '你是怎么发现 PhotoAgent 的？'));
-    assert(html.includes(lang === 'en' ? 'Copy guide link' : '复制指南链接'));
-    if (path.endsWith('/iphone-photo-organizer')) {
+    assert(
+      html.includes(
+        lang === "en"
+          ? "How did you find PhotoAgent?"
+          : "你是怎么发现 PhotoAgent 的？",
+      ),
+    );
+    assert(html.includes(lang === "en" ? "Copy guide link" : "复制指南链接"));
+    if (path.endsWith("/iphone-photo-organizer")) {
       assert(html.includes('href="/photoagent/' + lang + '/demo"'));
-      assert(html.includes('iOS 26'));
-      assert(html.includes(lang === 'en' ? 'five photos' : '每天 5 张'));
+      assert(html.includes("iOS 26"));
+      assert(html.includes(lang === "en" ? "five photos" : "每天 5 张"));
     }
     assert(
       html.includes(
@@ -140,3 +148,44 @@ for (let i = 0; i < 8; i++) {
 const japan = await fetch(new URL("/photoagent/demo/japan.zip", origin));
 assert.equal(Buffer.from(await japan.arrayBuffer()).readUInt32LE(), 0x04034b50);
 console.log("OK bilingual search demo, recorded screenshots and Japan ZIP");
+
+for (const [lang, tag] of Object.entries({
+  en: "en",
+  zh: "zh-CN",
+  pt: "pt-BR",
+  es: "es",
+})) {
+  const home = "/photoagent/" + lang;
+  const path = home + "/compare";
+  const html = await read(home);
+  assert(html.includes('href="' + path + '"'));
+  const page = await read(path);
+  assert(page.includes('<html lang="' + tag + '"'));
+  assert(page.includes('rel="canonical" href="' + site + path + '"'));
+  assert(
+    page.includes("support.apple.com/") && page.includes("www.hashphotos.app/"),
+  );
+  assert(page.includes(store) && page.includes('data-placement="compare"'));
+  assert(sitemap.includes("<loc>" + site + path + "</loc>"));
+  for (const other of ["pt", "es", "en", "zh"]) {
+    assert(
+      page.includes('href="' + site + "/photoagent/" + other + '/compare"'),
+    );
+  }
+  if (lang === "pt" || lang === "es") {
+    assert(html.includes('<html lang="' + tag + '"'));
+    assert(
+      html.includes('id="search"') &&
+        html.includes('href="/photoagent/demo/japan.zip"'),
+    );
+    assert(html.includes("travel-0.webp") && html.includes("travel-2.webp"));
+    assert(
+      html.includes(store) &&
+        html.includes("5 fotos") &&
+        html.includes("iOS 26"),
+    );
+    assert((await read(home + "/changelog")).includes("1.1.1"));
+  }
+  console.log("OK", path);
+}
+await read("/photoagent/fr/compare", 404);

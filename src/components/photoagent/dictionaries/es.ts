@@ -2,10 +2,10 @@ import type { Dictionary } from './en';
 
 export const es: Dictionary = {
     metadata: {
-        title: 'PhotoAgent — Encuentra cualquier foto con una frase',
+        title: 'PhotoAgent | Organiza fotos y encuentra duplicados en tu iPhone',
         description:
-            'Escribe o di lo que buscas y PhotoAgent lo encuentra en la fototeca de tu iPhone. Limpia capturas, duplicados y videos grandes. Se analiza en tu iPhone y nunca se sube.',
-        ogTitle: 'PhotoAgent — Encuentra cualquier foto con una frase',
+            'Busca fotos por fecha o lugar, compara duplicados y revisa capturas de pantalla antiguas. La búsqueda es gratis y PhotoAgent analiza las fotos en tu iPhone.',
+        ogTitle: 'PhotoAgent | Organiza fotos y encuentra duplicados en tu iPhone',
         ogDescription: 'Di qué buscar, revisa los resultados y borra solo lo que elijas. Todo se analiza en tu iPhone.',
     },
     navbar: {
@@ -24,11 +24,11 @@ export const es: Dictionary = {
         download: 'Descargar en el App Store',
     },
     hero: {
-        badge: 'Para iPhone',
-        title: 'Encuentra cualquier foto\ncon una frase.',
+        badge: 'Para iPhone con iOS 26 o posterior',
+        title: 'Organiza tus fotos\nen el iPhone',
         description:
-            'Sin recorrer álbumes. Dile a PhotoAgent lo que quieres, como se lo dirías a un amigo: “capturas viejas”, “gatos en la playa”, “duplicados”. Revisa los resultados y borra solo lo que elijas.',
-        tryDemo: 'Probar la demo',
+            'Prueba con “fotos de Tokio en marzo de 2016” o busca capturas de pantalla antiguas. Compara fotos parecidas y decide cuáles conservar. Buscar es gratis.',
+        tryDemo: 'Ver la búsqueda',
         tags: ['Se analiza en tu iPhone', 'Sin cuenta', 'Dos confirmaciones antes de borrar'],
         screenshotAlt: 'Inicio de PhotoAgent con el campo de petición y las tarjetas de limpieza',
     },
@@ -41,7 +41,7 @@ export const es: Dictionary = {
         examplesLabel: 'Peticiones de ejemplo',
         examples: {
             cats: { request: 'Busca fotos de gatos', found: 'Se encontraron {n} fotos de gatos' },
-            beach: { request: 'En la playa el verano pasado', found: 'Se encontraron {n} fotos de playa de julio–agosto de {year}' },
+            beach: { request: 'Fotos de la playa', found: 'Se encontraron {n} fotos de playa' },
             screenshots: { request: 'Todas las capturas', found: 'Se encontraron {n} capturas, unos 9,4 MB' },
         },
         tileLabels: {
@@ -185,7 +185,7 @@ export const es: Dictionary = {
     pro: {
         eyebrow: 'Gratis y Pro',
         title: 'Ordena gratis cada día',
-        description: 'Buscar siempre es gratis. Cambiar tu fototeca es gratis para 5 fotos al día.',
+        description: 'Buscar siempre es gratis. Puedes modificar hasta 5 fotos al día sin pagar.',
         free: {
             label: 'Siempre gratis',
             title: 'Buscar, ver, encontrar duplicados',
