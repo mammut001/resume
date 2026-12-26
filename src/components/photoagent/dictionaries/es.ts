@@ -202,7 +202,7 @@ export const es: Dictionary = {
             title: 'Sin límite',
             body: 'Una suscripción anual con 7 días de prueba gratis para nuevos suscriptores, o una compra única de por vida.',
         },
-        note: 'No hay suscripción semanal. Sin cuenta, sin anuncios. Los precios se muestran en el App Store.',
+        note: 'No hay suscripción semanal. Sin cuenta, sin anuncios.',
     },
     download: {
         title: 'Encuentra la foto. Libera el espacio.',

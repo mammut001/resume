@@ -367,7 +367,7 @@ export const en: Dictionary = {
             title: 'No limit',
             body: 'A yearly subscription with a 7-day free trial for new subscribers, or a one-time lifetime purchase.',
         },
-        note: 'There is no weekly subscription. No account, no ads. Prices are shown in the App Store.',
+        note: 'There is no weekly subscription. No account, no ads.',
     },
     download: {
         title: 'Find the photo. Free up the space.',

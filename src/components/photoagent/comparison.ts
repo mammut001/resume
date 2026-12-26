@@ -137,7 +137,7 @@ export const cleaners: Record<ComparisonLocale, CleanerCopy> = {
       'PhotoAgent has no weekly subscription. Pro is a yearly plan with a 1-week free trial, or a one-time purchase. The other three do more than photos or work in a different way, so pick by the job.',
     columns: ['App', 'Pick it if', 'Paid plans', 'Needs'],
     rows: [
-      { id: 'photoagent', name: 'PhotoAgent', pick: 'You want to describe photos in a sentence, check the matches, then delete.', pay: 'Yearly or one-time purchase. No weekly plan.', ios: 'iOS 26' },
+      { id: 'photoagent', name: 'PhotoAgent', pick: 'You want to describe photos in a sentence, check the matches, then delete.', pay: 'Yearly ($14.99) or one-time purchase ($29.99). No weekly plan.', ios: 'iOS 26' },
       { id: 'cleanup', name: 'Cleanup', pick: 'You also want to clean up contacts and email, or compress videos.', pay: 'Weekly ($5.95 to $11.99) or lifetime.', ios: 'iOS 15' },
       { id: 'cleanmyphone', name: 'CleanMyPhone', pick: 'You want a scan for blurry photos, duplicates and similar contacts.', pay: 'Monthly ($7.99) or yearly ($36.99).', ios: 'iOS 17' },
       { id: 'swipewipe', name: 'Swipewipe', pick: 'You like going through your library month by month, one swipe at a time.', pay: 'Weekly ($3.99 to $9.99) or yearly ($29.99). Has ads.', ios: 'iOS 18' },
@@ -150,7 +150,7 @@ export const cleaners: Record<ComparisonLocale, CleanerCopy> = {
       'PhotoAgent 没有周订阅。Pro 可以按年付，先免费试用 1 周，也可以一次买断。另外三款有的不只清理照片，有的用法不同，按你要做的事来选。',
     columns: ['App', '适合谁', '付费方式', '系统要求'],
     rows: [
-      { id: 'photoagent', name: 'PhotoAgent', pick: '想用一句话找出照片，核对后再删。', pay: '按年付或一次买断，没有周订阅。', ios: 'iOS 26' },
+      { id: 'photoagent', name: 'PhotoAgent', pick: '想用一句话找出照片，核对后再删。', pay: '按年付（$14.99）或一次买断（$29.99），没有周订阅。', ios: 'iOS 26' },
       { id: 'cleanup', name: 'Cleanup', pick: '还想清理通讯录和邮件，或压缩视频。', pay: '按周付（$5.95 至 $11.99）或终身。', ios: 'iOS 15' },
       { id: 'cleanmyphone', name: 'CleanMyPhone', pick: '想扫描模糊照片、重复照片和相似联系人。', pay: '按月付（$7.99）或按年付（$36.99）。', ios: 'iOS 17' },
       { id: 'swipewipe', name: 'Swipewipe', pick: '喜欢按月份一张张滑着整理。', pay: '按周付（$3.99 至 $9.99）或按年付（$29.99），有广告。', ios: 'iOS 18' },
@@ -163,7 +163,7 @@ export const cleaners: Record<ComparisonLocale, CleanerCopy> = {
       'O PhotoAgent não tem assinatura semanal. O Pro é anual, com 1 semana de teste grátis, ou uma compra única. Os outros três fazem mais do que fotos ou funcionam de outro jeito, então escolha pela tarefa.',
     columns: ['App', 'Escolha se', 'Planos pagos', 'Requer'],
     rows: [
-      { id: 'photoagent', name: 'PhotoAgent', pick: 'Você quer descrever as fotos em uma frase, conferir e só então apagar.', pay: 'Anual ou compra única. Sem plano semanal.', ios: 'iOS 26' },
+      { id: 'photoagent', name: 'PhotoAgent', pick: 'Você quer descrever as fotos em uma frase, conferir e só então apagar.', pay: 'Anual (US$ 14,99) ou compra única (US$ 29,99). Sem plano semanal.', ios: 'iOS 26' },
       { id: 'cleanup', name: 'Cleanup', pick: 'Você também quer limpar contatos e e-mails ou comprimir vídeos.', pay: 'Semanal (US$ 5,95 a US$ 11,99) ou vitalício.', ios: 'iOS 15' },
       { id: 'cleanmyphone', name: 'CleanMyPhone', pick: 'Você quer procurar fotos borradas, duplicatas e contatos parecidos.', pay: 'Mensal (US$ 7,99) ou anual (US$ 36,99).', ios: 'iOS 17' },
       { id: 'swipewipe', name: 'Swipewipe', pick: 'Você gosta de rever a fototeca mês a mês, deslizando foto por foto.', pay: 'Semanal (US$ 3,99 a US$ 9,99) ou anual (US$ 29,99). Tem anúncios.', ios: 'iOS 18' },
@@ -176,7 +176,7 @@ export const cleaners: Record<ComparisonLocale, CleanerCopy> = {
       'PhotoAgent no tiene suscripción semanal. Pro es un plan anual con 1 semana de prueba gratis, o una compra única. Las otras tres hacen más cosas además de fotos o funcionan de otra manera, así que elige según la tarea.',
     columns: ['App', 'Elígela si', 'Planes de pago', 'Requiere'],
     rows: [
-      { id: 'photoagent', name: 'PhotoAgent', pick: 'Quieres describir las fotos con una frase, revisarlas y luego borrar.', pay: 'Anual o compra única. Sin plan semanal.', ios: 'iOS 26' },
+      { id: 'photoagent', name: 'PhotoAgent', pick: 'Quieres describir las fotos con una frase, revisarlas y luego borrar.', pay: 'Anual (14,99 USD) o compra única (29,99 USD). Sin plan semanal.', ios: 'iOS 26' },
       { id: 'cleanup', name: 'Cleanup', pick: 'También quieres limpiar contactos y correo, o comprimir vídeos.', pay: 'Semanal (5,95 a 11,99 USD) o de por vida.', ios: 'iOS 15' },
       { id: 'cleanmyphone', name: 'CleanMyPhone', pick: 'Quieres buscar fotos borrosas, duplicados y contactos parecidos.', pay: 'Mensual (7,99 USD) o anual (36,99 USD).', ios: 'iOS 17' },
       { id: 'swipewipe', name: 'Swipewipe', pick: 'Te gusta repasar la fototeca mes a mes, deslizando foto por foto.', pay: 'Semanal (3,99 a 9,99 USD) o anual (29,99 USD). Tiene anuncios.', ios: 'iOS 18' },

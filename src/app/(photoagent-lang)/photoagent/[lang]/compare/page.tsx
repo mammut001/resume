@@ -11,6 +11,8 @@ import {
 } from '@/components/photoagent/comparison';
 import { HREFLANG, LANGUAGE_NAMES, isLocale, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
+import PriceLine from '@/components/photoagent/PriceLine';
+import { priceFor } from '@/components/photoagent/prices';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -122,7 +124,8 @@ export default async function ComparePage({ params }: Props) {
               </tbody>
             </table>
           </div>
-          <p className="mt-5 max-w-3xl text-sm text-(--pa-secondary)">{pricing.note}</p>
+          <PriceLine lang={lang} initial={priceFor(lang)} className="mt-5 max-w-3xl" />
+          <p className="mt-3 max-w-3xl text-sm text-(--pa-secondary)">{pricing.note}</p>
         </section>
         <section className="mt-14 max-w-3xl space-y-5">
           <h2 className="text-3xl font-bold">{copy.proof}</h2>

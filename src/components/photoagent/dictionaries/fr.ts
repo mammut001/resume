@@ -203,7 +203,7 @@ export const fr: Dictionary = {
             title: 'Sans limite',
             body: 'Un abonnement annuel avec 7 jours d’essai gratuit pour les nouveaux abonnés, ou un achat unique à vie.',
         },
-        note: 'Pas d’abonnement hebdomadaire. Sans compte, sans publicité. Les prix sont affichés dans l’App Store.',
+        note: 'Pas d’abonnement hebdomadaire. Sans compte, sans publicité.',
     },
     download: {
         title: 'Retrouvez la photo. Libérez de l’espace.',

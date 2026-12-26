@@ -1,5 +1,6 @@
 // With a local production server: node scripts/check-photoagent-guides.mjs http://127.0.0.1:3000
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 const origin = process.argv[2] ?? "http://127.0.0.1:3000";
 const site = "https://cv.paytonpei.top";
@@ -208,3 +209,28 @@ for (const lang of ["en", "zh", "pt", "es"]) {
   console.log("OK", path);
 }
 await read("/photoagent/fr/press", 404);
+
+// Pro prices: static pages carry the US price, /photoagent/price answers for the visitor's country.
+const { prices } = JSON.parse(
+  await readFile(new URL("../src/components/photoagent/prices.json", import.meta.url), "utf8"),
+);
+const [, yearly, lifetime] = prices.US;
+const line = "(United States): $" + yearly + " a year, or $" + lifetime + " once";
+assert((await read("/photoagent/en")).includes(line));
+const comparePage = await read("/photoagent/en/compare");
+assert(comparePage.includes(line));
+assert(comparePage.includes("Yearly ($" + yearly + ") or one-time purchase ($" + lifetime + ")"));
+async function price(country, lang = "en") {
+  const headers = country ? { "x-vercel-ip-country": country } : {};
+  const response = await fetch(new URL("/photoagent/price?lang=" + lang, origin), { headers });
+  return response.json();
+}
+const us = await price();
+assert.equal(us.country, "United States");
+for (const code of ["AQ", "XX", "constructor"]) assert.deepEqual(await price(code), us);
+assert.equal((await price("BR", "pt")).country, "Brasil");
+for (const code of Object.keys(prices)) {
+  const local = await price(code);
+  assert(/[0-9]/.test(local.yearly) && local.yearly !== local.lifetime, code);
+}
+console.log("OK prices for", Object.keys(prices).length, "countries");

@@ -1,6 +1,9 @@
 import type { Dictionary } from './dictionaries/en';
+import PriceLine from './PriceLine';
+import { priceFor } from './prices';
+import type { Locale } from './site';
 
-export default function ProSection({ dict }: { dict: Dictionary['pro'] }) {
+export default function ProSection({ dict, lang }: { dict: Dictionary['pro']; lang: Locale }) {
   const tiers = [dict.free, dict.daily, dict.pro];
 
   return (
@@ -20,7 +23,8 @@ export default function ProSection({ dict }: { dict: Dictionary['pro'] }) {
             </div>
           ))}
         </div>
-        <p className="text-sm text-(--pa-secondary) mt-6">{dict.note}</p>
+        <PriceLine lang={lang} initial={priceFor(lang)} className="mt-6" />
+        <p className="text-sm text-(--pa-secondary) mt-2">{dict.note}</p>
       </div>
     </section>
   );

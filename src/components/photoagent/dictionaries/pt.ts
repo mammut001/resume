@@ -209,7 +209,7 @@ export const pt: Dictionary = {
       title: 'Sem limite diário',
       body: 'Assinatura anual com 7 dias de teste grátis para novos assinantes ou compra única vitalícia.',
     },
-    note: 'Não há assinatura semanal. Sem conta e sem anúncios. Consulte os preços na App Store.',
+    note: 'Não há assinatura semanal. Sem conta e sem anúncios.',
   },
   download: {
     title: 'Encontre a foto que procura',

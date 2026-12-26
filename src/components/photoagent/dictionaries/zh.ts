@@ -169,7 +169,7 @@ export const zh: Dictionary = {
             title: '不限量',
             body: '年订阅（新订阅用户可免费试用 7 天），或一次买断永久使用。',
         },
-        note: '没有周订阅。无需账号，没有广告。价格以 App Store 显示为准。',
+        note: '没有周订阅。无需账号，没有广告。',
     },
     download: {
         title: '找到那张照片，腾出空间。',
