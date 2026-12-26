@@ -101,6 +101,7 @@ export const pt: Dictionary = {
       { title: 'Sem cadastro', body: 'O app funciona sem conta, anúncios ou rastreamento.' },
       { title: 'Duas confirmações', body: 'Confirme primeiro no PhotoAgent e depois no aviso do iOS.' },
       { title: 'Álbum Apagados', body: 'Você tem até 30 dias para recuperar as imagens no app Fotos.' },
+        { title: 'O Cofre fica neste aparelho', body: 'As fotos do Cofre são criptografadas e ficam só neste aparelho. Elas não vão para o iCloud. Devolva as fotos ao app Fotos antes de apagar o app, ou elas serão perdidas.' },
     ],
     mapsTitle: 'Consultas ao Mapas da Apple',
     mapsBody: 'O app pode consultar nomes de lugares pela internet. As fotos ficam de fora dessas consultas.',
@@ -208,7 +209,7 @@ export const pt: Dictionary = {
       title: 'Sem limite diário',
       body: 'Assinatura anual com 7 dias de teste grátis para novos assinantes ou compra única vitalícia.',
     },
-    note: 'Sem conta e sem anúncios. Consulte os preços na App Store.',
+    note: 'Não há assinatura semanal. Sem conta e sem anúncios.',
   },
   download: {
     title: 'Encontre a foto que procura',

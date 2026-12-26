@@ -110,6 +110,7 @@ export const fr: Dictionary = {
                 title: 'Suppressions récentes',
                 body: 'Les photos supprimées vont dans Suppressions récentes de Photos, où elles restent récupérables pendant 30 jours.',
             },
+            { title: 'Le Coffre reste sur cet appareil', body: 'Les photos du Coffre sont chiffrées et conservées uniquement sur cet appareil. Elles ne sont pas envoyées sur iCloud. Remettez-les dans Photos avant de supprimer l’app, sinon elles seront perdues.' },
         ],
         mapsTitle: 'Ce qui part vers Plans d’Apple',
         mapsBody: 'PhotoAgent ne cherche en ligne que des noms de lieux, et uniquement avec Plans d’Apple. Les photos ne sont jamais envoyées.',
@@ -202,7 +203,7 @@ export const fr: Dictionary = {
             title: 'Sans limite',
             body: 'Un abonnement annuel avec 7 jours d’essai gratuit pour les nouveaux abonnés, ou un achat unique à vie.',
         },
-        note: 'Sans compte, sans publicité. Les prix sont affichés dans l’App Store.',
+        note: 'Pas d’abonnement hebdomadaire. Sans compte, sans publicité.',
     },
     download: {
         title: 'Retrouvez la photo. Libérez de l’espace.',

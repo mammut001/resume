@@ -109,6 +109,7 @@ export const es: Dictionary = {
                 title: 'Eliminado recientemente',
                 body: 'Las fotos borradas van a Eliminado recientemente en Fotos, donde se pueden recuperar durante 30 días.',
             },
+            { title: 'La Caja fuerte se queda en este dispositivo', body: 'Las fotos de la Caja fuerte se cifran y se guardan solo en este dispositivo. No se suben a iCloud. Devuélvelas a Fotos antes de eliminar la app o se perderán.' },
         ],
         mapsTitle: 'Lo que va a Apple Maps',
         mapsBody: 'PhotoAgent solo consulta en línea nombres de lugares, y solo con Apple Maps. Las fotos nunca se envían.',
@@ -201,7 +202,7 @@ export const es: Dictionary = {
             title: 'Sin límite',
             body: 'Una suscripción anual con 7 días de prueba gratis para nuevos suscriptores, o una compra única de por vida.',
         },
-        note: 'Sin cuenta, sin anuncios. Los precios se muestran en el App Store.',
+        note: 'No hay suscripción semanal. Sin cuenta, sin anuncios.',
     },
     download: {
         title: 'Encuentra la foto. Libera el espacio.',

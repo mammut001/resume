@@ -269,6 +269,7 @@ export const en: Dictionary = {
                 title: 'Recently Deleted',
                 body: 'Deleted photos go to Recently Deleted in Photos, where they can be recovered for 30 days.',
             },
+            { title: 'Vault stays on this device', body: 'Photos you put in Vault are encrypted and kept only on this device. They are not uploaded to iCloud. Move them back to Photos before you delete the app, or they will be lost.' },
         ],
         mapsTitle: 'What goes to Apple Maps',
         mapsBody:
@@ -366,7 +367,7 @@ export const en: Dictionary = {
             title: 'No limit',
             body: 'A yearly subscription with a 7-day free trial for new subscribers, or a one-time lifetime purchase.',
         },
-        note: 'No account, no ads. Prices are shown in the App Store.',
+        note: 'There is no weekly subscription. No account, no ads.',
     },
     download: {
         title: 'Find the photo. Free up the space.',

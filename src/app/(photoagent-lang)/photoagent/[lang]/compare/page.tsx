@@ -2,6 +2,8 @@ import '@/components/photoagent/photoagent.css';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
+  cleaners,
+  cleanerSources,
   comparison,
   comparisonLocales,
   comparisonPath,
@@ -9,6 +11,8 @@ import {
 } from '@/components/photoagent/comparison';
 import { HREFLANG, LANGUAGE_NAMES, isLocale, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
+import PriceLine from '@/components/photoagent/PriceLine';
+import { priceFor } from '@/components/photoagent/prices';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -41,6 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ComparePage({ params }: Props) {
   const lang = language((await params).lang);
   const copy = comparison[lang];
+  const pricing = cleaners[lang];
   const dict = await getDictionary(lang);
   const appleLocale = { en: 'en-us', zh: 'zh-cn', es: 'es-lamr', pt: 'pt-br' }[lang];
   const sources = [
@@ -85,6 +90,43 @@ export default async function ComparePage({ params }: Props) {
           ))}
         </div>
         <p className="mt-5 text-sm text-(--pa-secondary)">{copy.note}</p>
+        <section className="mt-14" id="pricing">
+          <h2 className="max-w-4xl text-3xl font-bold">{pricing.title}</h2>
+          <p className="mt-5 max-w-3xl leading-relaxed">{pricing.intro}</p>
+          <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={pricing.title}>
+            <table className="w-full min-w-[42rem] border-collapse text-left">
+              <thead>
+                <tr>
+                  {pricing.columns.map((column) => (
+                    <th className="border-b border-current/20 py-3 pr-5 text-sm" key={column} scope="col">
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {pricing.rows.map((row) => (
+                  <tr className="align-top" key={row.id}>
+                    <th className="border-b border-current/20 py-4 pr-5" scope="row">
+                      {row.id === 'photoagent' ? (
+                        row.name
+                      ) : (
+                        <a className="underline" href={cleanerSources[row.id]}>
+                          {row.name}
+                        </a>
+                      )}
+                    </th>
+                    <td className="border-b border-current/20 py-4 pr-5">{row.pick}</td>
+                    <td className="border-b border-current/20 py-4 pr-5">{row.pay}</td>
+                    <td className="border-b border-current/20 py-4 whitespace-nowrap">{row.ios}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <PriceLine lang={lang} initial={priceFor(lang)} className="mt-5 max-w-3xl" />
+          <p className="mt-3 max-w-3xl text-sm text-(--pa-secondary)">{pricing.note}</p>
+        </section>
         <section className="mt-14 max-w-3xl space-y-5">
           <h2 className="text-3xl font-bold">{copy.proof}</h2>
           <p>{copy.result}</p>
