@@ -5,6 +5,29 @@ export const guidePath = (slug: string, lang: GuideLanguage = 'en') => pageUrl(l
 
 export const guides = [
   {
+    slug: 'iphone-photo-organizer',
+    title: 'Which photo organizer should I use on my iPhone?',
+    answer:
+      'If you already know which album holds a picture, start there. Try PhotoAgent on iOS 26 or later when you remember a scene, need to compare similar shots or want to clear out old screenshots.',
+    shot: 'results',
+    steps: [
+      [
+        'Find a photo without sorting the whole library',
+        'Try a trip you remember. Search for “photos in Tokyo”, then add “in March 2016”. In our eight-photo travel sample, the second search keeps three Tokyo photos and drops a fourth taken in April 2014. If your own copy has no location, try the month alone.',
+      ],
+      [
+        'Choose between similar shots',
+        'Open one photo and tap More Like This. Check faces and focus at full size. If you just want a shortlist for an album, mark your favorites and keep the originals.',
+      ],
+      [
+        'Clear space without losing receipts',
+        'Search for “screenshots older than a year”. Review the dates and set aside tickets and receipts. If space is the priority, check large videos before spending time on dozens of small screenshots.',
+      ],
+    ],
+    question: 'Do I need a subscription to try this?',
+    tip: 'Search, viewing and duplicate suggestions are free. You can change up to five photos a day across deleting, adding to albums, marking favorites and hiding. For larger batches, Pro offers a yearly subscription or a one-time lifetime purchase.',
+  },
+  {
     slug: 'siri-photo-shortcuts',
     title: 'How do I search iPhone photos with Siri and Shortcuts?',
     answer:
@@ -168,6 +191,26 @@ export const guides = [
 ] as const;
 
 export const chineseGuides = {
+  'iphone-photo-organizer': {
+    title: 'iPhone 照片管理软件怎么选？',
+    answer: '如果记得照片放在哪个相簿，直接打开相簿最快。如果只记得画面、想从连拍里挑出一张，或需要批量清理旧截图，可以在 iOS 26 或更高版本上试试 PhotoAgent。',
+    steps: [
+      [
+        '找旅行照，先试一个记得住的地点',
+        '先搜“东京的照片”，再搜“2016 年 3 月在东京拍的照片”。在我们的 8 张旅行样本里，东京的照片从 4 张缩小到 3 张，排除了 2014 年 4 月拍的那张。如果自己的照片没有位置信息，可以只搜年月。',
+      ],
+      [
+        '从连拍里选一张，放大看细节',
+        '打开一张照片，查找相似照片，放大看看人脸表情和对焦。如果只是想挑几张放进相簿，可以先收藏喜欢的，保留其他原片。',
+      ],
+      [
+        '清理空间，先看哪些文件占得多',
+        '搜“一年前的截图”，检查日期，留下票据和凭证。如果主要目的是腾空间，先看看大视频，可能比逐张筛选几十张截图更省时间。',
+      ],
+    ],
+    question: '需要订阅才能试吗？',
+    tip: '搜索、查看照片和查找重复项都免费。删除、加入相簿、收藏和隐藏共用每天 5 张的免费额度。需要一次处理更多照片时，专业版提供年订阅和一次性买断。',
+  },
   'natural-language-photo-search': {
     title: '只记得一个细节，怎么在 iPhone 上找照片？',
     answer: '打开 PhotoAgent，输入或说出“海边的狗”。如果只记得大概时间，可以先搜“狗”，再用日期缩小范围。',
@@ -272,6 +315,7 @@ export const chineseGuides = {
 
 // Keep these dates tied to content changes, independent of the build clock.
 export function guideDates(slug: string, lang: GuideLanguage) {
+  if (slug === 'iphone-photo-organizer') return { published: '2026-12-26', modified: '2026-12-26' };
   const added = lang === 'zh' || ['siri-photo-shortcuts', 'offline-photo-organizer'].includes(slug);
   return { published: added ? '2026-12-25' : '2026-12-24', modified: '2026-12-25' };
 }
