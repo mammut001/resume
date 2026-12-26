@@ -29,7 +29,7 @@ export default function AppStoreButton({
     <a
       href={APP_STORE_URL}
       onClick={() => {
-        if (document.documentElement.lang === 'en') recordDiscovery('pa_store_click', placement);
+        recordDiscovery('pa_store_click', placement);
       }}
       className="pa-btn-primary"
       data-app-store="link"

@@ -46,14 +46,21 @@ for (const lang of ["en", "zh"]) {
       ),
     ].map((m) => m[1]),
   );
-  assert.equal(links.size, 7);
+  assert.equal(links.size, 8);
+  assert(links.has('/photoagent/' + lang + '/guides/iphone-photo-organizer'));
   for (const path of links) {
     assert(path.startsWith("/photoagent/" + lang + "/guides/"));
     const canonical = site + path;
     const html = await read(path);
     assert(html.includes('rel="canonical" href="' + canonical + '"'));
     assert(html.includes(store));
-    assert.equal(html.includes("How did you find PhotoAgent?"), lang === "en");
+    assert(html.includes(lang === 'en' ? 'How did you find PhotoAgent?' : '你是怎么发现 PhotoAgent 的？'));
+    assert(html.includes(lang === 'en' ? 'Copy guide link' : '复制指南链接'));
+    if (path.endsWith('/iphone-photo-organizer')) {
+      assert(html.includes('href="/photoagent/' + lang + '/demo"'));
+      assert(html.includes('iOS 26'));
+      assert(html.includes(lang === 'en' ? 'five photos' : '每天 5 张'));
+    }
     assert(
       html.includes(
         'href="' +

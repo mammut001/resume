@@ -106,7 +106,7 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
             <p className="pa-lead my-6">{g.answer}</p>
             <div className="flex flex-wrap items-center gap-4">
               <AppStoreButton dict={dict.appStore} placement={g.slug} />
-              {!zh && <ShareGuide />}
+              <ShareGuide zh={zh} />
             </div>
             <ol className="my-10 list-decimal space-y-7 pl-5 marker:font-bold marker:text-(--pa-accent-text)">
               {g.steps.map(([title, body]) => (
@@ -116,6 +116,11 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
                 </li>
               ))}
             </ol>
+            {g.slug === 'iphone-photo-organizer' && (
+              <a className="mb-6 block font-semibold underline" href={pageUrl(lang, '/demo')}>
+                {zh ? '看东京实测结果，下载 8 张旅行样本' : 'See the Tokyo results and download the eight sample photos'}
+              </a>
+            )}
             {sample && <ScreenshotExperiment zh={zh} />}
             <aside className="pa-clay p-5">
               <h2 className="font-bold">{g.question}</h2>
@@ -144,11 +149,9 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
             <figcaption className="mt-4 text-center text-sm text-(--pa-secondary)">{caption}</figcaption>
           </figure>
         </article>
-        {!zh && (
-          <div className="px-6">
-            <Discovery page={g.slug} />
-          </div>
-        )}
+        <div className="px-6">
+          <Discovery page={g.slug} zh={zh} />
+        </div>
         <GuideLinks lang={lang} current={g.slug} />
       </main>
     </div>
