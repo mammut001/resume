@@ -91,6 +91,7 @@ export const zh: Dictionary = {
             { title: '无需账号', body: '不用注册，没有广告，没有追踪。' },
             { title: '删前确认两次', body: '先在 PhotoAgent 里确认，再在 iOS 系统弹窗里确认，才会删除。' },
             { title: '最近删除', body: '删掉的照片会进“照片”App 的“最近删除”，30 天内可以恢复。' },
+            { title: '保险箱只在这台设备上', body: '放进保险箱的照片只在这台设备上加密保存，不会传到 iCloud。删除 App 前，请先把照片移回相册，否则找不回来。' },
         ],
         mapsTitle: '会发给 Apple 地图的内容',
         mapsBody: 'PhotoAgent 在网上只查询地名，而且只用 Apple 地图。照片永远不会发出去。',
@@ -168,7 +169,7 @@ export const zh: Dictionary = {
             title: '不限量',
             body: '年订阅（新订阅用户可免费试用 7 天），或一次买断永久使用。',
         },
-        note: '无需账号，没有广告。价格以 App Store 显示为准。',
+        note: '没有周订阅。无需账号，没有广告。价格以 App Store 显示为准。',
     },
     download: {
         title: '找到那张照片，腾出空间。',

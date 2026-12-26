@@ -166,6 +166,8 @@ for (const [lang, tag] of Object.entries({
     page.includes("support.apple.com/") && page.includes("www.hashphotos.app/"),
   );
   assert(page.includes(store) && page.includes('data-placement="compare"'));
+  for (const id of ["1510944943", "1277110040", "1583884012"])
+    assert(page.includes("https://apps.apple.com/us/app/") && page.includes("/id" + id + '"'));
   assert(sitemap.includes("<loc>" + site + path + "</loc>"));
   for (const other of ["pt", "es", "en", "zh"]) {
     assert(
