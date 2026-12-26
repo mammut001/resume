@@ -13,7 +13,7 @@ export const press = {
     sample: 'Download the sample photos (ZIP)',
     steps: [
       'Unzip the files and save all eight originals to Photos. Preserve dates and locations. Give PhotoAgent access to just those eight photos and let indexing finish.',
-      'Run the two searches below. Four shots were taken in Tokyo. Three remain after adding March 2016. The cherry blossoms in Ueno Park were photographed in April 2014.',
+      'Run the two searches shown in the screenshots. Four shots were taken in Tokyo. Three remain after adding March 2016. The cherry blossoms in Ueno Park were photographed in April 2014.',
       'If the counts differ, check the dates, map locations and library access. No deletion or subscription is needed.',
     ],
     images: 'Recorded searches in English',
@@ -33,7 +33,7 @@ export const press = {
     sample: '下载旅行样本（ZIP）',
     steps: [
       '解压后将 8 张原图存入照片，保留拍摄时间和位置。只授权 PhotoAgent 读取这 8 张照片，等待索引完成。',
-      '依次输入下方两条搜索词。东京拍摄的照片有 4 张，限定为 2016 年 3 月后剩 3 张。上野公园的樱花拍摄于 2014 年 4 月。',
+      '依次输入截图中的两条搜索词。东京拍摄的照片有 4 张，限定为 2016 年 3 月后剩 3 张。上野公园的樱花拍摄于 2014 年 4 月。',
       '结果数量不同时，请核对拍摄日期、地图位置和授权范围。整个测试无需删除照片或订阅。',
     ],
     images: '中文搜索实测',
@@ -52,7 +52,7 @@ export const press = {
     sample: 'Baixar as fotos (ZIP)',
     steps: [
       'Extraia os arquivos e salve os 8 originais no Fotos com as datas e os locais intactos. Dê ao PhotoAgent acesso apenas a essas fotos e aguarde a indexação.',
-      'Repita as duas buscas em inglês abaixo. Há 4 fotos de Tóquio e 3 de Tóquio em março de 2016. A foto das cerejeiras no Parque Ueno é de abril de 2014.',
+      'Repita as duas buscas em inglês das capturas. Há 4 fotos de Tóquio e 3 de Tóquio em março de 2016. A foto das cerejeiras no Parque Ueno é de abril de 2014.',
       'Se os números forem diferentes, confira as datas, os locais e as permissões. O teste dispensa assinatura e você pode manter todas as fotos.',
     ],
     images: 'Capturas das buscas em inglês',
@@ -72,7 +72,7 @@ export const press = {
     sample: 'Descargar las fotos (ZIP)',
     steps: [
       'Descomprime el archivo y guarda los 8 originales en Fotos con sus fechas y ubicaciones. Permite que PhotoAgent acceda solo a esas fotos y espera a que termine de indexarlas.',
-      'Repite las dos búsquedas en inglés que ves abajo. Hay 4 fotos de Tokio y 3 de Tokio en marzo de 2016. La foto de los cerezos del parque Ueno se tomó en abril de 2014.',
+      'Repite las dos búsquedas en inglés de las capturas. Hay 4 fotos de Tokio y 3 de Tokio en marzo de 2016. La foto de los cerezos del parque Ueno se tomó en abril de 2014.',
       'Si las cifras cambian, comprueba las fechas, las ubicaciones y los permisos. Puedes hacer la prueba sin suscribirte ni borrar fotos.',
     ],
     images: 'Capturas de las búsquedas en inglés',
