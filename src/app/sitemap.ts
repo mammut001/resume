@@ -3,6 +3,12 @@ import {
   releases,
 } from "@/components/photoagent/changelog";
 import { guidePath, guides, guideDates } from "@/components/photoagent/guides";
+import {
+  comparisonLocales,
+  comparisonDate,
+  comparisonPath,
+  hasComparison,
+} from "@/components/photoagent/comparison";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
 import { HREFLANG, LOCALES, pageUrl } from "@/components/photoagent/site";
@@ -45,14 +51,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
-  function productDate(lang: string, subpath: string) {
-    if (subpath || (lang !== "en" && lang !== "zh")) return publishedRelease;
-    return guides.reduce((latest, guide) => {
-      const updated = guideDates(guide.slug, lang).modified;
-      return updated > latest ? updated : latest;
-    }, publishedRelease);
+  function productDate(lang: (typeof LOCALES)[number], subpath: string) {
+    const dates = [publishedRelease];
+    if (lang === "pt" || (!subpath && hasComparison(lang)))
+      dates.push(comparisonDate);
+    if (!subpath && (lang === "en" || lang === "zh")) {
+      dates.push(...guides.map((g) => guideDates(g.slug, lang).modified));
+    }
+    return dates.sort().at(-1)!;
   }
-  // The PhotoAgent page and changelog in each of its six languages.
+  // The PhotoAgent page and changelog in each of its supported languages.
   const photoAgentEntries: MetadataRoute.Sitemap = [
     { subpath: "", priority: 0.6 },
     { subpath: "/changelog", priority: 0.4 },
@@ -187,6 +195,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...photoAgentEntries,
     ...guideEntries,
+    ...comparisonLocales.map((lang) => ({
+      url: baseUrl + comparisonPath(lang),
+      lastModified: new Date(comparisonDate),
+      alternates: {
+        languages: Object.fromEntries(
+          comparisonLocales.map((l) => [
+            HREFLANG[l],
+            baseUrl + comparisonPath(l),
+          ]),
+        ),
+      },
+    })),
     ...["en", "zh"].map(lang => ({
       url: baseUrl + "/photoagent/" + lang + "/demo",
       lastModified: new Date("2026-12-25"),

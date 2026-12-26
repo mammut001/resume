@@ -55,6 +55,11 @@ export const releases: readonly Release[] = [
         '힌디어 검색, 장소, 날짜, 앨범, 질문을 이해하며, 짧은 포르투갈어 요청이 스페인어로 잘못 인식되지 않습니다.',
         '삭제 안내 메시지에 최근 7일 보호를 끌 수 있는 버튼이 추가되었습니다.',
       ],
+      pt: [
+        'Novo visual, ícone, cartões de limpeza e resultados em mosaico. Peça “praia sem pessoas” para excluir elementos.',
+        'Reproduza vídeos em tela cheia e pratique como dar nomes a objetos na introdução.',
+        'As buscas aceitam hindi e reconhecem melhor pedidos curtos em português. Agora você pode desativar a proteção de 7 dias no aviso de exclusão.',
+      ],
       es: [
         'Nuevo aspecto en toda la app y un nuevo icono. Las tarjetas ilustradas muestran lo que puedes ordenar y los resultados aparecen como un mural de fotos.',
         'Di qué quieres dejar fuera, por ejemplo «fotos de la playa sin personas».',
@@ -105,6 +110,11 @@ export const releases: readonly Release[] = [
         '검색 결과를 여러 장 선택해 한 번에 공유하고 정리하고 검토할 수 있습니다. ‘모두 선택’은 ‘관련될 수 있는’ 사진을 제외합니다.',
         '대용량 보관함의 색인 작업을 일시 정지하고 재개할 수 있습니다. 무료 한도와 체험 조건이 더 명확해지고 iPad 화면 배치도 안정되었습니다.',
       ],
+      pt: [
+        'Dê nomes a objetos e animais e use esses nomes nas buscas. Busque por descrição mesmo sem Apple Intelligence.',
+        'Encontre fotos no Spotlight, exceto as do cofre. Selecione vários resultados e pause a indexação.',
+        'Limites gratuitos e condições do teste mais claros. Melhorias no iPad.',
+      ],
       es: [
         'Novedad: enséñale a PhotoAgent tus propias cosas. Muéstrale una foto de tu gato, ponle de nombre Mochi y después simplemente busca Mochi. También sirve con tu coche, tus platos o tus figuras, y todo se queda en tu dispositivo.',
         'Encuentra más por descripción, como capibaras, corgis y macarons, y busca por lo que se ve en la foto incluso sin Apple Intelligence. Fotos parecidas encuentra más fotos de lo mismo.',
@@ -145,6 +155,10 @@ export const releases: readonly Release[] = [
         '백그라운드 색인 및 검색 경험 개선: 홈 색인 진행 카드를 한 줄로 접을 수 있고, 정리 카드가 저장된 개수를 바로 표시하며, 더 많은 사진이 색인되면 탭 한 번으로 검색 결과를 새로 고칠 수 있습니다.',
         '온보딩 흐름을 간소화하고 설정의 ‘스마트 검색’ 섹션에서 온디바이스 검색 모델을 한곳에 모아 관리할 수 있습니다.',
       ],
+      pt: [
+        'A interface ganhou nove idiomas, incluindo português, com exemplos e etiquetas traduzidos.',
+        'Acompanhe a indexação, atualize os resultados e gerencie os modelos de busca nos ajustes.',
+      ],
       es: [
         'Añadimos 9 idiomas de interfaz (español, italiano, portugués de Brasil, japonés, coreano, chino tradicional, alemán, francés e hindi), con peticiones de ejemplo y etiquetas de temas adaptadas.',
         'Indexación y búsqueda en segundo plano más fluidas: la tarjeta de progreso de Inicio se contrae en una sola línea, las tarjetas de limpieza muestran al instante los conteos guardados y la búsqueda permite actualizar con un toque conforme avanza la indexación.',
@@ -176,6 +190,10 @@ export const releases: readonly Release[] = [
       ko: [
         '새 기능 ‘보관함(금고)’: 신분증, 은행 카드, 비밀번호 등 개인정보가 담긴 사진을 암호와 Face ID로 보호되는 iPhone 내 로컬 암호화 공간으로 옮길 수 있습니다.',
         '보관함 탭이나 설정에서 열어 사진을 보거나 공유하고, 사진 보관함으로 되돌리거나 영구 삭제할 수 있습니다. 아무것도 업로드되지 않습니다.',
+      ],
+      pt: [
+        'Guarde fotos confidenciais no cofre criptografado do iPhone, protegido por código e Face ID.',
+        'Abra o cofre na fototeca ou nos ajustes para ver, compartilhar, restaurar ou apagar as fotos definitivamente.',
       ],
       es: [
         'Nuevo: Caja fuerte. Mueve fotos con información privada (como documentos, tarjetas bancarias o contraseñas) a una caja fuerte cifrada en tu iPhone y protegida con código y Face ID.',
@@ -211,6 +229,10 @@ export const releases: readonly Release[] = [
         '취향을 알려 주세요: 이런 사진 더 보기, 덜 보기, 또는 그날을 잠시 숨기기. iPhone에서만 학습하며 업로드하지 않습니다.',
         'WeChat 등 다른 카메라 앱으로 찍은 셀카도 이제 "셀카"로 검색할 수 있습니다.',
       ],
+      pt: [
+        'Veja lembranças de outros anos no widget da tela de início e escolha o que ver com mais frequência.',
+        'A busca por selfies inclui fotos tiradas com outros apps, como o WeChat.',
+      ],
       es: [
         'Nuevo: Recuerdos. Unas cuantas fotos cada día en un widget de la pantalla de inicio, de esta fecha en años anteriores o de momentos que quizá habías olvidado.',
         'Dile lo que te gusta: Más como esta, Mostrar menos o guardar un día por un tiempo. Aprende en tu iPhone; no se sube nada.',
@@ -242,6 +264,10 @@ export const releases: readonly Release[] = [
       ko: [
         'PhotoAgent Pro: 1주 무료 체험이 포함된 연간 구독 또는 한 번 구매로 평생 이용. 무료 버전은 하루 5장까지 처리할 수 있습니다.',
         '오류를 수정하고 전반적인 사용성을 개선했습니다.',
+      ],
+      pt: [
+        'O PhotoAgent Pro oferece assinatura anual com uma semana de teste grátis ou compra vitalícia. A versão gratuita permite alterar 5 fotos por dia.',
+        'Correções e melhorias gerais.',
       ],
       es: [
         'PhotoAgent Pro: suscripción anual con una semana de prueba gratis, o compra única de por vida. La versión gratuita permite actuar sobre 5 fotos al día.',
@@ -280,6 +306,11 @@ export const releases: readonly Release[] = [
         '찾고 싶은 사진을 문장으로 설명해 검색할 수 있습니다. 이 기능을 사용하려면 설정에서 선택 사항인 정밀 설명 모델을 다운로드하세요.',
         '저전력 모드에서 검색과 썸네일 표시가 더 빨라졌습니다.',
         '오류를 수정하고 전반적인 사용성을 개선했습니다.',
+      ],
+      pt: [
+        'Busque texto dentro de fotos, como o nome de uma loja em um recibo.',
+        'Baixe o modelo opcional de descrições precisas nos ajustes para buscar com frases completas.',
+        'Busca e miniaturas mais rápidas no modo de pouca energia.',
       ],
       es: [
         'Busca texto dentro de las fotos, como el nombre de una tienda impreso en un recibo.',
@@ -325,6 +356,13 @@ export const changelog: Record<Locale, Changelog> = {
     description: 'PhotoAgent의 버전별 변경 사항을 확인하세요.',
     upcoming: '곧 출시',
     initial: 'App Store에 처음 출시했습니다.',
+  },
+  pt: {
+    title: 'Histórico de versões',
+    back: 'Voltar ao PhotoAgent',
+    description: 'Veja o que mudou em cada versão do PhotoAgent.',
+    upcoming: 'Em breve',
+    initial: 'Primeira versão na App Store.',
   },
   es: {
     title: 'Historial de cambios',

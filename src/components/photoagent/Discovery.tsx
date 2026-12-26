@@ -32,7 +32,7 @@ function entrySource() {
 
 export function recordDiscovery(event: 'pa_discovery' | 'pa_store_click', page: string, choice?: string) {
   const lang = document.documentElement.lang;
-  if (lang !== 'en' && lang !== 'zh-CN') return;
+  if (!['en', 'zh-CN', 'es', 'pt-BR'].includes(lang)) return;
   const entry = entrySource();
   if (entry) track(event, { page, lang, entry, ...(choice && { choice }) });
 }

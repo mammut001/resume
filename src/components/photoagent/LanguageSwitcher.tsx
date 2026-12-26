@@ -61,7 +61,7 @@ export default function LanguageSwitcher({
       {open && (
         <ul
           id={listId}
-          className="absolute right-0 top-full mt-2 w-40 py-1.5 pa-clay z-50"
+          className="absolute right-0 top-full mt-2 w-48 py-1.5 pa-clay z-50"
         >
           {LOCALES.map((l) => (
             <li key={l}>
