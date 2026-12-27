@@ -57,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (lang === "pt" || (!subpath && hasComparison(lang)))
       dates.push(comparisonDate);
     if (!subpath && (lang === "en" || lang === "zh")) {
-      dates.push(...guides.map((g) => guideDates(g.slug, lang).modified));
+      dates.push("2026-12-27", ...guides.map((g) => guideDates(g.slug, lang).modified));
     }
     return dates.sort().at(-1)!;
   }

@@ -1,3 +1,4 @@
+import { photoAgentApplication } from '@/components/photoagent/application';
 import { comparison, comparisonPath, hasComparison } from '@/components/photoagent/comparison';
 import TravelProof from '@/components/photoagent/TravelProof';
 import GuideLinks from '@/components/photoagent/GuideLinks';
@@ -19,11 +20,9 @@ import Footer from '@/components/photoagent/Footer';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
 import {
   APP_STORE_LIVE,
-  APP_STORE_URL,
   HREFLANG,
   LOCALES,
   OG_IMAGE,
-  SITE_URL,
   isLocale,
   localeAlternates,
   ogLocale,
@@ -87,19 +86,13 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
   const screenshotLocale = lang === 'zh' ? 'zh' : 'en';
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'MobileApplication',
-    name: 'PhotoAgent',
+    ...photoAgentApplication(lang),
     description: dict.metadata.description,
-    operatingSystem: 'iOS',
-    applicationCategory: 'PhotographyApplication',
-    url: `${SITE_URL}${pageUrl(lang)}`,
-    image: `${SITE_URL}${OG_IMAGE}`,
-    ...(APP_STORE_LIVE ? { downloadUrl: APP_STORE_URL } : {}),
   };
 
   return (
     <div className="pa-root relative min-h-screen" lang={HREFLANG[lang]}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <a href="#top" className="pa-skip-link">
         {dict.navbar.skip}
       </a>
@@ -112,7 +105,7 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
               {comparison[lang].title} →
             </a>
           )}
-          {lang === 'pt' || lang === 'es' ? (
+          {hasComparison(lang) ? (
             <TravelProof lang={lang} />
           ) : (
             <SearchDemo dict={dict.searchDemo} />

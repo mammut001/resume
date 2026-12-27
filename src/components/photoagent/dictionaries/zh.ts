@@ -2,11 +2,11 @@ import type { Dictionary } from './en';
 
 export const zh: Dictionary = {
     metadata: {
-        title: 'PhotoAgent — 说一句话，就找到照片',
+        title: 'PhotoAgent｜iPhone 和 iPad 照片管理软件，按时间、地点搜照片',
         description:
-            '输入或说出你要找的照片，PhotoAgent 在你的 iPhone 相册里找出来。清理截图、重复照片和大视频。在 iPhone 上分析，不上传。',
-        ogTitle: 'PhotoAgent — 说一句话，就找到照片',
-        ogDescription: '说出要找什么，逐张查看结果，只删除你选中的。所有分析都在你的 iPhone 上完成。',
+            'PhotoAgent 在 iPhone 和 iPad 本机分析照片，可用中文按时间、地点和画面内容查找照片与视频。搜索和查重免费，不限次数。',
+        ogTitle: 'PhotoAgent｜iPhone 和 iPad 照片管理软件，按时间、地点搜照片',
+        ogDescription: 'PhotoAgent 在 iPhone 和 iPad 本机分析照片，可用中文按时间、地点和画面内容查找照片与视频。搜索和查重免费，不限次数。',
     },
     navbar: {
         search: '搜索',
@@ -24,11 +24,11 @@ export const zh: Dictionary = {
         download: '在 App Store 下载',
     },
     hero: {
-        badge: 'iPhone 版',
-        title: '说一句话，\n就找到照片',
+        badge: '适用于 iOS 26、iPadOS 26 及以上版本',
+        title: '说出你记得的细节，\n找到那张照片',
         description:
-            '不用翻相册。像跟朋友说话一样告诉它：“一年前的截图”“海边的猫”“重复的照片”。逐张查看结果，只删除你亲自选中的。',
-        tryDemo: '试一下演示',
+            '在 iPhone 或 iPad 上打开 PhotoAgent，说“2016 年 3 月在东京拍的照片”，再把选中的照片加入相册。免费版搜索和查重不限次数，加入相册、收藏、隐藏和删除合计每天限 5 张。',
+        tryDemo: '看真实搜索结果',
         tags: ['在 iPhone 上分析', '无需账号', '删前确认两次'],
         screenshotAlt: 'PhotoAgent 首页：请求输入框和清理卡片',
     },

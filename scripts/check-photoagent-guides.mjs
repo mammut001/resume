@@ -40,6 +40,31 @@ for (const [language, expected] of [
   assert.equal(target, "/photoagent/" + expected + "?pa_test=1#guides");
 }
 const sitemap = await read("/sitemap.xml");
+const appId = site + "/photoagent#app";
+for (const lang of ["", "en", "zh", "es", "pt", "ja", "ko", "fr"]) {
+  const html = lang ? await read("/photoagent/" + lang) : root;
+  const app = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]);
+  assert.equal(app["@id"], appId);
+  assert.equal(app["@type"], "MobileApplication");
+  assert.equal(app.downloadUrl, "https://apps.apple.com/app/id6838622854");
+  assert.deepEqual(app.operatingSystem, ["iOS 26+", "iPadOS 26+"]);
+  assert.equal(app.url, site + "/photoagent/" + (lang || "en"));
+  assert.match(app.softwareVersion, /^\d+\.\d+/);
+  const screenshotLang = lang === "zh" ? "zh" : "en";
+  assert.equal(app.screenshot, site + "/photoagent/screenshots/" + screenshotLang + "/home.webp");
+  if (lang !== "en" && lang !== "zh") continue;
+
+  // The search example must be in the HTML even without hydration.
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const section = visible.match(/<section id="search"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert(section?.includes('href="/photoagent/demo/japan.zip"'));
+  assert(section.includes('href="/photoagent/' + lang + '/demo"'));
+  assert(section.includes(lang === "zh" ? "2016年3月在东京拍的照片" : "Photos in Tokyo in March 2016"));
+  for (const i of lang === "zh" ? [1, 3] : [0, 2]) {
+    assert(section.includes('src="/photoagent/demo/travel-' + i + '.webp"'));
+  }
+}
+console.log("OK application identity and static search examples");
 for (const lang of ["en", "zh"]) {
   const homepage = await read("/photoagent/" + lang);
   const links = new Set(
@@ -82,6 +107,7 @@ for (const lang of ["en", "zh"]) {
     );
     assert.equal(data.url, canonical);
     assert.equal(data["@type"], "Article");
+    assert.equal(data.about["@id"], appId);
     assert(data.dateModified >= data.datePublished);
     const entry = sitemap
       .split("<url>")
