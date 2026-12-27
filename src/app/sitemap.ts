@@ -185,7 +185,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/apps`,
-      lastModified: new Date("2026-12-09"),
+      lastModified: new Date("2026-12-27"),
       changeFrequency: "yearly",
       priority: 0.4,
     },

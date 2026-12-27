@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { en } from '@/components/photoagent/dictionaries/en';
 import { guides, guidePath } from '@/components/photoagent/guides';
 import {
+  APP_STORE_NAME,
+  APP_STORE_DEVELOPER,
   APP_STORE_LIVE,
   APP_STORE_URL,
   LANGUAGE_NAMES,
@@ -60,10 +62,17 @@ export default function PhotoAgentRoot() {
         review your selection before deleting. PhotoAgent analyzes photos on your device without uploading
         them.
       </p>
+      <p>
+        In our eight-photo sample, “Photos in Tokyo” found four pictures. Adding “in March 2016”
+        left three because the cherry blossoms were photographed in April 2014.{' '}
+        <a className="underline" href={pageUrl('en', '/demo')}>
+          Compare both searches and download the sample photos
+        </a>
+      </p>
       <p>{en.pro.description}</p>
       {APP_STORE_LIVE && (
         <a className="inline-block rounded-lg bg-orange-800 px-5 py-3 text-white" href={APP_STORE_URL}>
-          {en.appStore.download}
+          {en.appStore.download} · {APP_STORE_NAME} by {APP_STORE_DEVELOPER}
         </a>
       )}
       <nav aria-label="Languages" className="flex flex-wrap gap-4 underline">

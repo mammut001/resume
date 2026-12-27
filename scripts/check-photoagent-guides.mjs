@@ -16,6 +16,12 @@ assert(
     root.includes(store) &&
     root.includes("screenshots older than a year"),
 );
+const visibleHtml = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+const directory = visibleHtml(await read("/apps"));
+for (const lang of ["en", "zh"]) {
+  assert(directory.includes('href="/photoagent/' + lang + '/demo"'));
+}
+assert(visibleHtml(root).includes('href="/photoagent/en/demo"'));
 const redirect = root.match(
   /<script>([^<]+location\.replace[^<]+)<\/script>/,
 )?.[1];
@@ -46,6 +52,12 @@ for (const lang of ["", "en", "zh", "es", "pt", "ja", "ko", "fr"]) {
   const app = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]);
   assert.equal(app["@id"], appId);
   assert.equal(app["@type"], "MobileApplication");
+  assert.equal(app.alternateName, "PhotoAgent: AI Photo Assistant");
+  assert.deepEqual(app.author, { "@type": "Person", name: "DONG PEI" });
+  if (!lang || lang === "en") {
+    assert(visibleHtml(html).includes(app.alternateName));
+    assert(visibleHtml(html).includes(app.author.name));
+  }
   assert.equal(app.downloadUrl, "https://apps.apple.com/app/id6838622854");
   assert.deepEqual(app.operatingSystem, ["iOS 26+", "iPadOS 26+"]);
   assert.equal(app.url, site + "/photoagent/" + (lang || "en"));
