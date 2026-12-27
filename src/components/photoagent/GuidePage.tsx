@@ -1,3 +1,4 @@
+import { photoAgentApplication } from '@/components/photoagent/application';
 import '@/components/photoagent/photoagent.css';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -73,12 +74,7 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
     description: g.answer,
     url: SITE_URL + guidePath(g.slug, lang),
     image: SITE_URL + image,
-    about: {
-      '@type': 'MobileApplication',
-      name: 'PhotoAgent',
-      operatingSystem: 'iOS',
-      url: SITE_URL + pageUrl(lang),
-    },
+    about: photoAgentApplication(lang),
   };
   return (
     <div className="pa-root min-h-screen pb-14">

@@ -1,3 +1,4 @@
+import { photoAgentApplication } from '@/components/photoagent/application';
 import type { Metadata } from 'next';
 import { en } from '@/components/photoagent/dictionaries/en';
 import { guides, guidePath } from '@/components/photoagent/guides';
@@ -8,7 +9,6 @@ import {
   LOCALES,
   HREFLANG,
   OG_IMAGE,
-  SITE_URL,
   pageUrl,
   localeAlternates,
 } from '@/components/photoagent/site';
@@ -42,13 +42,8 @@ const redirectScript = `(function(){var l=(navigator.languages&&navigator.langua
 export default function PhotoAgentRoot() {
   const product = {
     '@context': 'https://schema.org',
-    '@type': 'MobileApplication',
-    name: 'PhotoAgent',
-    operatingSystem: 'iOS',
-    applicationCategory: 'PhotographyApplication',
-    url: SITE_URL + pageUrl('en'),
+    ...photoAgentApplication('en'),
     description: en.metadata.description,
-    ...(APP_STORE_LIVE ? { downloadUrl: APP_STORE_URL } : {}),
   };
   return (
     <main className="mx-auto max-w-2xl space-y-6 px-6 py-16 leading-relaxed">
@@ -61,7 +56,7 @@ export default function PhotoAgentRoot() {
         <a href={pageUrl('en')}>PhotoAgent for iPhone and iPad</a>
       </h1>
       <p>
-        Search your library by voice or text. Try “screenshots older than a year”, compare similar photos and
+        PhotoAgent is a photo organizer for iOS 26 and iPadOS 26 or later. Search by voice or text. Try “screenshots older than a year”, compare similar photos and
         review your selection before deleting. PhotoAgent analyzes photos on your device without uploading
         them.
       </p>

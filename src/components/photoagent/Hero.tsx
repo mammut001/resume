@@ -23,7 +23,7 @@ export default function Hero({
             <Image src={ICON_SRC} alt="" width={56} height={56} className="w-12 h-12 rounded-[14px]" />
             <div>
               <p className="text-lg font-bold text-(--pa-title)">PhotoAgent</p>
-              <p className="pa-kicker">{dict.badge}</p>
+              <p className="text-xs tracking-wide text-(--pa-secondary)">{dict.badge}</p>
             </div>
           </div>
 

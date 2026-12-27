@@ -160,12 +160,11 @@ export type Dictionary = {
 
 export const en: Dictionary = {
     metadata: {
-        title: 'PhotoAgent — Find any photo with one sentence',
+        title: 'PhotoAgent | Photo organizer for iPhone and iPad',
         description:
-            'Type or say what you are looking for, and PhotoAgent finds it in your iPhone photo library. Clean up screenshots, duplicates and large videos. Analyzed on your iPhone, never uploaded.',
-        ogTitle: 'PhotoAgent — Find any photo with one sentence',
-        ogDescription:
-            'Say what to find, review the matches, delete only what you pick. Everything is analyzed on your iPhone.',
+            'Search photos and videos by date, place or subject on iPhone and iPad. PhotoAgent analyzes photos on device. Search and duplicate detection are free.',
+        ogTitle: 'PhotoAgent | Photo organizer for iPhone and iPad',
+        ogDescription: 'Search photos and videos by date, place or subject on iPhone and iPad. PhotoAgent analyzes photos on device. Search and duplicate detection are free.',
     },
     navbar: {
         search: 'Search',
@@ -183,11 +182,11 @@ export const en: Dictionary = {
         download: 'Download on the App Store',
     },
     hero: {
-        badge: 'For iPhone',
-        title: 'Find any photo\nwith one sentence.',
+        badge: 'For iOS 26 and iPadOS 26 or later',
+        title: 'Describe a photo.\nFind it in your library.',
         description:
-            'No scrolling through albums. Tell PhotoAgent what you want, the way you would tell a friend: “old screenshots”, “cats at the beach”, “duplicates”. Review the matches, then delete only what you pick.',
-        tryDemo: 'Try the demo',
+            'Use PhotoAgent on iPhone or iPad to find “photos in Tokyo in March 2016” and add them to an album. The free version includes unlimited searches and duplicate checks, plus library changes for up to 5 photos a day.',
+        tryDemo: 'See a real search',
         tags: ['Analyzed on your iPhone', 'No account', 'Two confirmations before deleting'],
         screenshotAlt: 'PhotoAgent Home with the request field and cleanup cards',
     },
