@@ -56,8 +56,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const dates = [publishedRelease];
     if (lang === "pt" || (!subpath && hasComparison(lang)))
       dates.push(comparisonDate);
+    if (!subpath && hasComparison(lang)) dates.push("2026-12-27");
     if (!subpath && (lang === "en" || lang === "zh")) {
-      dates.push("2026-12-27", ...guides.map((g) => guideDates(g.slug, lang).modified));
+      dates.push(...guides.map((g) => guideDates(g.slug, lang).modified));
     }
     return dates.sort().at(-1)!;
   }
@@ -217,10 +218,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ),
       },
     })),
-    ...["en", "zh"].map(lang => ({
+    ...comparisonLocales.map(lang => ({
       url: baseUrl + "/photoagent/" + lang + "/demo",
-      lastModified: new Date("2026-12-25"),
-      alternates: { languages: { en: baseUrl + "/photoagent/en/demo", "zh-CN": baseUrl + "/photoagent/zh/demo" } },
+      lastModified: new Date("2026-12-27"),
+      alternates: { languages: Object.fromEntries(comparisonLocales.map(l => [HREFLANG[l], baseUrl + pageUrl(l, "/demo")])) },
     })),
     {
       url: `${baseUrl}/photoagent/privacy`,

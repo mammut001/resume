@@ -4,31 +4,59 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { examples } from './examples';
 
-export default function SearchExamples({ zh }: { zh: boolean }) {
+import type { ComparisonLocale } from './comparison';
+
+const labels = {
+  en: {
+    results: 'Search results',
+    hint: 'Choose a request to see the screen captured during the test.',
+    open: 'View full screenshot',
+    zoom: 'Open image for detail',
+    back: 'Back to requests',
+  },
+  zh: {
+    results: '搜索结果',
+    hint: '点选一句话，查看当时的 App 截图。',
+    open: '打开原始截图',
+    zoom: '点图放大',
+    back: '返回搜索列表',
+  },
+  pt: {
+    results: 'Resultados da busca',
+    hint: 'Escolha uma busca em inglês ou chinês para ver a captura original.',
+    open: 'Abrir captura de tela',
+    zoom: 'Toque para ampliar',
+    back: 'Voltar às buscas',
+  },
+  es: {
+    results: 'Resultados de búsqueda',
+    hint: 'Elige una búsqueda en inglés o chino para ver la captura original.',
+    open: 'Abrir captura de pantalla',
+    zoom: 'Toca para ampliar',
+    back: 'Volver a las búsquedas',
+  },
+};
+
+export default function SearchExamples({
+  lang,
+  travel,
+  screens,
+}: {
+  lang: ComparisonLocale;
+  travel: string;
+  screens: string;
+}) {
+  const zh = lang === 'zh';
+  const t = labels[lang];
   const [selected, setSelected] = useState(zh ? 1 : 0);
   const result = examples[selected];
   return (
-    <section
-      aria-label={zh ? '搜索记录' : 'Search results'}
-      className="grid min-w-0 gap-8 md:grid-cols-[1fr_36%] md:gap-12"
-    >
+    <section aria-label={t.results} className="grid min-w-0 gap-8 md:grid-cols-[1fr_36%] md:gap-12">
       <div className="min-w-0">
-        <p className="mb-5 text-(--pa-secondary)">
-          {zh
-            ? '点选一句话，查看当时的 App 截图。'
-            : 'Choose a request to see the screen captured during the test.'}
-        </p>
+        <p className="mb-5 text-(--pa-secondary)">{t.hint}</p>
         {(['travel', 'screens'] as const).map((group) => (
           <div className="mb-6" key={group}>
-            <h2 className="pa-kicker mb-2">
-              {group === 'travel'
-                ? zh
-                  ? '日本旅行 · 8 张真实照片'
-                  : 'Japan travel · 8 real photos'
-                : zh
-                  ? '截图整理 · 10 张样图'
-                  : 'Screenshot cleanup · 10 samples'}
-            </h2>
+            <h2 className="pa-kicker mb-2">{group === 'travel' ? travel : screens}</h2>
             {examples.map(
               (row, i) =>
                 row.group === group && (
@@ -58,27 +86,30 @@ export default function SearchExamples({ zh }: { zh: boolean }) {
       <figure id="recorded-result" className="scroll-mt-4 self-start text-center md:sticky md:top-4">
         <figcaption className="mb-4 text-base font-semibold" aria-live="polite">
           <span lang={result.lang}>{result.text}</span> ·{' '}
-          {zh ? '找到 ' + result.count + ' 张' : result.count + (result.count === 1 ? ' match' : ' matches')}
+          {zh
+            ? '找到 ' + result.count + ' 张'
+            : result.count +
+              (lang === 'en'
+                ? result.count === 1
+                  ? ' match'
+                  : ' matches'
+                : result.count === 1
+                  ? ' resultado'
+                  : ' resultados')}
         </figcaption>
-        <a
-          href={result.image}
-          className="inline-block rounded-3xl"
-          aria-label={zh ? '打开原始截图' : 'View full screenshot'}
-        >
+        <a href={result.image} className="inline-block rounded-3xl" aria-label={t.open}>
           <Image
             src={result.image}
             width={360}
             height={780}
             unoptimized
-            alt={zh ? 'PhotoAgent 搜索结果：' + result.text : 'PhotoAgent results for ' + result.text}
+            alt={'PhotoAgent · ' + t.results + ' · ' + result.text}
             className="h-auto max-h-[67vh] w-auto max-w-full rounded-3xl shadow-lg"
           />
         </a>
-        <p className="mt-2 text-sm text-(--pa-secondary)">
-          {zh ? '点图放大' : 'Open image for detail'}
-        </p>
+        <p className="mt-2 text-sm text-(--pa-secondary)">{t.zoom}</p>
         <a href="#requests" className="mt-4 inline-block underline md:hidden">
-          {zh ? '返回搜索列表' : 'Back to requests'}
+          {t.back}
         </a>
       </figure>
     </section>

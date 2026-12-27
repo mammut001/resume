@@ -147,11 +147,19 @@ for (const lang of ["fr", "ja", "ko", "es"]) {
   );
 }
 
-for (const lang of ["en", "zh"]) {
+for (const lang of ["en", "zh", "pt", "es"]) {
   const path = "/photoagent/" + lang + "/demo";
   assert((await read("/photoagent/" + lang)).includes('href="' + path + '"'));
   assert(sitemap.includes("<loc>" + site + path + "</loc>"));
-  const demo = await read(path);
+  const demo = (await read(path)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  for (const [locale, code] of Object.entries({ en: "en", zh: "zh-CN", pt: "pt-BR", es: "es" })) {
+    assert(demo.includes('hrefLang="' + code + '" href="' + site + '/photoagent/' + locale + '/demo"'));
+  }
+  if (lang === "pt" || lang === "es") {
+    assert(demo.includes('href="/photoagent/' + lang + '/compare"'));
+    assert(demo.includes(lang === "pt" ? "data e local" : "fecha y lugar"));
+    assert(demo.includes("iCloud") && demo.includes("Mapas"));
+  }
   assert(demo.includes('rel="canonical" href="' + site + path + '"'));
   assert(
     demo.includes("2016年3月在东京拍的照片") &&
@@ -174,7 +182,7 @@ for (let i = 0; i < 8; i++) {
 }
 const japan = await fetch(new URL("/photoagent/demo/japan.zip", origin));
 assert.equal(Buffer.from(await japan.arrayBuffer()).readUInt32LE(), 0x04034b50);
-console.log("OK bilingual search demo, recorded screenshots and Japan ZIP");
+console.log("OK four-language search demo, recorded screenshots and Japan ZIP");
 
 for (const [lang, tag] of Object.entries({
   en: "en",
