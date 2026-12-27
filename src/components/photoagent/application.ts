@@ -1,5 +1,5 @@
 import { releases } from './changelog';
-import { APP_STORE_LIVE, APP_STORE_URL, ICON_SRC, SITE_URL, pageUrl, type Locale } from './site';
+import { APP_STORE_NAME, APP_STORE_DEVELOPER, APP_STORE_LIVE, APP_STORE_URL, ICON_SRC, SITE_URL, pageUrl, type Locale } from './site';
 
 // A guide, the language selector and each translation describe the same App Store listing.
 export function photoAgentApplication(lang: Locale) {
@@ -7,6 +7,8 @@ export function photoAgentApplication(lang: Locale) {
     '@type': 'MobileApplication',
     '@id': SITE_URL + '/photoagent#app',
     name: 'PhotoAgent',
+    alternateName: APP_STORE_NAME,
+    author: { '@type': 'Person', name: APP_STORE_DEVELOPER },
     url: SITE_URL + pageUrl(lang),
     applicationCategory: 'PhotographyApplication',
     operatingSystem: ['iOS 26+', 'iPadOS 26+'],

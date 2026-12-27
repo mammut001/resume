@@ -7,6 +7,7 @@ import {
   APP_STORE_URL,
   ISSUES_URL,
 } from "@/components/kanjo/site";
+import { pageUrl as photoAgentUrl, APP_STORE_URL as photoAgentStore } from "@/components/photoagent/site";
 import AppleLogo from "@/components/photoagent/AppleLogo";
 import { RESUME_DATA } from "@/data/resume-data";
 
@@ -43,6 +44,7 @@ type ShowcaseApp = {
   platforms: string;
   appStore?: string;
   site: string;
+  demo?: Bilingual;
   privacy: string;
   support: string;
   screenshots: { src: string; alt: string; width: number; height: number }[];
@@ -59,8 +61,9 @@ const SHOWCASE: ShowcaseApp[] = [
       en: "Find or clean up photos with one sentence. The AI runs on the iPhone, and no photo leaves it.",
       zh: "一句话找照片、清理照片。AI 全部在 iPhone 本机运行，照片不出手机。",
     },
-    platforms: "iPhone",
-    appStore: "https://apps.apple.com/app/id6838622854",
+    platforms: "iPhone, iPad",
+    appStore: photoAgentStore,
+    demo: { en: photoAgentUrl("en", "/demo"), zh: photoAgentUrl("zh", "/demo") },
     site: "/photoagent",
     privacy: "/photoagent/privacy",
     support: "/photoagent/support",
@@ -267,6 +270,14 @@ function AppCard({ app }: { app: ShowcaseApp }) {
         )}
         {" · "}
         <AppLink href={app.site}>Website · 介绍页</AppLink>
+        {app.demo && (
+          <>
+            {" · "}
+            <AppLink href={app.demo.en}>Search by date and location</AppLink>
+            {" · "}
+            <AppLink href={app.demo.zh}>按日期和地点找照片的实测</AppLink>
+          </>
+        )}
         {" · "}
         <AppLink href={app.privacy}>Privacy · 隐私政策</AppLink>
         {" · "}

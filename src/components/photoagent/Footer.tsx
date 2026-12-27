@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { Dictionary } from './dictionaries/en';
-import { APPS_URL, DOGETHER_URL, ICON_SRC, LIFEMINT_URL, licensesUrl, pageUrl, privacyUrl, supportUrl, type Locale } from './site';
+import { APP_STORE_NAME, APP_STORE_DEVELOPER, APPS_URL, DOGETHER_URL, ICON_SRC, LIFEMINT_URL, licensesUrl, pageUrl, privacyUrl, supportUrl, type Locale } from './site';
 import { hasPress, press, pressPath } from './press';
 import { changelog } from './changelog';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -17,6 +17,11 @@ export default function Footer({ dict, nav, lang }: { dict: Dictionary['footer']
               <span className="text-base font-bold text-(--pa-title)">PhotoAgent</span>
             </div>
             <p className="text-sm text-(--pa-secondary) max-w-xs">{dict.description}</p>
+            {lang === 'en' && (
+              <p className="mt-2 max-w-xs text-sm text-(--pa-secondary)">
+                Listed on the App Store as {APP_STORE_NAME} by {APP_STORE_DEVELOPER}.
+              </p>
+            )}
           </div>
           <div>
             <h2 className="pa-kicker mb-3">{dict.product}</h2>

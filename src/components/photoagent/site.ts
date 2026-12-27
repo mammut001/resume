@@ -13,6 +13,8 @@ export const ICON_SRC = '/photoagent/icon.webp';
 export const OG_IMAGE = '/photoagent/og-image.jpg';
 
 /** PhotoAgent on the App Store (bundle doge.PhotoAgent, Apple ID 6838622854). */
+export const APP_STORE_NAME = 'PhotoAgent: AI Photo Assistant';
+export const APP_STORE_DEVELOPER = 'DONG PEI';
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6838622854';
 
 /**
