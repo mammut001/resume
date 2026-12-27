@@ -7,17 +7,85 @@ import ThemeToggle from '@/components/photoagent/ThemeToggle';
 import SearchExamples from '@/components/photoagent/SearchExamples';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
 import { guidePath } from '@/components/photoagent/guides';
-import { ICON_SRC, OG_IMAGE, pageUrl } from '@/components/photoagent/site';
+import {
+  ICON_SRC,
+  OG_IMAGE,
+  pageUrl,
+  LANGUAGE_NAMES,
+  HREFLANG,
+  isLocale,
+} from '@/components/photoagent/site';
+
+import { comparisonLocales, hasComparison, comparisonPath } from '@/components/photoagent/comparison';
 
 type Props = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ lang: 'en' }, { lang: 'zh' }];
+  return comparisonLocales.map((lang) => ({ lang }));
 }
 
 const copy = {
+  pt: {
+    title: 'Como encontrar fotos no iPhone por data e local sem enviar as imagens para a nuvem?',
+    description:
+      'No PhotoAgent, a busca por Tóquio encontrou 4 fotos. Ao incluir março de 2016, sobraram 3. Veja as buscas originais em inglês e chinês e repita o teste com as mesmas imagens.',
+    method: 'Como fizemos o teste',
+    notes: [
+      'Em 25 de dezembro de 2026, testamos as fotos de viagem na versão de desenvolvimento 1.1.1 do PhotoAgent em um simulador de iPhone 18 Pro com iOS 27.0. O teste de capturas de tela foi feito antes, em um simulador de iPhone 17 Pro com iOS 26.5. Esta página mostra resultados salvos e não acessa sua biblioteca.',
+      'Das 8 fotos do Wikimedia Commons (CC0), 7 são de março e abril de 2016. A foto das cerejeiras no Parque Ueno, em Tóquio, é de abril de 2014. Por isso, ela sai da lista quando você inclui o mês e o ano da viagem.',
+      'Mantivemos as datas originais e adicionamos as coordenadas indicadas no Wikimedia Commons. Reduzimos as imagens e recortamos uma delas. A busca combina datas e coordenadas. Uma foto sem localização pode ficar de fora, mesmo que mostre um ponto turístico conhecido.',
+      'O segundo pacote contém 7 PNGs marcados como capturas de tela e 3 JPEGs gerados para o teste. Seis capturas são de 2024 e uma é de setembro de 2026. O filtro de 365 dias depende da data da busca.',
+    ],
+    try: 'Repita a busca no seu iPhone',
+    steps:
+      'Descompacte um pacote por vez. Salve as imagens no app Fotos, dê acesso só a elas e aguarde a indexação. Confira se a data, a localização e a identificação das capturas foram preservadas. Não é preciso apagar nada.',
+    simulator:
+      'No Mac, inicie apenas um simulador. No Terminal, abra a pasta extraída e execute o comando correspondente.',
+    credits:
+      'Fotos de DimiTalen e Yiannis Theologos Michellis via Wikimedia Commons (CC0). Os links estão no arquivo CREDITS.txt do ZIP.',
+    travel: 'Viagem ao Japão · 8 fotos reais',
+    screens: 'Capturas de tela · 10 arquivos',
+    more: 'Comparar apps para organizar fotos no iPhone',
+    label: 'Teste de busca de fotos',
+    download: 'Baixar amostras',
+    instructions: 'Instruções para o simulador',
+    privacy:
+      'O PhotoAgent analisa as fotos no iPhone sem enviá-las à nuvem. Ao consultar nomes de locais, o app pode enviar uma localização aproximada ao Mapas da Apple. Você pode desativar essa consulta nos ajustes. Se o original estiver só no iCloud, pode ser necessário baixá-lo.',
+  },
+  es: {
+    title: '¿Cómo buscar fotos en el iPhone por fecha y lugar sin subirlas a la nube?',
+    description:
+      'Al buscar Tokio en PhotoAgent aparecieron 4 fotos. Al añadir marzo de 2016 quedaron 3. Consulta las búsquedas originales en inglés y chino y repite la prueba con las mismas imágenes.',
+    method: 'Cómo hicimos la prueba',
+    notes: [
+      'El 25 de diciembre de 2026 probamos las fotos de viaje con la versión de desarrollo 1.1.1 de PhotoAgent en un simulador de iPhone 18 Pro con iOS 27.0. Antes habíamos probado las capturas en un simulador de iPhone 17 Pro con iOS 26.5. Esta página muestra resultados guardados y no accede a tu fototeca.',
+      'De las 8 fotos de Wikimedia Commons (CC0), 7 son de marzo y abril de 2016. La foto de los cerezos del parque de Ueno en Tokio es de abril de 2014. Por eso desaparece al añadir el mes y el año del viaje.',
+      'Conservamos las fechas originales y añadimos las coordenadas de cada ficha de Wikimedia Commons. Redujimos las imágenes y recortamos una. La búsqueda combina fechas y coordenadas. Una foto sin ubicación puede quedar fuera aunque se vea un monumento conocido.',
+      'El segundo paquete contiene 7 PNG marcados como capturas de pantalla y 3 JPEG generados para la prueba. Seis capturas son de 2024 y una es de septiembre de 2026. El filtro de 365 días depende de la fecha de búsqueda.',
+    ],
+    try: 'Repite la búsqueda en tu iPhone',
+    steps:
+      'Descomprime un paquete cada vez. Guarda las imágenes en Fotos, permite el acceso solo a esas imágenes y espera a que termine la indexación. Comprueba que se conservaron las fechas, las ubicaciones y las marcas de captura de pantalla. No hace falta borrar nada.',
+    simulator:
+      'En el Mac, inicia un solo simulador. Abre la carpeta descomprimida en Terminal y ejecuta el comando correspondiente.',
+    credits:
+      'Fotos de DimiTalen y Yiannis Theologos Michellis en Wikimedia Commons (CC0). Los enlaces están en el archivo CREDITS.txt del ZIP.',
+    travel: 'Viaje a Japón · 8 fotos reales',
+    screens: 'Capturas de pantalla · 10 archivos',
+    more: 'Comparar apps para organizar fotos en el iPhone',
+    label: 'Prueba de búsqueda de fotos',
+    download: 'Descargar muestras',
+    instructions: 'Instrucciones para el simulador',
+    privacy:
+      'PhotoAgent analiza las fotos en el iPhone sin subirlas a la nube. Al consultar nombres de lugares, puede enviar una ubicación aproximada a Mapas de Apple. Puedes desactivar esa consulta en los ajustes. Si el original solo está en iCloud, quizá tengas que descargarlo.',
+  },
   en: {
+    label: 'Photo search test',
+    download: 'Download samples',
+    instructions: 'Simulator instructions',
+    privacy:
+      'PhotoAgent analyzes photos on your iPhone without uploading them. Optional place name lookups may send an approximate location to Apple Maps. You can disable these lookups in Settings. Originals stored only in iCloud may need to download first.',
     title: 'Find iPhone photos by place and month',
     description:
       'Four of these real travel photos were taken in Tokyo. Add March 2016 and three remain. Compare the recorded PhotoAgent searches in English and Chinese, then try the same files.',
@@ -33,13 +101,19 @@ const copy = {
       'Unzip one set at a time. Save the originals to Photos, allow access and wait for indexing. Check that the dates, locations or screenshot flags survived import. Other photos in your library can change the counts. No deletion is needed.',
     simulator:
       'For a simulator test on Mac, open the extracted folder in Terminal and run the matching command with one test simulator booted.',
-    credits: 'Photos by DimiTalen and Yiannis Theologos Michellis, via Wikimedia Commons (CC0). Links to every original are in CREDITS.txt inside the ZIP.',
+    credits:
+      'Photos by DimiTalen and Yiannis Theologos Michellis, via Wikimedia Commons (CC0). Links to every original are in CREDITS.txt inside the ZIP.',
     travel: 'Japan travel · 8 real photos',
     screens: 'Screenshot cleanup · 10 files',
     guide: 'How to review old screenshots',
     more: 'All photo guides',
   },
   zh: {
+    label: '相册搜索实测',
+    download: '下载测试图片',
+    instructions: '模拟器导入方法',
+    privacy:
+      'PhotoAgent 在 iPhone 上分析照片，不上传照片。查询地名时可能会向 Apple 地图发送大致位置，可在设置中关闭这项查询。仅存于 iCloud 的原图可能需要先下载。',
     title: '试试按地点和月份找 iPhone 照片',
     description:
       '用真实旅行照片测试：搜东京找到 4 张，限定到 2016 年 3 月后剩下 3 张。切换中英文请求，对照 PhotoAgent 当时的结果，也可以下载同一套图片自己试。',
@@ -54,7 +128,8 @@ const copy = {
     steps:
       '每次解压一套样本，把原图存到系统“照片”，授权后等待索引完成。检查导入后是否保留了日期、位置或截图标记。相册中已有的照片也可能符合条件，全程无需删除。',
     simulator: '使用 Mac 测试时，在终端进入解压后的图片目录，只启动一台测试模拟器，再运行对应命令。',
-    credits: '照片作者：DimiTalen、Yiannis Theologos Michellis，来自 Wikimedia Commons（CC0）。每张原图的链接见 ZIP 内的 CREDITS.txt。',
+    credits:
+      '照片作者：DimiTalen、Yiannis Theologos Michellis，来自 Wikimedia Commons（CC0）。每张原图的链接见 ZIP 内的 CREDITS.txt。',
     travel: '日本旅行 · 8 张真实照片',
     screens: '截图整理 · 10 张图片',
     guide: '怎样检查一年前的截图',
@@ -64,7 +139,7 @@ const copy = {
 
 async function language({ params }: Props) {
   const { lang } = await params;
-  if (lang !== 'en' && lang !== 'zh') notFound();
+  if (!isLocale(lang) || !hasComparison(lang)) notFound();
   return lang;
 }
 
@@ -79,8 +154,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     alternates: {
       canonical: url,
       languages: {
-        en: pageUrl('en', '/demo'),
-        'zh-CN': pageUrl('zh', '/demo'),
+        ...Object.fromEntries(comparisonLocales.map((l) => [HREFLANG[l], pageUrl(l, '/demo')])),
         'x-default': pageUrl('en', '/demo'),
       },
     },
@@ -90,7 +164,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Demo(props: Props) {
   const lang = await language(props);
-  const zh = lang === 'zh';
+  const guidesAvailable = lang === 'zh' || lang === 'en';
   const t = copy[lang];
   const dict = await getDictionary(lang);
   return (
@@ -101,41 +175,50 @@ export default async function Demo(props: Props) {
             <Image src={ICON_SRC} width={40} height={40} alt="" className="rounded-xl" />
             PhotoAgent
           </a>
-          <a className="ml-auto text-sm underline" href={pageUrl(zh ? 'en' : 'zh', '/demo')}>
-            {zh ? 'English' : '简体中文'}
-          </a>
-          <ThemeToggle label={zh ? '切换深浅主题' : 'Switch light or dark mode'} />
+          <nav aria-label={dict.footer.language} className="ml-auto flex flex-wrap justify-end gap-2 text-sm">
+            {comparisonLocales
+              .filter((l) => l !== lang)
+              .map((l) => (
+                <a key={l} lang={HREFLANG[l]} className="underline" href={pageUrl(l, '/demo')}>
+                  {LANGUAGE_NAMES[l]}
+                </a>
+              ))}
+          </nav>
+          <ThemeToggle label={dict.navbar.theme} />
         </header>
         <main>
           <div className="py-10">
-            <p className="pa-kicker">PhotoAgent · {zh ? '相册搜索实测' : 'Photo search test'}</p>
+            <p className="pa-kicker">PhotoAgent · {t.label}</p>
             <h1 className="pa-h1 mt-4 max-w-3xl">{t.title}</h1>
             <p className="pa-lead mt-5">{t.description}</p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <AppStoreButton dict={dict.appStore} placement="demo" />
               <a className="font-semibold underline" href="#samples">
-                {zh ? '下载测试图片' : 'Download samples'} ↓
+                {t.download} ↓
               </a>
             </div>
           </div>
           <div id="requests" className="scroll-mt-5 border-y border-(--pa-card-border) py-8">
-            <SearchExamples zh={zh} />
+            <SearchExamples lang={lang} travel={t.travel} screens={t.screens} />
           </div>
           <section className="max-w-3xl space-y-4 pt-10 leading-relaxed">
             <h2 className="pa-h2">{t.method}</h2>
             {t.notes.map((note) => (
               <p key={note}>{note}</p>
             ))}
-            <a
-              className="inline-block underline"
-              href={guidePath('delete-old-screenshots', lang) + '#sample'}
-            >
-              {t.guide} →
-            </a>
+            {guidesAvailable && 'guide' in t && (
+              <a
+                className="inline-block underline"
+                href={guidePath('delete-old-screenshots', lang) + '#sample'}
+              >
+                {t.guide} →
+              </a>
+            )}
           </section>
           <section id="samples" className="mt-10 max-w-3xl scroll-mt-5 space-y-4 leading-relaxed">
             <h2 className="pa-h2">{t.try}</h2>
             <p>{t.steps}</p>
+            <p>{t.privacy}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <a className="pa-clay p-5 font-semibold underline" href="/photoagent/demo/japan.zip" download>
                 {t.travel} ↓ ZIP
@@ -150,16 +233,17 @@ export default async function Demo(props: Props) {
             </div>
             <p className="text-sm text-(--pa-secondary)">{t.credits}</p>
             <details>
-              <summary className="cursor-pointer font-semibold">
-                {zh ? '模拟器导入方法' : 'Simulator instructions'}
-              </summary>
+              <summary className="cursor-pointer font-semibold">{t.instructions}</summary>
               <p className="mt-3">{t.simulator}</p>
               <p className="mt-3">{t.travel}</p>
               <code className="break-words text-sm">xcrun simctl addmedia booted *.jpg</code>
               <p className="mt-3">{t.screens}</p>
               <code className="break-words text-sm">xcrun simctl addmedia booted *.png *.jpg</code>
             </details>
-            <a className="inline-block underline" href={pageUrl(lang, '#guides')}>
+            <a
+              className="inline-block underline"
+              href={guidesAvailable ? pageUrl(lang, '#guides') : comparisonPath(lang)}
+            >
               {t.more} →
             </a>
           </section>
