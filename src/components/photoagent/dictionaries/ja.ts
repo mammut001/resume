@@ -2,10 +2,10 @@ import type { Dictionary } from './en';
 
 export const ja: Dictionary = {
     metadata: {
-        title: 'PhotoAgent — ひと言で写真が見つかる',
+        title: 'PhotoAgent | iPhone の写真整理・検索アプリ、重複写真も見つかる',
         description:
             '探したい写真を入力するか話すだけで、PhotoAgent が iPhone の写真ライブラリから見つけます。スクリーンショット、重複写真、大きなビデオも整理。分析は iPhone の中だけで行い、アップロードしません。',
-        ogTitle: 'PhotoAgent — ひと言で写真が見つかる',
+        ogTitle: 'PhotoAgent | iPhone の写真整理・検索アプリ、重複写真も見つかる',
         ogDescription: '探したいものを伝えて、結果を確認し、選んだ写真だけを削除。分析はすべて iPhone の中で行います。',
     },
     navbar: {

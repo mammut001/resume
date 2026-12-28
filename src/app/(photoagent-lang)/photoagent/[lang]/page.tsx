@@ -1,5 +1,7 @@
 import { photoAgentApplication } from '@/components/photoagent/application';
 import { comparison, comparisonPath, hasComparison } from '@/components/photoagent/comparison';
+import Faq from '@/components/photoagent/Faq';
+import { faqJsonLd, homeFaq } from '@/components/photoagent/questions';
 import TravelProof from '@/components/photoagent/TravelProof';
 import GuideLinks from '@/components/photoagent/GuideLinks';
 import Discovery from '@/components/photoagent/Discovery';
@@ -90,9 +92,19 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
     description: dict.metadata.description,
   };
 
+  const faq = homeFaq[lang];
+
   return (
     <div className="pa-root relative min-h-screen" lang={HREFLANG[lang]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      {faq && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({ '@context': 'https://schema.org', ...faqJsonLd(faq.items) }).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <a href="#top" className="pa-skip-link">
         {dict.navbar.skip}
       </a>
@@ -117,6 +129,7 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
           <ProductGallery dict={dict.gallery} screenshotLocale={screenshotLocale} />
           {(lang === 'en' || lang === 'zh') && <GuideLinks lang={lang} />}
           <ProSection dict={dict.pro} lang={lang} />
+          {faq && <Faq title={faq.title} items={faq.items} />}
           <DownloadCTA dict={dict.download} appStore={dict.appStore} />
         </div>
         {(lang === 'en' || lang === 'zh') && (

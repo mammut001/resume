@@ -325,7 +325,7 @@ export const en: Dictionary = {
             similar: { title: 'More like this', body: 'Open any photo and find the ones that look alike.' },
             languages: {
                 title: 'Ask in 11 languages',
-                body: 'English, Chinese (Simplified and Traditional), Japanese, Korean, French, Spanish, German, Italian and Portuguese.',
+                body: 'English, Chinese (Simplified and Traditional), Japanese, Korean, French, Spanish, German, Italian, Portuguese and Hindi.',
             },
             siri: { title: 'Siri & Shortcuts', body: '“Ask PhotoAgent”, or run a cleanup from Shortcuts. Nothing is deleted without review.' },
         },
