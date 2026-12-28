@@ -2,10 +2,10 @@ import type { Dictionary } from './en';
 
 export const ko: Dictionary = {
     metadata: {
-        title: 'PhotoAgent — 한 문장으로 사진 찾기',
+        title: 'PhotoAgent | iPhone 사진 정리 앱, 사진 검색과 중복 사진 찾기',
         description:
             '찾는 사진을 입력하거나 말하면 PhotoAgent가 iPhone 사진 보관함에서 찾아 줍니다. 스크린샷, 중복 사진, 큰 비디오도 정리하세요. 분석은 iPhone에서만 하고 업로드하지 않습니다.',
-        ogTitle: 'PhotoAgent — 한 문장으로 사진 찾기',
+        ogTitle: 'PhotoAgent | iPhone 사진 정리 앱, 사진 검색과 중복 사진 찾기',
         ogDescription: '찾을 것을 말하고, 결과를 확인하고, 고른 사진만 삭제하세요. 모든 분석은 iPhone에서 이루어집니다.',
     },
     navbar: {

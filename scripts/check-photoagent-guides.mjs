@@ -280,3 +280,39 @@ for (const code of Object.keys(prices)) {
   assert(/[0-9]/.test(local.yearly) && local.yearly !== local.lifetime, code);
 }
 console.log("OK prices for", Object.keys(prices).length, "countries");
+
+// The similar photo finder, the home page questions and llms.txt.
+const jsonLd = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const escaped = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+function checkFaq(html, faq) {
+  assert(faq.mainEntity.length >= 9);
+  for (const { name, acceptedAnswer } of faq.mainEntity) {
+    // Structured answers must be the ones a reader sees.
+    assert(visibleHtml(html).includes(escaped(name)), name);
+    assert(visibleHtml(html).includes(escaped(acceptedAnswer.text)), acceptedAnswer.text);
+  }
+}
+const llms = await read("/llms.txt");
+for (const lang of ["en", "zh"]) {
+  const path = "/photoagent/" + lang + "/similar-photo-finder";
+  const html = await read(path);
+  const [tool, faq] = jsonLd(html)[0]["@graph"];
+  assert.equal(tool["@type"], "WebApplication");
+  assert.equal(tool.offers.price, 0);
+  checkFaq(html, faq);
+  assert(html.includes('rel="canonical" href="' + site + path + '"'));
+  assert(sitemap.includes("<loc>" + site + path + "</loc>"));
+  assert(llms.includes(site + path));
+  const home = await read("/photoagent/" + lang);
+  assert(home.includes('href="' + path + '"'));
+  const [app, homeFaq] = jsonLd(home);
+  assert.deepEqual(app.offers.map((o) => o.price), [0, prices.US[1], prices.US[2]]);
+  checkFaq(home, homeFaq);
+  console.log("OK", path);
+}
+await read("/photoagent/fr/similar-photo-finder", 404);
+for (const [, url] of llms.matchAll(/\]\((https:\/\/cv\.paytonpei\.top[^)]*)\)/g)) {
+  await read(new URL(url).pathname);
+}
+console.log("OK llms.txt links");

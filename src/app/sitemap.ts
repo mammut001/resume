@@ -9,6 +9,7 @@ import {
   comparisonPath,
   hasComparison,
 } from "@/components/photoagent/comparison";
+import { finderDate, finderLocales, finderPath } from "@/components/photoagent/finder";
 import { pressLocales, pressPath } from "@/components/photoagent/press";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
@@ -58,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       dates.push(comparisonDate);
     if (!subpath && hasComparison(lang)) dates.push("2026-12-27");
     if (!subpath && (lang === "en" || lang === "zh")) {
-      dates.push(...guides.map((g) => guideDates(g.slug, lang).modified));
+      dates.push(finderDate, ...guides.map((g) => guideDates(g.slug, lang).modified));
     }
     return dates.sort().at(-1)!;
   }
@@ -197,6 +198,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...photoAgentEntries,
     ...guideEntries,
+    ...finderLocales.map((lang) => ({
+      url: baseUrl + finderPath(lang),
+      lastModified: new Date(finderDate),
+      alternates: {
+        languages: Object.fromEntries(
+          finderLocales.map((l) => [HREFLANG[l], baseUrl + finderPath(l)]),
+        ),
+      },
+    })),
     ...pressLocales.map((lang) => ({
       url: baseUrl + pressPath(lang),
       lastModified: new Date("2026-12-26"),

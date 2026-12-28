@@ -2,10 +2,10 @@ import type { Dictionary } from './en';
 
 export const fr: Dictionary = {
     metadata: {
-        title: 'PhotoAgent — Retrouvez n’importe quelle photo en une phrase',
+        title: 'PhotoAgent | Trier ses photos et trouver les doublons sur iPhone',
         description:
             'Écrivez ou dites ce que vous cherchez, et PhotoAgent le retrouve dans la photothèque de votre iPhone. Faites le tri dans les captures, les doublons et les grosses vidéos. Analysé sur votre iPhone, jamais envoyé.',
-        ogTitle: 'PhotoAgent — Retrouvez n’importe quelle photo en une phrase',
+        ogTitle: 'PhotoAgent | Trier ses photos et trouver les doublons sur iPhone',
         ogDescription: 'Dites quoi chercher, vérifiez les résultats, supprimez seulement ce que vous choisissez. Tout est analysé sur votre iPhone.',
     },
     navbar: {

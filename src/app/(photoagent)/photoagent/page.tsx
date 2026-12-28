@@ -2,6 +2,7 @@ import { photoAgentApplication } from '@/components/photoagent/application';
 import type { Metadata } from 'next';
 import { en } from '@/components/photoagent/dictionaries/en';
 import { guides, guidePath } from '@/components/photoagent/guides';
+import { finder, finderPath } from '@/components/photoagent/finder';
 import {
   APP_STORE_NAME,
   APP_STORE_DEVELOPER,
@@ -82,6 +83,11 @@ export default function PhotoAgentRoot() {
           </a>
         ))}
       </nav>
+      <p>
+        <a className="underline" href={finderPath('en')}>
+          {finder.en.link}
+        </a>
+      </p>
       <h2 className="text-xl font-semibold">PhotoAgent guides</h2>
       <ul className="space-y-3">
         {guides.map((g) => (

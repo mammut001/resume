@@ -1,3 +1,4 @@
+import { finder, finderPath } from './finder';
 import { guides, guidePath, chineseGuides, type GuideLanguage } from './guides';
 
 export default function GuideLinks({ current, lang }: { current?: string; lang: GuideLanguage }) {
@@ -30,6 +31,18 @@ export default function GuideLinks({ current, lang }: { current?: string; lang: 
         </span>
         <span aria-hidden="true">→</span>
       </a>
+      {current !== 'similar-photo-finder' && (
+        <a
+          href={finderPath(lang)}
+          className="pa-clay mt-4 flex items-center justify-between gap-4 p-5 text-(--pa-title) hover:underline"
+        >
+          <span>
+            <strong>{finder[lang].link}</strong>
+            <span className="mt-1 block text-sm text-(--pa-secondary)">{finder[lang].linkNote}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
       <ul className="mt-6 divide-y divide-(--pa-card-border)">
         {guides
           .filter((g) => g.slug !== current)
