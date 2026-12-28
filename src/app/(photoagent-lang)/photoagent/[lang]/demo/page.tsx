@@ -16,13 +16,14 @@ import {
   isLocale,
 } from '@/components/photoagent/site';
 
-import { comparisonLocales, hasComparison, comparisonPath } from '@/components/photoagent/comparison';
+import { demoLocales, hasDemo } from '@/components/photoagent/examples';
+import { comparisonPath } from '@/components/photoagent/comparison';
 
 type Props = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return comparisonLocales.map((lang) => ({ lang }));
+  return demoLocales.map((lang) => ({ lang }));
 }
 
 const copy = {
@@ -139,7 +140,7 @@ const copy = {
 
 async function language({ params }: Props) {
   const { lang } = await params;
-  if (!isLocale(lang) || !hasComparison(lang)) notFound();
+  if (!isLocale(lang) || !hasDemo(lang)) notFound();
   return lang;
 }
 
@@ -154,7 +155,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     alternates: {
       canonical: url,
       languages: {
-        ...Object.fromEntries(comparisonLocales.map((l) => [HREFLANG[l], pageUrl(l, '/demo')])),
+        ...Object.fromEntries(demoLocales.map((l) => [HREFLANG[l], pageUrl(l, '/demo')])),
         'x-default': pageUrl('en', '/demo'),
       },
     },
@@ -176,7 +177,7 @@ export default async function Demo(props: Props) {
             PhotoAgent
           </a>
           <nav aria-label={dict.footer.language} className="ml-auto flex flex-wrap justify-end gap-2 text-sm">
-            {comparisonLocales
+            {demoLocales
               .filter((l) => l !== lang)
               .map((l) => (
                 <a key={l} lang={HREFLANG[l]} className="underline" href={pageUrl(l, '/demo')}>

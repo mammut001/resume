@@ -1,3 +1,10 @@
+import type { Locale } from './site';
+
+/** Languages with a page of recorded searches. */
+export const demoLocales = ['en', 'zh', 'pt', 'es'] as const;
+export type DemoLocale = (typeof demoLocales)[number];
+export const hasDemo = (lang: Locale): lang is DemoLocale => demoLocales.some((l) => l === lang);
+
 // Captured separately on 2026-12-25. Each row links to that request's actual results.
 export const examples = [
   { group: 'travel', lang: 'en', text: 'Photos in Tokyo', count: 4, image: '/photoagent/demo/travel-0.webp' },

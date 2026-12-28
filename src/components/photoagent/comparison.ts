@@ -1,11 +1,7 @@
 import { pageUrl, type Locale } from './site';
 
-export const comparisonLocales = ['en', 'zh', 'pt', 'es'] as const;
-export type ComparisonLocale = (typeof comparisonLocales)[number];
-export const hasComparison = (lang: Locale): lang is ComparisonLocale =>
-  comparisonLocales.some((l) => l === lang);
-export const comparisonPath = (lang: ComparisonLocale) => pageUrl(lang, '/compare');
-/** When the page last changed. Prices and requirements were last checked on 2026-12-26. */
+export const comparisonPath = (lang: Locale) => pageUrl(lang, '/compare');
+/** When the page last changed. Prices and requirements were last checked on 2026-12-26, Apple's guides on 2026-12-28. */
 export const comparisonDate = '2026-12-28';
 
 export const comparison = {
@@ -113,6 +109,84 @@ export const comparison = {
     label: 'Guía oficial',
     more: 'Ver el ejemplo de Tokio',
   },
+  ja: {
+    title: 'Apple の「写真」、HashPhotos、PhotoAgent：iPhone ではどれを使う？',
+    intro:
+      'やりたいことから選びましょう。重複項目の結合は Apple の「写真」、自動で更新されるアルバムは HashPhotos、ひと言で写真を集めて確認するなら PhotoAgent です。',
+    tasks: [
+      [
+        '同じ写真のコピーを結合する',
+        'Apple の「写真」で「コレクション」を開き、「ユーティリティ」の「重複項目」をタップします。内容を確かめてから結合してください。重複がないときは表示されません。',
+      ],
+      [
+        'アルバムを自動で更新する',
+        'HashPhotos では、検索条件をスマートアルバムとして保存できます。条件に合う新しい写真は自動で加わります。このアルバムは HashPhotos の中で見ます。',
+      ],
+      [
+        '古いスクリーンショットを確認して消す',
+        'PhotoAgent で「1年以上前のスクリーンショット」と頼みます。日付を確かめ、レシートなどを選択から外し、削除するものだけを確定します。',
+      ],
+    ],
+    proof: '同じ 8 枚の写真で試す',
+    result:
+      '英語で記録した検索では、「東京」で 4 枚見つかりました。「2016年3月」を加えると、2014年4月に撮った桜の写真が外れ、3 枚になりました。',
+    sample: '旅行写真をダウンロード（ZIP）',
+    note: 'PhotoAgent チーム · 各製品のガイドは 2026年12月26日と28日に確認しました。サンプルは PhotoAgent の結果だけを示しています。',
+    label: '公式ガイド',
+    more: '検索の記録を見る（英語）',
+  },
+  ko: {
+    title: 'Apple 사진 앱, HashPhotos, PhotoAgent: iPhone에서 무엇을 쓸까요?',
+    intro:
+      '하려는 일에 따라 고르세요. 중복 사진 병합은 Apple 사진 앱, 자동으로 업데이트되는 앨범은 HashPhotos, 한 문장으로 사진을 모아 확인하려면 PhotoAgent가 맞습니다.',
+    tasks: [
+      [
+        '같은 사진의 사본 병합하기',
+        'Apple 사진 앱에서 ‘모음’을 열고 ‘기타’의 ‘중복된 항목’을 탭하세요. 내용을 확인한 뒤 병합합니다. 중복이 없으면 이 항목이 보이지 않습니다.',
+      ],
+      [
+        '앨범을 자동으로 업데이트하기',
+        'HashPhotos에서는 검색 조건을 스마트 앨범으로 저장할 수 있습니다. 조건에 맞는 새 사진이 자동으로 나타납니다. 이 앨범은 HashPhotos 안에서 봅니다.',
+      ],
+      [
+        '오래된 스크린샷을 확인하고 지우기',
+        'PhotoAgent에 “1년 넘은 스크린샷”이라고 요청하세요. 날짜를 확인하고 영수증은 선택에서 뺀 다음, 지울 것만 확정합니다.',
+      ],
+    ],
+    proof: '같은 사진 8장으로 해 보기',
+    result:
+      '영어로 기록한 검색에서 ‘도쿄’는 사진 4장을 찾았습니다. ‘2016년 3월’을 더하자 2014년 4월에 찍은 벚꽃 사진이 빠지고 3장이 남았습니다.',
+    sample: '여행 사진 다운로드(ZIP)',
+    note: 'PhotoAgent 팀 · 각 제품 안내는 2026년 12월 26일과 28일에 확인했습니다. 샘플은 PhotoAgent 결과만 보여 줍니다.',
+    label: '공식 안내',
+    more: '기록된 검색 보기(영어)',
+  },
+  fr: {
+    title: 'Photos d’Apple, HashPhotos ou PhotoAgent sur iPhone ?',
+    intro:
+      'Partez de ce que vous voulez faire. Photos d’Apple fusionne les doublons, HashPhotos garde un album à jour, et PhotoAgent rassemble des photos à partir d’une phrase pour que vous les vérifiiez.',
+    tasks: [
+      [
+        'Fusionner deux copies',
+        'Dans Photos d’Apple, touchez Collections, puis Autres et Doublons. Vérifiez les copies avant de les fusionner. La collection n’apparaît que si Photos a trouvé des doublons.',
+      ],
+      [
+        'Garder un album à jour',
+        'Dans HashPhotos, enregistrez un filtre de recherche comme album intelligent. Les nouvelles photos qui correspondent s’y ajoutent toutes seules. L’album se consulte dans HashPhotos.',
+      ],
+      [
+        'Vérifier un lot avant de supprimer',
+        'Dans PhotoAgent, demandez « captures d’écran de plus d’un an ». Vérifiez les dates, retirez les reçus de la sélection et ne confirmez que ce que vous voulez supprimer.',
+      ],
+    ],
+    proof: 'Essayez avec les mêmes huit photos',
+    result:
+      'Dans la recherche enregistrée en anglais, Tokyo donnait quatre photos. En ajoutant mars 2016, la photo des cerisiers prise en avril 2014 a disparu, et trois sont restées.',
+    sample: 'Télécharger les photos de voyage (ZIP)',
+    note: 'Équipe PhotoAgent · Guides consultés les 26 et 28 décembre 2026. L’exemple ne montre que PhotoAgent.',
+    label: 'Guide officiel',
+    more: 'Voir les recherches enregistrées (en anglais)',
+  },
 } as const;
 
 /** App Store pages the pricing section is based on. Prices are the US listing on 2026-12-26. */
@@ -131,7 +205,7 @@ type CleanerCopy = {
   note: string;
 };
 
-export const cleaners: Record<ComparisonLocale, CleanerCopy> = {
+export const cleaners: Record<Locale, CleanerCopy> = {
   en: {
     title: 'Cleanup, CleanMyPhone, Swipewipe or PhotoAgent: how do you pay?',
     intro:
@@ -183,5 +257,44 @@ export const cleaners: Record<ComparisonLocale, CleanerCopy> = {
       { id: 'swipewipe', name: 'Swipewipe', pick: 'Te gusta repasar la fototeca mes a mes, deslizando foto por foto.', pay: 'Semanal (3,99 a 9,99 USD) o anual (29,99 USD). Tiene anuncios.', ios: 'iOS 18' },
     ],
     note: 'Escrito por el equipo de PhotoAgent. Los planes y precios son los de las páginas del App Store de EE. UU. el 26 de diciembre de 2026. Cambian y varían según el país; compruébalos en el App Store antes de comprar.',
+  },
+  ja: {
+    title: 'Cleanup、CleanMyPhone、Swipewipe、PhotoAgent の料金の違い',
+    intro:
+      'PhotoAgent に週単位のサブスクリプションはありません。Pro は 1 週間の無料トライアル付きの年額プランか、買い切りです。ほかの 3 つは写真以外にも対応していたり、使い方が違ったりするので、やりたいことで選んでください。',
+    columns: ['App', 'こんな人に', '有料プラン', '必要な OS'],
+    rows: [
+      { id: 'photoagent', name: 'PhotoAgent', pick: '写真をひと言で探し、確認してから削除したい。', pay: '年額（$14.99）または買い切り（$29.99）。週額プランなし。', ios: 'iOS 26' },
+      { id: 'cleanup', name: 'Cleanup', pick: '連絡先やメールの整理、ビデオの圧縮もしたい。', pay: '週額（$5.95〜$11.99）または買い切り。', ios: 'iOS 15' },
+      { id: 'cleanmyphone', name: 'CleanMyPhone', pick: 'ぶれた写真、重複、似た連絡先をまとめて調べたい。', pay: '月額（$7.99）または年額（$36.99）。', ios: 'iOS 17' },
+      { id: 'swipewipe', name: 'Swipewipe', pick: '月ごとに 1 枚ずつスワイプして見直したい。', pay: '週額（$3.99〜$9.99）または年額（$29.99）。広告あり。', ios: 'iOS 18' },
+    ],
+    note: 'PhotoAgent チームが作成しました。プランと価格は 2026年12月26日時点の米国 App Store のものです。変更されることがあり、国によっても違うため、購入前に App Store でご確認ください。',
+  },
+  ko: {
+    title: 'Cleanup, CleanMyPhone, Swipewipe, PhotoAgent는 요금이 어떻게 다를까요?',
+    intro:
+      'PhotoAgent에는 주간 구독이 없습니다. Pro는 1주 무료 체험이 있는 연간 플랜이거나 한 번 구매입니다. 나머지 세 앱은 사진 말고 다른 기능도 있거나 쓰는 방식이 다르니, 하려는 일에 맞춰 고르세요.',
+    columns: ['앱', '이런 분께', '유료 플랜', '필요 사양'],
+    rows: [
+      { id: 'photoagent', name: 'PhotoAgent', pick: '한 문장으로 사진을 찾고, 확인한 뒤 지우고 싶을 때.', pay: '연간($14.99) 또는 한 번 구매($29.99). 주간 플랜 없음.', ios: 'iOS 26' },
+      { id: 'cleanup', name: 'Cleanup', pick: '연락처와 메일도 정리하거나 비디오를 압축하고 싶을 때.', pay: '주간($5.95~$11.99) 또는 평생 이용.', ios: 'iOS 15' },
+      { id: 'cleanmyphone', name: 'CleanMyPhone', pick: '흐린 사진, 중복, 비슷한 연락처를 찾고 싶을 때.', pay: '월간($7.99) 또는 연간($36.99).', ios: 'iOS 17' },
+      { id: 'swipewipe', name: 'Swipewipe', pick: '월별로 한 장씩 넘기며 보고 싶을 때.', pay: '주간($3.99~$9.99) 또는 연간($29.99). 광고 있음.', ios: 'iOS 18' },
+    ],
+    note: 'PhotoAgent 팀이 작성했습니다. 플랜과 가격은 2026년 12월 26일 미국 App Store 기준입니다. 바뀔 수 있고 국가마다 다르니 구매 전에 App Store에서 확인하세요.',
+  },
+  fr: {
+    title: 'Cleanup, CleanMyPhone, Swipewipe ou PhotoAgent : comment paie-t-on ?',
+    intro:
+      'PhotoAgent n’a pas d’abonnement à la semaine. Pro est un abonnement annuel avec 1 semaine d’essai gratuit, ou un achat unique. Les trois autres font plus que les photos ou fonctionnent autrement : choisissez selon la tâche.',
+    columns: ['App', 'À choisir si', 'Formules payantes', 'Nécessite'],
+    rows: [
+      { id: 'photoagent', name: 'PhotoAgent', pick: 'Vous voulez décrire les photos en une phrase, les vérifier, puis supprimer.', pay: 'À l’année (14,99 $) ou achat unique (29,99 $). Pas de formule à la semaine.', ios: 'iOS 26' },
+      { id: 'cleanup', name: 'Cleanup', pick: 'Vous voulez aussi trier contacts et e-mails, ou compresser des vidéos.', pay: 'À la semaine (5,95 $ à 11,99 $) ou à vie.', ios: 'iOS 15' },
+      { id: 'cleanmyphone', name: 'CleanMyPhone', pick: 'Vous cherchez les photos floues, les doublons et les contacts similaires.', pay: 'Au mois (7,99 $) ou à l’année (36,99 $).', ios: 'iOS 17' },
+      { id: 'swipewipe', name: 'Swipewipe', pick: 'Vous aimez parcourir vos photos mois par mois, une par une.', pay: 'À la semaine (3,99 $ à 9,99 $) ou à l’année (29,99 $). Avec publicités.', ios: 'iOS 18' },
+    ],
+    note: 'Rédigé par l’équipe PhotoAgent. Formules et prix relevés sur l’App Store américain le 26 décembre 2026. Ils changent et varient selon le pays : vérifiez sur l’App Store avant d’acheter.',
   },
 };

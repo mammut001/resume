@@ -2,9 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { examples } from './examples';
-
-import type { ComparisonLocale } from './comparison';
+import { examples, type DemoLocale } from './examples';
 
 const labels = {
   en: {
@@ -42,7 +40,7 @@ export default function SearchExamples({
   travel,
   screens,
 }: {
-  lang: ComparisonLocale;
+  lang: DemoLocale;
   travel: string;
   screens: string;
 }) {
