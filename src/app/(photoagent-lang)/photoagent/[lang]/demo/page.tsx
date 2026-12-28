@@ -198,6 +198,26 @@ export default async function Demo(props: Props) {
               </a>
             </div>
           </div>
+          {lang === 'zh' && (
+            <section id="video" className="scroll-mt-5 space-y-4 pb-10">
+              <h2 className="pa-h2">1.3.0 功能演示</h2>
+              <p>
+                2 分 16 秒，英文界面和解说，带中文字幕。1.3.0 正在等待苹果审核，视频里标着“New in
+                1.3”的功能要等新版上架才能用。
+              </p>
+              <video
+                className="aspect-video w-full rounded-2xl"
+                src="/photoagent/video/walkthrough-1.3.0-zh.mp4"
+                poster="/photoagent/video/walkthrough-1.3.0-zh.webp"
+                width={1280}
+                height={720}
+                controls
+                playsInline
+                preload="none"
+                aria-label="PhotoAgent 1.3.0 功能演示"
+              />
+            </section>
+          )}
           <div id="requests" className="scroll-mt-5 border-y border-(--pa-card-border) py-8">
             <SearchExamples lang={lang} travel={t.travel} screens={t.screens} />
           </div>
