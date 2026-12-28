@@ -4,6 +4,8 @@ import Faq from '@/components/photoagent/Faq';
 import { faqJsonLd, homeFaq } from '@/components/photoagent/questions';
 import TravelProof from '@/components/photoagent/TravelProof';
 import GuideLinks from '@/components/photoagent/GuideLinks';
+import ToolLinks from '@/components/photoagent/ToolLinks';
+import { toolsTitle } from '@/components/photoagent/tools';
 import Discovery from '@/components/photoagent/Discovery';
 import '@/components/photoagent/photoagent.css';
 import type { Metadata, Viewport } from 'next';
@@ -127,7 +129,14 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
           <VoiceSection dict={dict.voice} initial={lang} />
           <FeatureGrid dict={dict.features} />
           <ProductGallery dict={dict.gallery} screenshotLocale={screenshotLocale} />
-          {(lang === 'en' || lang === 'zh') && <GuideLinks lang={lang} />}
+          {lang === 'en' || lang === 'zh' ? (
+            <GuideLinks lang={lang} />
+          ) : (
+            <section className="pa-section mx-auto max-w-5xl px-6">
+              <h2 className="pa-h2">{toolsTitle[lang]}</h2>
+              <ToolLinks lang={lang} />
+            </section>
+          )}
           <ProSection dict={dict.pro} lang={lang} />
           {faq && <Faq title={faq.title} items={faq.items} />}
           <DownloadCTA dict={dict.download} appStore={dict.appStore} />

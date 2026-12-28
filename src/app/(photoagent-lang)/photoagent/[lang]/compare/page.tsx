@@ -11,6 +11,9 @@ import {
 } from '@/components/photoagent/comparison';
 import { HREFLANG, LANGUAGE_NAMES, isLocale, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
+import { comparisonFaq } from '@/components/photoagent/comparison-questions';
+import Faq from '@/components/photoagent/Faq';
+import { faqJsonLd } from '@/components/photoagent/questions';
 import PriceLine from '@/components/photoagent/PriceLine';
 import { priceFor } from '@/components/photoagent/prices';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
@@ -47,6 +50,7 @@ export default async function ComparePage({ params }: Props) {
   const copy = comparison[lang];
   const pricing = cleaners[lang];
   const dict = await getDictionary(lang);
+  const faq = comparisonFaq[lang];
   const appleLocale = { en: 'en-us', zh: 'zh-cn', es: 'es-lamr', pt: 'pt-br' }[lang];
   const sources = [
     ['Apple Photos', 'https://support.apple.com/' + appleLocale + '/guide/iphone/iph1978d9c23/ios'],
@@ -55,6 +59,12 @@ export default async function ComparePage({ params }: Props) {
   ];
   return (
     <div className="pa-root min-h-screen px-5 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({ '@context': 'https://schema.org', ...faqJsonLd(faq.items) }).replace(/</g, '\\u003c'),
+        }}
+      />
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 py-7">
         <a className="text-xl font-bold" href={pageUrl(lang)}>
           ← PhotoAgent
@@ -144,6 +154,7 @@ export default async function ComparePage({ params }: Props) {
           </p>
           <AppStoreButton placement="compare" dict={dict.appStore} />
         </section>
+        <Faq title={faq.title} items={faq.items} className="max-w-5xl" />
       </main>
     </div>
   );
