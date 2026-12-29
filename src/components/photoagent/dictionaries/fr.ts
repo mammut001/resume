@@ -4,7 +4,7 @@ export const fr: Dictionary = {
     metadata: {
         title: 'PhotoAgent | Trier ses photos et trouver les doublons sur iPhone',
         description:
-            'Écrivez ou dites ce que vous cherchez, et PhotoAgent le retrouve dans la photothèque de votre iPhone. Faites le tri dans les captures, les doublons et les grosses vidéos. Analysé sur votre iPhone, jamais envoyé.',
+            'Retrouvez vos photos par date, lieu ou contenu, puis triez doublons et captures. Recherche et détection des doublons gratuites, analyse sur votre iPhone.',
         ogTitle: 'PhotoAgent | Trier ses photos et trouver les doublons sur iPhone',
         ogDescription: 'Dites quoi chercher, vérifiez les résultats, supprimez seulement ce que vous choisissez. Tout est analysé sur votre iPhone.',
     },
