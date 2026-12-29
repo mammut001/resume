@@ -17,6 +17,7 @@ import ToolLinks from '@/components/photoagent/ToolLinks';
 import { toolsTitle } from '@/components/photoagent/tools';
 import PriceLine from '@/components/photoagent/PriceLine';
 import { priceFor } from '@/components/photoagent/prices';
+import Breadcrumbs from '@/components/photoagent/Breadcrumbs';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -61,6 +62,7 @@ export default async function ComparePage({ params }: Props) {
           __html: JSON.stringify({ '@context': 'https://schema.org', ...faqJsonLd(faq.items) }).replace(/</g, '\\u003c'),
         }}
       />
+      <Breadcrumbs lang={lang} title={copy.title} path={pageUrl(lang, '/compare')} />
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 py-7">
         <a className="text-xl font-bold" href={pageUrl(lang)}>
           ← PhotoAgent

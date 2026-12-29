@@ -352,3 +352,14 @@ assert(!Buffer.from(cleaned).includes("Nara"));
 assert.equal(cleaned.length, heic.length);
 assert.deepEqual(readDetails(withoutLocation(heic, true)), { location: null, taken: null, camera: null });
 console.log("OK location remover, HEIC");
+
+// Every page below a language's home page says where it sits.
+const listed = (await read("/sitemap.xml")).matchAll(/<loc>https:\/\/cv\.paytonpei\.top(\/photoagent\/(?:en|zh|ja|ko|es|pt|fr)\/[^<]+)/g);
+const inner = [...listed].map((m) => m[1]);
+assert(inner.length > 40);
+await Promise.all(inner.map(async (path) => {
+  const crumbs = jsonLd(await read(path)).filter((data) => data["@type"] === "BreadcrumbList");
+  assert.equal(crumbs.length, 1, path);
+  assert.equal(crumbs[0].itemListElement[1].item, "https://cv.paytonpei.top" + path);
+}));
+console.log("OK breadcrumbs on " + inner.length + " pages");

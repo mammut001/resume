@@ -1,6 +1,7 @@
 import { photoAgentApplication } from '@/components/photoagent/application';
 import '@/components/photoagent/photoagent.css';
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/photoagent/Breadcrumbs';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
@@ -82,6 +83,7 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }}
       />
+      <Breadcrumbs lang={lang} title={g.title} path={guidePath(g.slug, lang)} />
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
         <a href={pageUrl(lang)} className="flex items-center gap-3 text-xl font-bold">
           <Image src={ICON_SRC} alt="" width={40} height={40} className="rounded-xl" />
