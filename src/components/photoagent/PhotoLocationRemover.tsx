@@ -1,73 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import PhotoDrop from './PhotoDrop';
 import type { LocationUi } from './location-tool';
+import { formatTaken } from './photo-date';
+import { MAX_FILES, copyOf, readBytes, saveFiles, usePreviews } from './photo-files';
 import { canClean, readDetails, withoutLocation, type PhotoDetails } from './photo-location';
-import { drawPreview, releaseCanvas, toThumbnail } from './photo-preview';
 import { fill } from './site';
 
 type Photo = { id: number; file: File; canSave: boolean; details: PhotoDetails | null };
 
-/** Also stated in the page's questions. */
-const MAX_FILES = 100;
-const PREVIEW = 240;
-const SAMPLE = 'sample-with-location.jpg';
-
-const readBytes = async (file: File) => new Uint8Array(await file.arrayBuffer());
-
-/** Cameras save "2016:03:22 05:10:40" with no time zone, so it is shown as written. */
-function formatTaken(taken: string, lang: string) {
-  const [, y, mo, d, h, mi] = taken.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/) ?? [];
-  if (!y) return taken;
-  const date = new Date(Date.UTC(+y, +mo - 1, +d, +h, +mi));
-  return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(date);
-}
-
-/** On a phone the share sheet can save straight to the photo library; elsewhere the files are downloaded. */
-async function save(files: File[]) {
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files })) {
-    try {
-      await navigator.share({ files });
-      return;
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return;
-      // Sharing was refused: download instead.
-    }
-  }
-  for (const [i, file] of files.entries()) {
-    // Browsers drop some of the downloads when many start at once.
-    if (i) await new Promise((resolve) => setTimeout(resolve, 300));
-    const url = URL.createObjectURL(file);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = file.name;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  }
-}
-
 export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lang: string }) {
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [previews, setPreviews] = useState<Record<number, string>>({});
+  const { previews, show } = usePreviews();
   const [failed, setFailed] = useState<number[]>([]);
   const [everything, setEverything] = useState(false);
   const [truncated, setTruncated] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
   const run = useRef(0);
-  const previewUrls = useRef<string[]>([]);
-
-  function releasePreviews() {
-    previewUrls.current.forEach((url) => URL.revokeObjectURL(url));
-    previewUrls.current = [];
-  }
-  useEffect(
-    () => () => {
-      run.current++;
-      releasePreviews();
-    },
-    [],
-  );
 
   async function check(files: File[]) {
     if (!files.length) return;
@@ -78,31 +27,10 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
       if (run.current !== current) return;
       read.push({ id, file, canSave: canClean(bytes), details: readDetails(bytes) });
     }
-    releasePreviews();
-    setPreviews({});
     setPhotos(read);
     setFailed([]);
     setTruncated(files.length > MAX_FILES);
-    // The results are already on the page; the pictures follow one by one.
-    for (const { id, file } of read) {
-      try {
-        const { element } = await drawPreview(file, PREVIEW);
-        const url = await toThumbnail(element).finally(() => releaseCanvas(element));
-        if (run.current !== current) {
-          URL.revokeObjectURL(url);
-          return;
-        }
-        previewUrls.current.push(url);
-        setPreviews((all) => ({ ...all, [id]: url }));
-      } catch {
-        // This browser can't show the format: the space stays empty.
-      }
-    }
-  }
-
-  async function trySample() {
-    const response = await fetch(`/photoagent/finder/${SAMPLE}`).catch(() => null);
-    if (response?.ok) await check([new File([await response.blob()], SAMPLE, { type: 'image/jpeg' })]);
+    show(read);
   }
 
   async function saveCopies(chosen: Photo[]) {
@@ -111,53 +39,19 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
     for (const { id, file } of chosen) {
       try {
         const copy = withoutLocation(await readBytes(file), everything);
-        const [, name, extension] = file.name.match(/^(.*?)(\.[^.]*)?$/)!;
-        copies.push(new File([copy], `${name}-no-location${extension ?? ''}`, { type: file.type || 'image/heic' }));
+        copies.push(copyOf(file, copy, 'no-location'));
       } catch {
         bad.push(id);
       }
     }
     setFailed((all) => [...all.filter((id) => !chosen.some((photo) => photo.id === id)), ...bad]);
-    if (copies.length) await save(copies);
+    if (copies.length) await saveFiles(copies);
   }
 
   const savable = photos.filter((photo) => photo.canSave);
   return (
     <div>
-      <div
-        className={`pa-clay flex flex-col items-start gap-3 p-6 ${dragging ? 'outline-2 outline-(--pa-accent)' : ''}`}
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragging(false);
-          check(Array.from(event.dataTransfer.files));
-        }}
-      >
-        <input
-          ref={input}
-          type="file"
-          accept="image/*"
-          multiple
-          hidden
-          onChange={(event) => {
-            check(Array.from(event.target.files ?? []));
-            // So choosing the same photos again still counts as a change.
-            event.target.value = '';
-          }}
-        />
-        <button type="button" className="pa-btn-primary" onClick={() => input.current?.click()}>
-          {ui.choose}
-        </button>
-        <p className="text-sm text-(--pa-secondary)">{fill(ui.drop, { max: MAX_FILES })}</p>
-        <button type="button" className="pa-btn-secondary" onClick={trySample}>
-          {ui.sample}
-        </button>
-        <p className="text-sm text-(--pa-secondary)">{ui.sampleNote}</p>
-      </div>
+      <PhotoDrop ui={ui} onFiles={check} />
 
       <div aria-live="polite" className="mt-5 space-y-2">
         {photos.length > 0 && (

@@ -10,22 +10,23 @@ export type PhotoDetails = {
   camera: string | null;
 };
 
-type Entry = { at: number; tag: number; type: number; count: number; valueAt: number; bytes: number };
-type Directory = { at: number; entries: Entry[] };
+export type Entry = { at: number; tag: number; type: number; count: number; valueAt: number; bytes: number };
+export type Directory = { at: number; entries: Entry[] };
 
-const TAG = {
+export const TAG = {
   make: 0x010f,
   model: 0x0110,
   orientation: 0x0112,
   exif: 0x8769,
   gps: 0x8825,
   taken: 0x9003,
+  digitized: 0x9004,
   makerNote: 0x927c,
 } as const;
 const TYPE_BYTES: Record<number, number> = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8 };
 
 /** A view of a TIFF block, the format camera details are stored in. */
-class Tiff {
+export class Tiff {
   readonly bytes: Uint8Array;
   readonly view: DataView;
   readonly little: boolean;
@@ -153,7 +154,7 @@ type Segment = { marker: number; start: number; end: number };
 export const isJpeg = (bytes: Uint8Array) => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
 
 /** The header segments of a JPEG, and where its first picture starts and ends. */
-function readJpeg(bytes: Uint8Array) {
+export function readJpeg(bytes: Uint8Array) {
   if (!isJpeg(bytes)) throw new Error('Not JPEG');
   const segments: Segment[] = [];
   let at = 2;
@@ -183,12 +184,12 @@ function readJpeg(bytes: Uint8Array) {
   throw new Error('Damaged JPEG');
 }
 
-function startsWith(bytes: Uint8Array, at: number, text: string) {
+export function startsWith(bytes: Uint8Array, at: number, text: string) {
   for (let i = 0; i < text.length; i++) if (bytes[at + i] !== text.charCodeAt(i)) return false;
   return true;
 }
 
-const isExif = (bytes: Uint8Array, s: Segment) => s.marker === 0xe1 && startsWith(bytes, s.start + 4, 'Exif\0\0');
+export const isExif = (bytes: Uint8Array, s: Segment) => s.marker === 0xe1 && startsWith(bytes, s.start + 4, 'Exif\0\0');
 const NOTHING: PhotoDetails = { location: null, taken: null, camera: null };
 
 /**
