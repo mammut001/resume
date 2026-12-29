@@ -73,7 +73,7 @@ for (const lang of ["", "en", "zh", "es", "pt", "ja", "ko", "fr"]) {
   assert(section.includes('href="/photoagent/' + lang + '/demo"'));
   assert(section.includes(lang === "zh" ? "2016年3月在东京拍的照片" : "Photos in Tokyo in March 2016"));
   for (const i of lang === "zh" ? [1, 3] : [0, 2]) {
-    assert(section.includes('src="/photoagent/demo/travel-' + i + '.webp"'));
+    assert(section.includes('href="/photoagent/demo/travel-' + i + '.webp"'));
   }
 }
 console.log("OK application identity and static search examples");
@@ -281,12 +281,12 @@ for (const code of Object.keys(prices)) {
 }
 console.log("OK prices for", Object.keys(prices).length, "countries");
 
-// The similar photo finder, the home page questions and llms.txt.
+// The free web tools, the home page questions and llms.txt.
 const jsonLd = (html) =>
   [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const escaped = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
-function checkFaq(html, faq) {
-  assert(faq.mainEntity.length >= 9);
+function checkFaq(html, faq, least = 9) {
+  assert(faq.mainEntity.length >= least);
   for (const { name, acceptedAnswer } of faq.mainEntity) {
     // Structured answers must be the ones a reader sees.
     assert(visibleHtml(html).includes(escaped(name)), name);
@@ -294,25 +294,51 @@ function checkFaq(html, faq) {
   }
 }
 const llms = await read("/llms.txt");
-for (const lang of ["en", "zh"]) {
-  const path = "/photoagent/" + lang + "/similar-photo-finder";
-  const html = await read(path);
-  const [tool, faq] = jsonLd(html)[0]["@graph"];
-  assert.equal(tool["@type"], "WebApplication");
-  assert.equal(tool.offers.price, 0);
-  checkFaq(html, faq);
-  assert(html.includes('rel="canonical" href="' + site + path + '"'));
-  assert(sitemap.includes("<loc>" + site + path + "</loc>"));
-  assert(llms.includes(site + path));
+const tags = { en: "en", zh: "zh-CN", ja: "ja", ko: "ko", es: "es", pt: "pt-BR", fr: "fr" };
+for (const lang of Object.keys(tags)) {
   const home = await read("/photoagent/" + lang);
-  assert(home.includes('href="' + path + '"'));
-  const [app, homeFaq] = jsonLd(home);
-  assert.deepEqual(app.offers.map((o) => o.price), [0, prices.US[1], prices.US[2]]);
-  checkFaq(home, homeFaq);
-  console.log("OK", path);
+  for (const slug of ["similar-photo-finder", "photo-location-remover"]) {
+    const path = "/photoagent/" + lang + "/" + slug;
+    const html = await read(path);
+    const [tool, faq] = jsonLd(html)[0]["@graph"];
+    assert.equal(tool["@type"], "WebApplication");
+    assert.equal(tool.offers.price, 0);
+    assert.equal(tool.inLanguage, tags[lang]);
+    checkFaq(html, faq, 6);
+    assert(html.includes('<html lang="' + tags[lang] + '"'));
+    assert(html.includes('rel="canonical" href="' + site + path + '"'));
+    for (const [other, tag] of Object.entries(tags)) {
+      assert(html.includes('hrefLang="' + tag + '" href="' + site + "/photoagent/" + other + "/" + slug + '"'));
+    }
+    assert(sitemap.includes("<loc>" + site + path + "</loc>"));
+    assert(llms.includes(site + path));
+    assert(home.includes('href="' + path + '"'));
+    console.log("OK", path);
+  }
+  if (lang === "en" || lang === "zh") {
+    const [app, homeFaq] = jsonLd(home);
+    assert.deepEqual(app.offers.map((o) => o.price), [0, prices.US[1], prices.US[2]]);
+    checkFaq(home, homeFaq);
+  }
 }
-await read("/photoagent/fr/similar-photo-finder", 404);
+for (const lang of ["en", "zh", "pt", "es"]) {
+  const html = await read("/photoagent/" + lang + "/compare");
+  checkFaq(html, jsonLd(html)[0], 5);
+}
 for (const [, url] of llms.matchAll(/\]\((https:\/\/cv\.paytonpei\.top[^)]*)\)/g)) {
   await read(new URL(url).pathname);
 }
 console.log("OK llms.txt links");
+
+// The location remover, on its own sample photo.
+const { readDetails, withoutLocation } = await import("../src/components/photoagent/photo-location.ts");
+const samplePhoto = new Uint8Array(
+  await (await fetch(new URL("/photoagent/finder/sample-with-location.jpg", origin))).arrayBuffer(),
+);
+const before = readDetails(samplePhoto);
+assert(before.location && before.taken);
+assert.deepEqual(readDetails(withoutLocation(samplePhoto)), { ...before, location: null });
+assert.deepEqual(readDetails(withoutLocation(samplePhoto, true)), { location: null, taken: null, camera: null });
+assert.equal(readDetails(new Uint8Array([1, 2, 3])), null);
+assert.throws(() => withoutLocation(samplePhoto.subarray(0, 5000)));
+console.log("OK location remover");

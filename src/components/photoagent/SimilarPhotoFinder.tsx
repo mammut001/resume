@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MAX_PHOTOS, type finder } from './finder';
+import type { FinderUi as Ui } from './finder';
 import {
   SIGNATURE_SIZE,
   groupSimilar,
@@ -13,7 +13,8 @@ import {
 } from './similar-photos';
 import { fill } from './site';
 
-type Ui = (typeof finder)['en']['ui'];
+/** Also stated in the page's questions. */
+const MAX_PHOTOS = 500;
 type Photo = {
   id: number;
   name: string;

@@ -1,9 +1,17 @@
 import type { FaqItem } from './questions';
 
 /** Questions with their answers in the open, so readers and crawlers see the same text. */
-export default function Faq({ title, items }: { title: string; items: readonly FaqItem[] }) {
+export default function Faq({
+  title,
+  items,
+  className = 'mx-auto max-w-5xl px-6',
+}: {
+  title: string;
+  items: readonly FaqItem[];
+  className?: string;
+}) {
   return (
-    <section id="faq" className="pa-section mx-auto max-w-5xl scroll-mt-16 px-6">
+    <section id="faq" className={`pa-section scroll-mt-16 ${className}`}>
       <h2 className="pa-h2 mb-6">{title}</h2>
       <div className="pa-rows">
         {items.map(({ q, a }) => (

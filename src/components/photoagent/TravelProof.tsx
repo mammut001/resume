@@ -44,7 +44,7 @@ export default function TravelProof({ lang }: { lang: ComparisonLocale }) {
             <Image
               src={item.image}
               alt={item.text}
-              unoptimized
+              sizes="(max-width: 767px) 45vw, 260px"
               width={1206}
               height={2622}
               className="mb-3 rounded-2xl shadow-lg"

@@ -5,7 +5,8 @@ export type ComparisonLocale = (typeof comparisonLocales)[number];
 export const hasComparison = (lang: Locale): lang is ComparisonLocale =>
   comparisonLocales.some((l) => l === lang);
 export const comparisonPath = (lang: ComparisonLocale) => pageUrl(lang, '/compare');
-export const comparisonDate = '2026-12-26';
+/** When the page last changed. Prices and requirements were last checked on 2026-12-26. */
+export const comparisonDate = '2026-12-28';
 
 export const comparison = {
   en: {
@@ -114,7 +115,7 @@ export const comparison = {
   },
 } as const;
 
-/** App Store pages the pricing section is based on. Prices are the US listing on comparisonDate. */
+/** App Store pages the pricing section is based on. Prices are the US listing on 2026-12-26. */
 export const cleanerSources = {
   cleanup: 'https://apps.apple.com/us/app/cleanup-phone-storage-cleaner/id1510944943',
   cleanmyphone: 'https://apps.apple.com/us/app/cleanmy-phone-cleanup-storage/id1277110040',

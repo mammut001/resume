@@ -1,7 +1,16 @@
-import { finder, finderPath } from './finder';
+import ToolLinks from './ToolLinks';
 import { guides, guidePath, chineseGuides, type GuideLanguage } from './guides';
+import type { ToolId } from './tools';
 
-export default function GuideLinks({ current, lang }: { current?: string; lang: GuideLanguage }) {
+export default function GuideLinks({
+  current,
+  currentTool,
+  lang,
+}: {
+  current?: string;
+  currentTool?: ToolId;
+  lang: GuideLanguage;
+}) {
   const zh = lang === 'zh';
   return (
     <section id="guides" className="pa-section mx-auto max-w-5xl px-6">
@@ -31,18 +40,7 @@ export default function GuideLinks({ current, lang }: { current?: string; lang: 
         </span>
         <span aria-hidden="true">→</span>
       </a>
-      {current !== 'similar-photo-finder' && (
-        <a
-          href={finderPath(lang)}
-          className="pa-clay mt-4 flex items-center justify-between gap-4 p-5 text-(--pa-title) hover:underline"
-        >
-          <span>
-            <strong>{finder[lang].link}</strong>
-            <span className="mt-1 block text-sm text-(--pa-secondary)">{finder[lang].linkNote}</span>
-          </span>
-          <span aria-hidden="true">→</span>
-        </a>
-      )}
+      <ToolLinks lang={lang} current={currentTool} />
       <ul className="mt-6 divide-y divide-(--pa-card-border)">
         {guides
           .filter((g) => g.slug !== current)

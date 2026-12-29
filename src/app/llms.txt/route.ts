@@ -1,8 +1,8 @@
 import { comparisonPath } from '@/components/photoagent/comparison';
 import { homeFaq } from '@/components/photoagent/questions';
-import { finder, finderPath } from '@/components/photoagent/finder';
+import { toolList, toolPath } from '@/components/photoagent/tools';
 import { guidePath, guides } from '@/components/photoagent/guides';
-import { APP_STORE_URL, SITE_URL, pageUrl } from '@/components/photoagent/site';
+import { APP_STORE_URL, LANGUAGE_NAMES, LOCALES, SITE_URL, pageUrl } from '@/components/photoagent/site';
 
 export const dynamic = 'force-static';
 
@@ -34,10 +34,12 @@ export function GET() {
     link('Privacy policy', '/photoagent/privacy'),
     link('Support', '/photoagent/support'),
     '',
-    '## Free web tool',
+    '## Free web tools',
     '',
-    link(finder.en.title, finderPath('en'), finder.en.lead),
-    link(finder.zh.title, finderPath('zh'), finder.zh.lead),
+    ...toolList.flatMap(({ id, copy }) => [
+      link(copy.en.title, toolPath(id, 'en'), copy.en.lead),
+      ...LOCALES.filter((l) => l !== 'en').map((l) => link(copy[l].title, toolPath(id, l), LANGUAGE_NAMES[l])),
+    ]),
     '',
     '## iPhone photo guides',
     '',

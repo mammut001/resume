@@ -9,7 +9,7 @@ import {
   comparisonPath,
   hasComparison,
 } from "@/components/photoagent/comparison";
-import { finderDate, finderLocales, finderPath } from "@/components/photoagent/finder";
+import { toolList, toolPath } from "@/components/photoagent/tools";
 import { pressLocales, pressPath } from "@/components/photoagent/press";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
@@ -55,11 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   function productDate(lang: (typeof LOCALES)[number], subpath: string) {
     const dates = [publishedRelease];
+    if (!subpath) dates.push(...toolList.map((tool) => tool.date));
     if (lang === "pt" || (!subpath && hasComparison(lang)))
       dates.push(comparisonDate);
     if (!subpath && hasComparison(lang)) dates.push("2026-12-27");
     if (!subpath && (lang === "en" || lang === "zh")) {
-      dates.push(finderDate, ...guides.map((g) => guideDates(g.slug, lang).modified));
+      dates.push(...guides.map((g) => guideDates(g.slug, lang).modified));
     }
     return dates.sort().at(-1)!;
   }
@@ -198,15 +199,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...photoAgentEntries,
     ...guideEntries,
-    ...finderLocales.map((lang) => ({
-      url: baseUrl + finderPath(lang),
-      lastModified: new Date(finderDate),
-      alternates: {
-        languages: Object.fromEntries(
-          finderLocales.map((l) => [HREFLANG[l], baseUrl + finderPath(l)]),
-        ),
-      },
-    })),
+    ...toolList.flatMap(({ id, date }) =>
+      LOCALES.map((lang) => ({
+        url: baseUrl + toolPath(id, lang),
+        lastModified: new Date(date),
+        alternates: {
+          languages: Object.fromEntries(
+            LOCALES.map((l) => [HREFLANG[l], baseUrl + toolPath(id, l)]),
+          ),
+        },
+      })),
+    ),
     ...pressLocales.map((lang) => ({
       url: baseUrl + pressPath(lang),
       lastModified: new Date("2026-12-26"),

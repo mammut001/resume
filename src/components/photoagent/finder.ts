@@ -1,49 +1,30 @@
-import type { FaqItem } from './questions';
-import { pageUrl } from './site';
+import type { Locale } from './site';
+import type { ToolCopy } from './tools';
 
-export const finderLocales = ['en', 'zh'] as const;
-export type FinderLocale = (typeof finderLocales)[number];
-export const finderPath = (lang: FinderLocale) => pageUrl(lang, '/similar-photo-finder');
-export const finderDate = '2026-12-28';
-export const MAX_PHOTOS = 500;
-
-type FinderCopy = {
-  metaTitle: string;
-  title: string;
-  lead: string;
-  link: string;
-  linkNote: string;
-  ui: {
-    choose: string;
-    drop: string;
-    sample: string;
-    sampleNote: string;
-    checking: string;
-    strictness: string;
-    close: string;
-    loose: string;
-    summary: string;
-    nothing: string;
-    group: string;
-    keep: string;
-    suggested: string;
-    identical: string;
-    unreadable: string;
-    tooMany: string;
-    copy: string;
-    copied: string;
-    copyFailed: string;
-    reminder: string;
-  };
-  howTitle: string;
-  how: readonly (readonly [string, string])[];
-  appTitle: string;
-  app: string;
-  faqTitle: string;
-  faq: readonly FaqItem[];
+export type FinderUi = {
+  choose: string;
+  drop: string;
+  sample: string;
+  sampleNote: string;
+  checking: string;
+  strictness: string;
+  close: string;
+  loose: string;
+  summary: string;
+  nothing: string;
+  group: string;
+  keep: string;
+  suggested: string;
+  identical: string;
+  unreadable: string;
+  tooMany: string;
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  reminder: string;
 };
 
-export const finder: Record<FinderLocale, FinderCopy> = {
+export const finder: Record<Locale, ToolCopy<FinderUi>> = {
   en: {
     metaTitle: 'Similar Photo Finder: free, in your browser, no upload',
     title: 'Similar photo finder',
@@ -142,6 +123,236 @@ export const finder: Record<FinderLocale, FinderCopy> = {
       { q: '一次能检查多少张？', a: '最多 500 张。原图越大越慢，因为每张都要在你的设备上打开。' },
       { q: '为什么两张看着很像，它却没找到？', a: '它比的是整体构图和颜色。裁得很多、斜着转过，或主体在画面里移动较大时，会被当成不同的照片。可以换成“同一场景”再试。' },
       { q: '怎样查找整个 iPhone 图库里的重复照片？', a: '打开苹果“照片”，在“精选集”的“更多项目”里找到“重复项目”，可以合并系统找到的副本。PhotoAgent 还会把不完全相同的相似照片分组，查找免费。' },
+    ],
+  },
+  ja: {
+    metaTitle: '似た写真を探すツール：無料、ブラウザだけで比較、アップロードなし',
+    title: '似た写真を探すツール',
+    lead: '選んだ写真の中から、重複した写真や似た写真を見つけます。何枚か撮った中から 1 枚を選びたい人向けです。無料、登録不要で、写真はアップロードせずブラウザの中だけで比べます。',
+    link: '無料ツール：ブラウザで似た写真を探す',
+    linkNote: '写真をまとめて選ぶと、似ているものがわかります。アップロードも登録も不要です。',
+    ui: {
+      choose: '写真を選ぶ',
+      drop: 'ここにドラッグもできます（最大 {max} 枚）',
+      sample: 'サンプル写真 6 枚で試す',
+      sampleNote: 'サンプル写真は Wikimedia Commons（CC0）の写真を加工したものです。',
+      checking: '{total} 枚中 {done} 枚目を確認中',
+      strictness: '似ている度合い',
+      close: 'ほぼ同じ',
+      loose: '同じ場面',
+      summary: '{total} 枚の中に {groups} グループ見つかりました。「残す」以外の写真は合計 {size} です。',
+      nothing: '{total} 枚の中に似た写真はありませんでした。「同じ場面」にすると、よりゆるく探します。',
+      group: 'グループ {n}',
+      keep: '残す',
+      suggested: 'おすすめ',
+      identical: '完全に同じファイル',
+      unreadable: 'このブラウザで開けなかったファイル（{n} 個）：{names}',
+      tooMany: '最初の {max} 枚だけを確認しました。',
+      copy: '「残す」以外のファイル名をコピー',
+      copied: 'ファイル名を {n} 個コピーしました',
+      copyFailed: 'ブラウザがコピーを許可しませんでした。',
+      reminder: 'このページから写真を削除することはできません。ご自分で削除する前に、1 枚ずつ大きく表示して確認してください。',
+    },
+    howTitle: '比べ方',
+    how: [
+      ['ファイル名ではなく、画像を比べます', '写真を明るさと色だけの小さなマス目に縮めて比べます。サイズを変えたもの、保存し直したもの、向きを変えたもの、少し明るくしたものも見つかります。'],
+      ['残す 1 枚を提案します', '画素数がいちばん多い写真を提案します。同じ場合は、細部がいちばんはっきりした写真です。笑顔や目つぶりは判断できないので、最後はご自分で選んでください。'],
+      ['ファイルは変更しません', '元の写真はそのままです。ファイル名の一覧を見ながら、ご自分で整理できます。'],
+    ],
+    appTitle: 'iPhone の写真全体を調べるには',
+    app: 'Web ページが見られるのは、選んだ写真だけです。iPhone と iPad の PhotoAgent は、ライブラリ全体をデバイスの中で調べ、重複した写真や似た写真をまとめます。確認してから削除でき、探すのは無料です。iOS 26 または iPadOS 26 が必要です。',
+    faqTitle: 'よくある質問',
+    faq: [
+      { q: 'このツールは無料ですか？', a: '無料です。登録は不要で、何度でも使えます。1 回に最大 500 枚まで確認できます。' },
+      { q: '写真はアップロードされますか？', a: 'いいえ。写真はブラウザの中で開いて比べ、サーバーには送りません。サイトはページの閲覧数を数えていますが、写真、ファイル名、結果は受け取りません。' },
+      { q: '完全に同じではない、似た写真も見つかりますか？', a: 'はい。「ほぼ同じ」はコピーやサイズ違い、軽い編集を見つけます。「同じ場面」はよりゆるく、同じ瞬間に撮った写真も見つけますが、間違いも増えます。同じアプリのスクリーンショットは、配置が同じなのでまとめられることがあります。' },
+      { q: 'iPhone でも使えますか？', a: 'はい、ブラウザで使えます。「写真を選ぶ」をタップして、ライブラリから選んでください。Web ページはライブラリ全体を読めないため、全体を調べるには Apple の「写真」の重複項目か、PhotoAgent のようなアプリを使ってください。' },
+      { q: '重複した写真を削除してくれますか？', a: 'いいえ。Web ページはデバイスのファイルを削除できません。ファイル名の一覧をコピーして、「写真」や Finder などで削除してください。' },
+      { q: 'どの形式に対応していますか？', a: '主なブラウザで JPEG、PNG、WebP が使えます。HEIC は Safari で開けますが、ほかの多くのブラウザでは開けません。開けなかったファイルは確認後に表示します。' },
+    ],
+  },
+  ko: {
+    metaTitle: '비슷한 사진 찾기 도구: 무료, 브라우저에서 비교, 업로드 없음',
+    title: '비슷한 사진 찾기 도구',
+    lead: '고른 사진들 중에서 중복되거나 비슷한 사진을 찾아 줍니다. 여러 장 찍은 사진 중 한 장을 고르려는 분에게 알맞습니다. 무료이고 가입이 필요 없으며, 사진을 업로드하지 않고 브라우저 안에서만 비교합니다.',
+    link: '무료 도구: 브라우저에서 비슷한 사진 찾기',
+    linkNote: '사진을 여러 장 고르면 어떤 것이 비슷한지 보여 줍니다. 업로드도 가입도 필요 없습니다.',
+    ui: {
+      choose: '사진 선택',
+      drop: '여기로 끌어다 놓아도 됩니다(최대 {max}장)',
+      sample: '샘플 사진 6장으로 해 보기',
+      sampleNote: '샘플 사진은 위키미디어 공용(CC0) 사진을 편집한 것입니다.',
+      checking: '{total}장 중 {done}번째 확인 중',
+      strictness: '비슷한 정도',
+      close: '거의 같음',
+      loose: '같은 장면',
+      summary: '사진 {total}장에서 {groups}개 그룹을 찾았습니다. ‘남기기’로 표시하지 않은 사진은 모두 {size}입니다.',
+      nothing: '사진 {total}장 중 비슷한 사진이 없습니다. ‘같은 장면’으로 바꾸면 더 느슨하게 찾습니다.',
+      group: '그룹 {n}',
+      keep: '남기기',
+      suggested: '추천',
+      identical: '완전히 같은 파일',
+      unreadable: '이 브라우저에서 열지 못한 파일 {n}개: {names}',
+      tooMany: '처음 {max}장만 확인했습니다.',
+      copy: '‘남기기’가 아닌 파일 이름 복사',
+      copied: '파일 이름 {n}개를 복사했습니다',
+      copyFailed: '브라우저가 복사를 허용하지 않았습니다.',
+      reminder: '이 페이지에서는 사진을 삭제할 수 없습니다. 직접 삭제하기 전에 한 장씩 크게 확인하세요.',
+    },
+    howTitle: '비교 방법',
+    how: [
+      ['파일 이름이 아니라 그림을 비교합니다', '사진을 밝기와 색만 남긴 작은 격자로 줄여 비교합니다. 크기를 바꾸거나 다시 저장한 사진, 방향을 돌린 사진, 조금 밝게 한 사진도 찾습니다.'],
+      ['남길 사진 한 장을 추천합니다', '화소가 가장 많은 사진을 추천하고, 같으면 세부가 가장 또렷한 사진을 고릅니다. 표정이나 감은 눈은 알 수 없으니 마지막 선택은 직접 하세요.'],
+      ['아무것도 바꾸지 않습니다', '원본은 그대로 있습니다. 파일 이름 목록을 보고 직접 정리하면 됩니다.'],
+    ],
+    appTitle: 'iPhone 사진 전체를 확인하려면',
+    app: '웹페이지는 고른 사진만 볼 수 있습니다. iPhone과 iPad용 PhotoAgent는 보관함 전체를 기기 안에서 살펴 중복 사진과 비슷한 사진을 묶어 주고, 확인한 뒤 삭제할 수 있습니다. 찾기는 무료입니다. iOS 26 또는 iPadOS 26이 필요합니다.',
+    faqTitle: '자주 묻는 질문',
+    faq: [
+      { q: '이 도구는 무료인가요?', a: '네, 무료이고 가입이 필요 없습니다. 횟수 제한 없이 한 번에 최대 500장까지 확인할 수 있습니다.' },
+      { q: '사진이 업로드되나요?', a: '아니요. 사진은 브라우저 안에서 열어 비교하고 서버로 보내지 않습니다. 사이트는 페이지 조회 수를 세지만 사진, 파일 이름, 결과는 받지 않습니다.' },
+      { q: '똑같지 않고 비슷하기만 한 사진도 찾나요?', a: '네. ‘거의 같음’은 복사본, 크기가 다른 사진, 가볍게 편집한 사진을 찾습니다. ‘같은 장면’은 더 느슨해서 같은 순간에 찍은 사진도 찾지만 잘못 묶는 경우도 늘어납니다. 같은 앱의 스크린샷은 배치가 같아 함께 묶일 수 있습니다.' },
+      { q: 'iPhone에서도 되나요?', a: '네, 브라우저에서 됩니다. ‘사진 선택’을 탭하고 보관함에서 고르세요. 웹페이지는 보관함 전체를 읽을 수 없으니, 전체를 확인하려면 Apple 사진 앱의 중복 항목이나 PhotoAgent 같은 앱을 쓰세요.' },
+      { q: '중복 사진을 대신 삭제해 주나요?', a: '아니요. 웹페이지는 기기의 파일을 삭제할 수 없습니다. 파일 이름 목록을 복사해 사진 앱이나 Finder에서 직접 삭제하세요.' },
+      { q: '어떤 형식을 읽을 수 있나요?', a: '주요 브라우저에서 JPEG, PNG, WebP를 읽습니다. HEIC는 Safari에서 열리지만 다른 브라우저는 대부분 열지 못합니다. 열지 못한 파일은 확인이 끝나면 알려 줍니다.' },
+    ],
+  },
+  es: {
+    metaTitle: 'Buscador de fotos parecidas: gratis, en tu navegador, sin subir nada',
+    title: 'Buscador de fotos parecidas',
+    lead: 'Encuentra fotos duplicadas y parecidas entre las que elijas, para quien quiere quedarse con la mejor de varias tomas. Es gratis, no pide registro y compara las fotos en tu navegador sin subirlas.',
+    link: 'Herramienta gratis: busca fotos parecidas en tu navegador',
+    linkNote: 'Elige varias fotos y mira cuáles se parecen. Sin subir nada y sin registro.',
+    ui: {
+      choose: 'Elegir fotos',
+      drop: 'o arrastra hasta {max} fotos aquí',
+      sample: 'Probar con 6 fotos de ejemplo',
+      sampleNote: 'Fotos de ejemplo adaptadas de Wikimedia Commons (CC0).',
+      checking: 'Revisando la foto {done} de {total}',
+      strictness: 'Parecido',
+      close: 'Casi iguales',
+      loose: 'Misma escena',
+      summary: 'Grupos encontrados en {total} fotos: {groups}. Las fotos sin marcar como «Conservar» suman {size}.',
+      nothing: 'No hay fotos parecidas entre las {total}. Prueba «Misma escena» para buscar con menos exigencia.',
+      group: 'Grupo {n}',
+      keep: 'Conservar',
+      suggested: 'Sugerida',
+      identical: 'Archivo idéntico',
+      unreadable: 'Archivos que este navegador no pudo abrir ({n}): {names}',
+      tooMany: 'Solo se revisaron las primeras {max} fotos.',
+      copy: 'Copiar los nombres de las fotos sin marcar',
+      copied: 'Nombres copiados: {n}',
+      copyFailed: 'El navegador no permitió copiar.',
+      reminder: 'Esta página no puede borrar nada. Mira cada foto a tamaño completo antes de borrarla tú.',
+    },
+    howTitle: 'Cómo funciona',
+    how: [
+      ['Compara la imagen, no el nombre', 'Cada foto se reduce a una cuadrícula pequeña de brillo y color. Así encuentra también copias con otro tamaño, guardadas de nuevo, giradas o un poco más claras.'],
+      ['Sugiere cuál conservar', 'Sugiere la foto con más píxeles y, si empatan, la que tiene más detalle. No distingue sonrisas ni ojos cerrados, así que decides tú.'],
+      ['No cambia nada', 'Tus archivos se quedan como están. Obtienes una lista de nombres para revisarla por tu cuenta.'],
+    ],
+    appTitle: 'Para revisar toda la fototeca del iPhone',
+    app: 'Una página web solo ve las fotos que eliges. PhotoAgent para iPhone y iPad revisa toda tu fototeca en el dispositivo, agrupa las duplicadas y parecidas, y te deja comprobarlas antes de borrar. Encontrarlas es gratis. Requiere iOS 26 o iPadOS 26.',
+    faqTitle: 'Preguntas frecuentes',
+    faq: [
+      { q: '¿Es gratis?', a: 'Sí, es gratis y no pide registro. Puedes usarlo las veces que quieras, con hasta 500 fotos cada vez.' },
+      { q: '¿Se suben mis fotos?', a: 'No. Las fotos se abren y se comparan dentro de tu navegador y no se envían a ningún servidor. El sitio cuenta las visitas a la página, pero no recibe tus fotos, sus nombres ni los resultados.' },
+      { q: '¿Encuentra fotos parecidas que no son idénticas?', a: 'Sí. «Casi iguales» encuentra copias, otros tamaños y retoques leves. «Misma escena» es más flexible y encuentra tomas del mismo momento, con más errores. Las capturas de una misma app pueden agruparse porque tienen el mismo diseño.' },
+      { q: '¿Funciona en el iPhone?', a: 'Sí, en el navegador. Toca «Elegir fotos» y selecciona varias. Una página web no puede leer toda la fototeca; para eso usa Duplicados en Fotos de Apple o una app como PhotoAgent.' },
+      { q: '¿Puede borrar los duplicados por mí?', a: 'No. Una página web no puede borrar archivos de tu dispositivo. Copia la lista de nombres y bórralos en Fotos, en el Finder o en el Explorador de archivos.' },
+      { q: '¿Qué formatos lee?', a: 'JPEG, PNG y WebP funcionan en los navegadores actuales. HEIC se abre en Safari, pero no en la mayoría de los demás. Los archivos que no se puedan abrir aparecen al final.' },
+    ],
+  },
+  pt: {
+    metaTitle: 'Localizador de fotos parecidas: grátis, no navegador, sem enviar nada',
+    title: 'Localizador de fotos parecidas',
+    lead: 'Encontre fotos duplicadas e parecidas entre as que você escolher, para quem quer ficar com a melhor de várias. É grátis, não pede cadastro e compara as fotos no seu navegador, sem enviá-las.',
+    link: 'Ferramenta grátis: encontre fotos parecidas no navegador',
+    linkNote: 'Escolha várias fotos e veja quais se parecem. Sem envio e sem cadastro.',
+    ui: {
+      choose: 'Escolher fotos',
+      drop: 'ou arraste até {max} fotos para cá',
+      sample: 'Testar com 6 fotos de exemplo',
+      sampleNote: 'Fotos de exemplo adaptadas do Wikimedia Commons (CC0).',
+      checking: 'Verificando a foto {done} de {total}',
+      strictness: 'Semelhança',
+      close: 'Quase iguais',
+      loose: 'Mesma cena',
+      summary: 'Grupos encontrados em {total} fotos: {groups}. As fotos sem a marca “Manter” somam {size}.',
+      nothing: 'Nenhuma foto parecida entre as {total}. Tente “Mesma cena” para uma busca menos rígida.',
+      group: 'Grupo {n}',
+      keep: 'Manter',
+      suggested: 'Sugerida',
+      identical: 'Arquivo idêntico',
+      unreadable: 'Arquivos que este navegador não abriu ({n}): {names}',
+      tooMany: 'Só as primeiras {max} fotos foram verificadas.',
+      copy: 'Copiar os nomes das fotos sem a marca “Manter”',
+      copied: 'Nomes copiados: {n}',
+      copyFailed: 'O navegador não permitiu copiar.',
+      reminder: 'Esta página não apaga nada. Veja cada foto em tamanho real antes de apagá-la por conta própria.',
+    },
+    howTitle: 'Como funciona',
+    how: [
+      ['Compara a imagem, não o nome', 'Cada foto vira uma grade pequena de brilho e cor. Por isso ela também encontra cópias com outro tamanho, salvas de novo, giradas ou um pouco mais claras.'],
+      ['Sugere qual manter', 'A sugestão é a foto com mais pixels e, em caso de empate, a que tem mais detalhes. Ela não reconhece sorrisos nem olhos fechados, então a decisão é sua.'],
+      ['Não altera nada', 'Seus arquivos ficam como estão. Você recebe uma lista de nomes para conferir.'],
+    ],
+    appTitle: 'Para verificar toda a fototeca do iPhone',
+    app: 'Uma página da web só vê as fotos que você escolhe. O PhotoAgent para iPhone e iPad verifica toda a fototeca no aparelho, agrupa duplicatas e fotos parecidas e deixa você conferir antes de apagar. Encontrar é grátis. Requer iOS 26 ou iPadOS 26.',
+    faqTitle: 'Perguntas frequentes',
+    faq: [
+      { q: 'É grátis?', a: 'Sim, é grátis e não pede cadastro. Use quantas vezes quiser, com até 500 fotos por vez.' },
+      { q: 'Minhas fotos são enviadas?', a: 'Não. As fotos são abertas e comparadas dentro do navegador e não vão para nenhum servidor. O site conta as visitas à página, mas não recebe suas fotos, os nomes nem os resultados.' },
+      { q: 'Encontra fotos parecidas que não são idênticas?', a: 'Sim. “Quase iguais” encontra cópias, outros tamanhos e edições leves. “Mesma cena” é mais flexível e encontra fotos do mesmo momento, com mais erros. Capturas do mesmo app podem ser agrupadas porque têm o mesmo layout.' },
+      { q: 'Funciona no iPhone?', a: 'Sim, no navegador. Toque em “Escolher fotos” e selecione várias. Uma página da web não consegue ler a fototeca inteira; para isso, use Duplicatas no Fotos da Apple ou um app como o PhotoAgent.' },
+      { q: 'Ela apaga as duplicatas por mim?', a: 'Não. Uma página da web não pode apagar arquivos do seu aparelho. Copie a lista de nomes e apague no Fotos, no Finder ou no Explorador de Arquivos.' },
+      { q: 'Quais formatos ela lê?', a: 'JPEG, PNG e WebP funcionam nos navegadores atuais. HEIC abre no Safari, mas não na maioria dos outros. Os arquivos que não abrirem aparecem no final.' },
+    ],
+  },
+  fr: {
+    metaTitle: 'Trouver des photos similaires : gratuit, dans le navigateur, sans envoi',
+    title: 'Trouver des photos similaires',
+    lead: 'Repérez les doublons et les photos qui se ressemblent parmi celles que vous choisissez, pour garder la meilleure de plusieurs prises. C’est gratuit, sans inscription, et les photos sont comparées dans votre navigateur sans être envoyées.',
+    link: 'Outil gratuit : trouver des photos similaires dans le navigateur',
+    linkNote: 'Choisissez plusieurs photos et voyez lesquelles se ressemblent. Sans envoi ni inscription.',
+    ui: {
+      choose: 'Choisir des photos',
+      drop: 'ou déposez jusqu’à {max} photos ici',
+      sample: 'Essayer avec 6 photos d’exemple',
+      sampleNote: 'Photos d’exemple adaptées de Wikimedia Commons (CC0).',
+      checking: 'Vérification de la photo {done} sur {total}',
+      strictness: 'Ressemblance',
+      close: 'Presque identiques',
+      loose: 'Même scène',
+      summary: 'Groupes trouvés parmi {total} photos : {groups}. Les photos non marquées « Garder » totalisent {size}.',
+      nothing: 'Aucune photo similaire parmi les {total}. Essayez « Même scène » pour une recherche plus souple.',
+      group: 'Groupe {n}',
+      keep: 'Garder',
+      suggested: 'Suggérée',
+      identical: 'Fichier identique',
+      unreadable: 'Fichiers que ce navigateur n’a pas pu ouvrir ({n}) : {names}',
+      tooMany: 'Seules les {max} premières photos ont été vérifiées.',
+      copy: 'Copier les noms des photos non marquées « Garder »',
+      copied: 'Noms copiés : {n}',
+      copyFailed: 'Le navigateur n’a pas autorisé la copie.',
+      reminder: 'Cette page ne peut rien supprimer. Regardez chaque photo en taille réelle avant de la supprimer vous-même.',
+    },
+    howTitle: 'Comment ça marche',
+    how: [
+      ['L’image est comparée, pas le nom', 'Chaque photo est réduite à une petite grille de luminosité et de couleur. L’outil retrouve donc aussi les copies redimensionnées, réenregistrées, pivotées ou un peu éclaircies.'],
+      ['Une photo à garder est suggérée', 'C’est celle qui a le plus de pixels et, à égalité, le plus de détails. L’outil ne reconnaît ni les sourires ni les yeux fermés : c’est vous qui décidez.'],
+      ['Rien n’est modifié', 'Vos fichiers restent tels quels. Vous obtenez une liste de noms à passer en revue.'],
+    ],
+    appTitle: 'Pour vérifier toute la photothèque de l’iPhone',
+    app: 'Une page web ne voit que les photos choisies. PhotoAgent pour iPhone et iPad examine toute votre photothèque sur l’appareil, regroupe les doublons et les photos similaires, et vous laisse vérifier avant de supprimer. La recherche est gratuite. iOS 26 ou iPadOS 26 requis.',
+    faqTitle: 'Questions fréquentes',
+    faq: [
+      { q: 'Est-ce gratuit ?', a: 'Oui, c’est gratuit et sans inscription. Vous pouvez l’utiliser autant de fois que vous voulez, avec 500 photos au maximum à chaque fois.' },
+      { q: 'Mes photos sont-elles envoyées ?', a: 'Non. Les photos sont ouvertes et comparées dans votre navigateur, sans passer par un serveur. Le site compte les pages vues, mais ne reçoit ni vos photos, ni leurs noms, ni les résultats.' },
+      { q: 'Trouve-t-il des photos similaires mais pas identiques ?', a: 'Oui. « Presque identiques » trouve les copies, les autres tailles et les retouches légères. « Même scène » est plus souple et trouve les prises d’un même moment, avec plus d’erreurs. Les captures d’une même app peuvent être regroupées, car leur mise en page est la même.' },
+      { q: 'Fonctionne-t-il sur iPhone ?', a: 'Oui, dans le navigateur. Touchez « Choisir des photos » et sélectionnez-en plusieurs. Une page web ne peut pas lire toute la photothèque : utilisez pour cela les doublons dans Photos d’Apple ou une app comme PhotoAgent.' },
+      { q: 'Peut-il supprimer les doublons à ma place ?', a: 'Non. Une page web ne peut pas supprimer de fichiers sur votre appareil. Copiez la liste des noms, puis supprimez-les dans Photos, le Finder ou l’Explorateur de fichiers.' },
+      { q: 'Quels formats sont lus ?', a: 'JPEG, PNG et WebP fonctionnent dans les navigateurs actuels. HEIC s’ouvre dans Safari, mais pas dans la plupart des autres. Les fichiers illisibles sont indiqués à la fin.' },
     ],
   },
 };
