@@ -100,14 +100,12 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
   return (
     <div className="pa-root relative min-h-screen" lang={HREFLANG[lang]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      {faq && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({ '@context': 'https://schema.org', ...faqJsonLd(faq.items) }).replace(/</g, '\\u003c'),
-          }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({ '@context': 'https://schema.org', ...faqJsonLd(faq.items) }).replace(/</g, '\\u003c'),
+        }}
+      />
       <a href="#top" className="pa-skip-link">
         {dict.navbar.skip}
       </a>
@@ -137,7 +135,7 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
             </section>
           )}
           <ProSection dict={dict.pro} lang={lang} />
-          {faq && <Faq title={faq.title} items={faq.items} />}
+          <Faq title={faq.title} items={faq.items} />
           <DownloadCTA dict={dict.download} appStore={dict.appStore} />
         </div>
         {(lang === 'en' || lang === 'zh') && (

@@ -23,8 +23,8 @@ type Tool = { slug: string; date: string; copy: Record<Locale, ToolCopy> };
 
 /** The free web tools, in the order they are listed. `date` is when the page's content last changed. */
 export const tools = {
-  finder: { slug: 'similar-photo-finder', date: '2026-12-28', copy: finder },
-  location: { slug: 'photo-location-remover', date: '2026-12-28', copy: locationTool },
+  finder: { slug: 'similar-photo-finder', date: '2026-12-29', copy: finder },
+  location: { slug: 'photo-location-remover', date: '2026-12-29', copy: locationTool },
 } satisfies Record<string, Tool>;
 
 export type ToolId = keyof typeof tools;

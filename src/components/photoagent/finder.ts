@@ -218,7 +218,7 @@ export const finder: Record<Locale, ToolCopy<FinderUi>> = {
     ],
   },
   es: {
-    metaTitle: 'Buscador de fotos parecidas: gratis, en tu navegador, sin subir nada',
+    metaTitle: 'Buscador de fotos parecidas: gratis y sin subir nada',
     title: 'Buscador de fotos parecidas',
     lead: 'Encuentra fotos duplicadas y parecidas entre las que elijas, para quien quiere quedarse con la mejor de varias tomas. Es gratis, no pide registro y compara las fotos en tu navegador sin subirlas.',
     link: 'Herramienta gratis: busca fotos parecidas en tu navegador',
@@ -264,7 +264,7 @@ export const finder: Record<Locale, ToolCopy<FinderUi>> = {
     ],
   },
   pt: {
-    metaTitle: 'Localizador de fotos parecidas: grátis, no navegador, sem enviar nada',
+    metaTitle: 'Localizador de fotos parecidas: grátis e sem enviar nada',
     title: 'Localizador de fotos parecidas',
     lead: 'Encontre fotos duplicadas e parecidas entre as que você escolher, para quem quer ficar com a melhor de várias. É grátis, não pede cadastro e compara as fotos no seu navegador, sem enviá-las.',
     link: 'Ferramenta grátis: encontre fotos parecidas no navegador',
@@ -310,7 +310,7 @@ export const finder: Record<Locale, ToolCopy<FinderUi>> = {
     ],
   },
   fr: {
-    metaTitle: 'Trouver des photos similaires : gratuit, dans le navigateur, sans envoi',
+    metaTitle: 'Trouver des photos similaires : gratuit et sans envoi',
     title: 'Trouver des photos similaires',
     lead: 'Repérez les doublons et les photos qui se ressemblent parmi celles que vous choisissez, pour garder la meilleure de plusieurs prises. C’est gratuit, sans inscription, et les photos sont comparées dans votre navigateur sans être envoyées.',
     link: 'Outil gratuit : trouver des photos similaires dans le navigateur',

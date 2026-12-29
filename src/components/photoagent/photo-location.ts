@@ -1,3 +1,5 @@
+import { isHeif, readHeif, tiffStart } from './heif.ts';
+
 /** Reads and removes the location saved in a photo file. Pure functions on bytes, shared by the page and the tests. */
 
 export type PhotoDetails = {
@@ -78,12 +80,21 @@ class Tiff {
     const ref = this.text(gps, refTag);
     return Number.isFinite(value) ? (ref === 'S' || ref === 'W' ? -value : value) : null;
   }
+  blank(from: number, length: number) {
+    if (from + length > this.bytes.length) throw new Error('Damaged details');
+    this.bytes.fill(0, from, from + length);
+  }
+  /** Blanks a whole directory and everything it points to. */
+  erase(directory: Directory) {
+    for (const entry of directory.entries) if (entry.bytes > 4) this.blank(entry.valueAt, entry.bytes);
+    this.blank(directory.at, 2 + directory.entries.length * 12);
+  }
   /** Takes an entry out of its directory and blanks what it pointed to. */
   remove(at: number, tag: number) {
     const directory = this.directory(at);
     const entry = directory.entries.find((e) => e.tag === tag);
     if (!entry) return;
-    if (entry.bytes > 4) this.bytes.fill(0, entry.valueAt, entry.valueAt + entry.bytes);
+    if (entry.bytes > 4) this.blank(entry.valueAt, entry.bytes);
     // The entries, then the 4-byte offset of the next directory.
     const end = at + 2 + directory.entries.length * 12 + 4;
     this.bytes.copyWithin(entry.at, entry.at + 12, end);
@@ -107,6 +118,34 @@ function detailsOf(tiff: Tiff): PhotoDetails {
     // Many cameras repeat the maker in the model name.
     camera: model && make && !model.toLowerCase().startsWith(make.toLowerCase()) ? `${make} ${model}` : (model ?? make),
   };
+}
+
+/**
+ * Takes the location out of a TIFF block in place, and the maker's own block, which nobody outside can check.
+ * `everything` leaves only which way up the picture is.
+ */
+function cleanTiff(tiff: Tiff, everything: boolean) {
+  const main = tiff.first();
+  const gps = tiff.child(main, TAG.gps);
+  if (gps) tiff.erase(gps);
+  const exif = tiff.child(main, TAG.exif);
+  if (!everything) {
+    if (exif) tiff.remove(exif.at, TAG.makerNote);
+    tiff.remove(main.at, TAG.gps);
+    return;
+  }
+  if (exif) tiff.erase(exif);
+  // A second directory describes a small preview picture stored in the same block.
+  const nextAt = main.at + 2 + main.entries.length * 12;
+  const next = tiff.u32(nextAt);
+  if (next) {
+    const preview = tiff.directory(next);
+    const [at, length] = [0x0201, 0x0202].map((tag) => preview.entries.find((e) => e.tag === tag));
+    if (at && length) tiff.blank(tiff.u32(at.at + 8), tiff.u32(length.at + 8));
+    tiff.erase(preview);
+    tiff.blank(nextAt, 4);
+  }
+  for (const { tag } of main.entries) if (tag !== TAG.orientation) tiff.remove(main.at, tag);
 }
 
 type Segment = { marker: number; start: number; end: number };
@@ -154,13 +193,19 @@ const NOTHING: PhotoDetails = { location: null, taken: null, camera: null };
 
 /**
  * What a photo file says about itself. Returns null when the format is not understood, which is not the same as
- * "no location". JPEG is read in full; in other formats such as HEIC only a plain Exif block is found.
+ * "no location". JPEG and HEIC are read in full; in other formats only a plain Exif block is found.
  */
 export function readDetails(bytes: Uint8Array): PhotoDetails | null {
   try {
     if (isJpeg(bytes)) {
       const segment = readJpeg(bytes).segments.find((s) => isExif(bytes, s));
       return segment ? detailsOf(new Tiff(bytes.slice(segment.start + 10, segment.end))) : NOTHING;
+    }
+    if (isHeif(bytes)) {
+      const found = readHeif(bytes)
+        .items.filter((item) => item.kind === 'exif')
+        .map((item) => detailsOf(new Tiff(bytes.slice(tiffStart(bytes, item), item.end))));
+      return found.find((details) => details.location) ?? found[0] ?? NOTHING;
     }
     for (let at = bytes.indexOf(0x45); at >= 0 && at + 16 < bytes.length; at = bytes.indexOf(0x45, at + 1)) {
       if (startsWith(bytes, at, 'Exif\0\0') && (startsWith(bytes, at + 6, 'II*\0') || startsWith(bytes, at + 6, 'MM\0*'))) {
@@ -192,12 +237,58 @@ function orientationOnly(orientation: number) {
   ]);
 }
 
+export const canClean = (bytes: Uint8Array) => isJpeg(bytes) || isHeif(bytes);
+
 /**
- * A copy of a JPEG without its location. The compressed picture is copied byte for byte, so nothing is lost in quality.
- * Only header blocks known to be safe are kept: anything else (XMP, IPTC, maker blocks, a second picture after the
- * first) can repeat the location. `everything` also drops the date and camera, but keeps which way up the picture is.
+ * A copy of a JPEG or HEIC photo without its location. The compressed picture is copied byte for byte, so nothing is
+ * lost in quality. `everything` also drops the date and camera, but keeps which way up the picture is.
  */
 export function withoutLocation(bytes: Uint8Array, everything = false): Uint8Array<ArrayBuffer> {
+  const result = isHeif(bytes) ? cleanHeif(bytes, everything) : cleanJpeg(bytes, everything);
+  // Read the copy back rather than trust the steps before.
+  const check = readDetails(result);
+  if (!check || check.location) throw new Error('Location still there');
+  return result;
+}
+
+const NO_NOTES = '<x:xmpmeta xmlns:x="adobe:ns:meta/"/>';
+/** Notes in a HEIC file that can repeat the place, or with `everything` the date, camera or author. */
+const PLACE = /gps|location|city|state|country|place/i;
+const ANYTHING = /date|time|make|model|creator|artist|author|lens|serial|software|description|title|subject|person/i;
+
+/**
+ * In a HEIC file the details sit at fixed positions, so they are blanked where they are. Extra blocks after the
+ * picture, such as the video of a motion photo, are blanked whole because they can hold a location too.
+ */
+function cleanHeif(bytes: Uint8Array, everything: boolean) {
+  const result = new Uint8Array(bytes);
+  const { top, items } = readHeif(result);
+  for (const box of top) {
+    if (box.type === 'moov') throw new Error('Image sequence');
+    if (['ftyp', 'meta', 'mdat', 'free', 'skip'].includes(box.type)) continue;
+    result.fill(0, box.body, box.end);
+    result.set([0x66, 0x72, 0x65, 0x65], box.start + 4); // "free"
+  }
+  for (const item of items) {
+    if (item.kind === 'exif') {
+      cleanTiff(new Tiff(result.subarray(tiffStart(result, item), item.end)), everything);
+      continue;
+    }
+    const text = new TextDecoder().decode(result.subarray(item.start, item.end));
+    // Text that isn't plain XML, for example compressed, can't be checked, so it goes too.
+    if (!text.includes('<') || PLACE.test(text) || (everything && ANYTHING.test(text))) {
+      const length = item.end - item.start;
+      result.set(new TextEncoder().encode(NO_NOTES.padEnd(length).slice(0, length)), item.start);
+    }
+  }
+  return result;
+}
+
+/**
+ * Only JPEG header blocks known to be safe are kept: anything else (XMP, IPTC, maker blocks, a second picture after
+ * the first) can repeat the location.
+ */
+function cleanJpeg(bytes: Uint8Array, everything: boolean) {
   const { segments, imageStart, imageEnd } = readJpeg(bytes);
   const parts: Uint8Array[] = [bytes.subarray(0, 2)];
   let hasExif = false;
@@ -213,15 +304,7 @@ export function withoutLocation(bytes: Uint8Array, everything = false): Uint8Arr
       }
       const copy = bytes.slice(start, end);
       const tiff = new Tiff(copy.subarray(10));
-      const main = tiff.first();
-      const gps = tiff.child(main, TAG.gps);
-      if (gps) {
-        for (const entry of gps.entries) if (entry.bytes > 4) tiff.bytes.fill(0, entry.valueAt, entry.valueAt + entry.bytes);
-        tiff.bytes.fill(0, gps.at, gps.at + 2 + gps.entries.length * 12);
-      }
-      const exif = tiff.child(main, TAG.exif);
-      if (exif) tiff.remove(exif.at, TAG.makerNote);
-      tiff.remove(main.at, TAG.gps);
+      cleanTiff(tiff, false);
       parts.push(copy);
       continue;
     }
@@ -237,8 +320,5 @@ export function withoutLocation(bytes: Uint8Array, everything = false): Uint8Arr
     result.set(part, at);
     at += part.length;
   }
-  // Read the copy back rather than trust the steps above.
-  const check = readDetails(result);
-  if (!check || check.location) throw new Error('Location still there');
   return result;
 }

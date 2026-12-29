@@ -100,7 +100,6 @@ export default function SearchExamples({
             src={result.image}
             width={360}
             height={780}
-            unoptimized
             alt={'PhotoAgent · ' + t.results + ' · ' + result.text}
             className="h-auto max-h-[67vh] w-auto max-w-full rounded-3xl shadow-lg"
           />

@@ -102,7 +102,7 @@ export default async function PressPage({ params }: Props) {
               {shots.map((shot) => (
                 <figure key={shot.image}>
                   <Image
-                    unoptimized
+                    sizes="(max-width: 767px) 45vw, 260px"
                     src={shot.image}
                     alt={shot.text}
                     lang={shotLang}

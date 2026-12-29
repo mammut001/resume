@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import AppStoreButton from './AppStoreButton';
+import { comparison, comparisonPath } from './comparison';
 import Faq from './Faq';
 import GuideLinks from './GuideLinks';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -83,6 +84,9 @@ export default async function ToolPage({ id, lang, children }: { id: ToolId; lan
           <h2 className="pa-h2">{copy.appTitle}</h2>
           <p className="pa-lead my-5">{copy.app}</p>
           <AppStoreButton dict={dict.appStore} placement={id} />
+          <a className="mt-5 block font-semibold underline" href={comparisonPath(lang)}>
+            {comparison[lang].title} →
+          </a>
         </section>
         <Faq title={copy.faqTitle} items={copy.faq} />
         {lang === 'en' || lang === 'zh' ? (

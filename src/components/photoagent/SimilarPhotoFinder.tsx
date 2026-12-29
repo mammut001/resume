@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FinderUi as Ui } from './finder';
+import { drawPreview, makeCanvas, releaseCanvas, toThumbnail } from './photo-preview';
 import {
   SIGNATURE_SIZE,
   groupSimilar,
@@ -31,34 +32,11 @@ const SAMPLES = ['temple-1', 'temple-2', 'deer-1', 'deer-2', 'blossoms', 'fuji']
 /** The long edge used for the thumbnail and for measuring detail, so photos of any size compare fairly. */
 const PREVIEW = 480;
 
-function canvas(width: number, height: number) {
-  const element = document.createElement('canvas');
-  element.width = width;
-  element.height = height;
-  const context = element.getContext('2d', { willReadFrequently: true });
-  if (!context) throw new Error('No canvas');
-  context.imageSmoothingQuality = 'high';
-  return { element, context };
-}
-
 /** Reads one photo in the browser. Nothing here touches the network. */
 async function readPhoto(file: File, id: number): Promise<Photo> {
-  const url = URL.createObjectURL(file);
+  const preview = await drawPreview(file, PREVIEW);
+  const canvases = [preview.element];
   try {
-    const image = new Image();
-    await new Promise<void>((resolve, reject) => {
-      image.onload = () => resolve();
-      image.onerror = () => reject(new Error('Unreadable'));
-      image.src = url;
-    });
-    const { naturalWidth: width, naturalHeight: height } = image;
-    if (!width || !height) throw new Error('Unreadable');
-    const scale = PREVIEW / Math.max(width, height);
-    const preview = canvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
-    // Transparent pictures compare as they look on a white page.
-    preview.context.fillStyle = '#fff';
-    preview.context.fillRect(0, 0, preview.element.width, preview.element.height);
-    preview.context.drawImage(image, 0, 0, preview.element.width, preview.element.height);
     const { data } = preview.context.getImageData(0, 0, preview.element.width, preview.element.height);
     const gray = new Float32Array(data.length / 4);
     for (let i = 0; i < gray.length; i++) gray[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
@@ -66,28 +44,27 @@ async function readPhoto(file: File, id: number): Promise<Photo> {
     // Halve twice on the way down: browsers skip pixels when they shrink a picture a lot in one go.
     let step = preview.element;
     for (const size of [SIGNATURE_SIZE * 4, SIGNATURE_SIZE * 2, SIGNATURE_SIZE]) {
-      const next = canvas(size, size);
+      const next = makeCanvas(size, size);
+      canvases.push(next.element);
       next.context.drawImage(step, 0, 0, size, size);
       step = next.element;
     }
     const small = step.getContext('2d')!.getImageData(0, 0, SIGNATURE_SIZE, SIGNATURE_SIZE).data;
 
     const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-    const thumbnail = await new Promise<Blob | null>((resolve) => preview.element.toBlob(resolve, 'image/jpeg', 0.8));
-    if (!thumbnail) throw new Error('Unreadable');
     return {
       id,
       name: file.name,
       bytes: file.size,
-      width,
-      height,
-      thumbnail: URL.createObjectURL(thumbnail),
+      width: preview.width,
+      height: preview.height,
       hash: Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join(''),
       signature: signature(small),
       sharpness: sharpness(gray, preview.element.width, preview.element.height),
+      thumbnail: await toThumbnail(preview.element),
     };
   } finally {
-    URL.revokeObjectURL(url);
+    canvases.forEach(releaseCanvas);
   }
 }
 

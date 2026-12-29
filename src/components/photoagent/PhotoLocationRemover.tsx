@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { LocationUi } from './location-tool';
-import { isJpeg, readDetails, withoutLocation, type PhotoDetails } from './photo-location';
+import { canClean, readDetails, withoutLocation, type PhotoDetails } from './photo-location';
+import { drawPreview, releaseCanvas, toThumbnail } from './photo-preview';
 import { fill } from './site';
 
-type Photo = { id: number; file: File; preview: string; jpeg: boolean; details: PhotoDetails | null };
+type Photo = { id: number; file: File; canSave: boolean; details: PhotoDetails | null };
 
 /** Also stated in the page's questions. */
 const MAX_FILES = 100;
+const PREVIEW = 240;
 const SAMPLE = 'sample-with-location.jpg';
 
 const readBytes = async (file: File) => new Uint8Array(await file.arrayBuffer());
@@ -46,17 +48,18 @@ async function save(files: File[]) {
 
 export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lang: string }) {
   const [photos, setPhotos] = useState<Photo[]>([]);
+  const [previews, setPreviews] = useState<Record<number, string>>({});
   const [failed, setFailed] = useState<number[]>([]);
   const [everything, setEverything] = useState(false);
   const [truncated, setTruncated] = useState(false);
   const [dragging, setDragging] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const run = useRef(0);
-  const previews = useRef<string[]>([]);
+  const previewUrls = useRef<string[]>([]);
 
   function releasePreviews() {
-    previews.current.forEach((url) => URL.revokeObjectURL(url));
-    previews.current = [];
+    previewUrls.current.forEach((url) => URL.revokeObjectURL(url));
+    previewUrls.current = [];
   }
   useEffect(
     () => () => {
@@ -69,27 +72,37 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
   async function check(files: File[]) {
     if (!files.length) return;
     const current = ++run.current;
-    const read: Omit<Photo, 'preview'>[] = [];
+    const read: Photo[] = [];
     for (const [id, file] of files.slice(0, MAX_FILES).entries()) {
       const bytes = await readBytes(file).catch(() => new Uint8Array());
       if (run.current !== current) return;
-      read.push({ id, file, jpeg: isJpeg(bytes), details: readDetails(bytes) });
+      read.push({ id, file, canSave: canClean(bytes), details: readDetails(bytes) });
     }
     releasePreviews();
-    setPhotos(
-      read.map((photo) => {
-        const preview = URL.createObjectURL(photo.file);
-        previews.current.push(preview);
-        return { ...photo, preview };
-      }),
-    );
+    setPreviews({});
+    setPhotos(read);
     setFailed([]);
     setTruncated(files.length > MAX_FILES);
+    // The results are already on the page; the pictures follow one by one.
+    for (const { id, file } of read) {
+      try {
+        const { element } = await drawPreview(file, PREVIEW);
+        const url = await toThumbnail(element).finally(() => releaseCanvas(element));
+        if (run.current !== current) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        previewUrls.current.push(url);
+        setPreviews((all) => ({ ...all, [id]: url }));
+      } catch {
+        // This browser can't show the format: the space stays empty.
+      }
+    }
   }
 
   async function trySample() {
-    const response = await fetch(`/photoagent/finder/${SAMPLE}`);
-    if (response.ok) await check([new File([await response.blob()], SAMPLE, { type: 'image/jpeg' })]);
+    const response = await fetch(`/photoagent/finder/${SAMPLE}`).catch(() => null);
+    if (response?.ok) await check([new File([await response.blob()], SAMPLE, { type: 'image/jpeg' })]);
   }
 
   async function saveCopies(chosen: Photo[]) {
@@ -98,8 +111,8 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
     for (const { id, file } of chosen) {
       try {
         const copy = withoutLocation(await readBytes(file), everything);
-        const name = file.name.replace(/\.[^.]*$/, '');
-        copies.push(new File([copy], `${name}-no-location.jpg`, { type: 'image/jpeg' }));
+        const [, name, extension] = file.name.match(/^(.*?)(\.[^.]*)?$/)!;
+        copies.push(new File([copy], `${name}-no-location${extension ?? ''}`, { type: file.type || 'image/heic' }));
       } catch {
         bad.push(id);
       }
@@ -108,7 +121,7 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
     if (copies.length) await save(copies);
   }
 
-  const jpegs = photos.filter((photo) => photo.jpeg);
+  const savable = photos.filter((photo) => photo.canSave);
   return (
     <div>
       <div
@@ -158,7 +171,7 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
         {truncated && <p>{fill(ui.tooMany, { max: MAX_FILES })}</p>}
       </div>
 
-      {jpegs.length > 0 && (
+      {savable.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <label className="flex cursor-pointer items-center gap-2">
             <input
@@ -169,8 +182,8 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
             />
             {ui.everything}
           </label>
-          {jpegs.length > 1 && (
-            <button type="button" className="pa-btn-secondary" onClick={() => saveCopies(jpegs)}>
+          {savable.length > 1 && (
+            <button type="button" className="pa-btn-secondary" onClick={() => saveCopies(savable)}>
               {ui.saveAll}
             </button>
           )}
@@ -184,9 +197,13 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
           const coordinates = place && `${place.latitude.toFixed(5)}, ${place.longitude.toFixed(5)}`;
           return (
             <li key={photo.id} className="pa-clay flex min-w-0 gap-4 p-4" data-photo>
-              {/* A file on this device: next/image has nothing to optimize. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.preview} alt="" loading="lazy" className="size-24 shrink-0 rounded-lg object-cover" />
+              <div className="size-24 shrink-0 overflow-hidden rounded-lg bg-(--pa-coral-bg)">
+                {previews[photo.id] && (
+                  // A blob made on this device: next/image has nothing to optimize.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={previews[photo.id]} alt="" className="size-full object-cover" />
+                )}
+              </div>
               <div className="min-w-0 space-y-1 text-sm">
                 <p className="truncate" title={photo.file.name}>
                   {photo.file.name}
@@ -216,12 +233,12 @@ export default function PhotoLocationRemover({ ui, lang }: { ui: LocationUi; lan
                     {ui.camera}: {details.camera}
                   </p>
                 )}
-                {photo.jpeg ? (
+                {photo.canSave ? (
                   <button type="button" className="pa-btn-secondary mt-2 text-left" onClick={() => saveCopies([photo])}>
                     {ui.save}
                   </button>
                 ) : (
-                  <p>{ui.notJpeg}</p>
+                  <p>{ui.unsupported}</p>
                 )}
                 {failed.includes(photo.id) && <p role="alert">{ui.failed}</p>}
               </div>

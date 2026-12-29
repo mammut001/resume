@@ -23,7 +23,7 @@ export function GET() {
     '',
     '## PhotoAgent facts',
     '',
-    ...homeFaq.en!.items.flatMap(({ q, a }) => [`### ${q}`, '', a, '']),
+    ...homeFaq.en.items.flatMap(({ q, a }) => [`### ${q}`, '', a, '']),
     '## PhotoAgent pages',
     '',
     link('PhotoAgent', pageUrl('en'), 'overview, free and Pro features'),
