@@ -1,3 +1,4 @@
+import { dateTool } from './date-tool';
 import { finder } from './finder';
 import { locationTool } from './location-tool';
 import type { FaqItem } from './questions';
@@ -25,6 +26,7 @@ type Tool = { slug: string; date: string; copy: Record<Locale, ToolCopy> };
 export const tools = {
   finder: { slug: 'similar-photo-finder', date: '2026-12-29', copy: finder },
   location: { slug: 'photo-location-remover', date: '2026-12-29', copy: locationTool },
+  date: { slug: 'photo-date-changer', date: '2026-12-29', copy: dateTool },
 } satisfies Record<string, Tool>;
 
 export type ToolId = keyof typeof tools;

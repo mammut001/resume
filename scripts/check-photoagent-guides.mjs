@@ -299,7 +299,7 @@ const llms = await read("/llms.txt");
 const tags = { en: "en", zh: "zh-CN", ja: "ja", ko: "ko", es: "es", pt: "pt-BR", fr: "fr" };
 for (const lang of Object.keys(tags)) {
   const home = await read("/photoagent/" + lang);
-  for (const slug of ["similar-photo-finder", "photo-location-remover"]) {
+  for (const slug of ["similar-photo-finder", "photo-location-remover", "photo-date-changer"]) {
     const path = "/photoagent/" + lang + "/" + slug;
     const html = await read(path);
     const [tool, faq] = jsonLd(html)[0]["@graph"];
@@ -352,3 +352,29 @@ assert(!Buffer.from(cleaned).includes("Nara"));
 assert.equal(cleaned.length, heic.length);
 assert.deepEqual(readDetails(withoutLocation(heic, true)), { location: null, taken: null, camera: null });
 console.log("OK location remover, HEIC");
+
+// The date changer: a photo with a date, one without, and HEIC.
+const { canSetDate, parseTaken, withDate } = await import("../src/components/photoagent/photo-date.ts");
+const day = Date.UTC(1987, 5, 14, 9, 30, 5);
+const plain = new Uint8Array(await readFile(new URL("../public/photoagent/finder/fuji.jpg", import.meta.url)));
+assert.equal(readDetails(plain).taken, null);
+for (const photo of [samplePhoto, plain, withoutLocation(samplePhoto, true), heic]) {
+  assert(canSetDate(photo));
+  const old = readDetails(photo);
+  assert.deepEqual(readDetails(withDate(photo, day)), { ...old, taken: "1987:06:14 09:30:05" });
+}
+assert(!canSetDate(withoutLocation(heic, true)));
+assert.equal(parseTaken("0000:00:00 00:00:00"), null);
+assert.throws(() => withDate(samplePhoto, NaN));
+console.log("OK date changer");
+
+// Every page below a language's home page says where it sits.
+const listed = (await read("/sitemap.xml")).matchAll(/<loc>https:\/\/cv\.paytonpei\.top(\/photoagent\/(?:en|zh|ja|ko|es|pt|fr)\/[^<]+)/g);
+const inner = [...listed].map((m) => m[1]);
+assert(inner.length > 40);
+await Promise.all(inner.map(async (path) => {
+  const crumbs = jsonLd(await read(path)).filter((data) => data["@type"] === "BreadcrumbList");
+  assert.equal(crumbs.length, 1, path);
+  assert.equal(crumbs[0].itemListElement[1].item, "https://cv.paytonpei.top" + path);
+}));
+console.log("OK breadcrumbs on " + inner.length + " pages");

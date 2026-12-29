@@ -1,5 +1,6 @@
 import '@/components/photoagent/photoagent.css';
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/photoagent/Breadcrumbs';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { RESUME_DATA } from '@/data/resume-data';
@@ -52,6 +53,7 @@ export default async function PressPage({ params }: Props) {
   const email = RESUME_DATA.contact.email;
   return (
     <div className="pa-root min-h-screen px-5 pb-16">
+      <Breadcrumbs lang={lang} title={copy.title} path={pageUrl(lang, '/press')} />
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 py-7">
         <a href={pageUrl(lang)} className="text-xl font-bold">
           ← PhotoAgent

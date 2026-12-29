@@ -1,5 +1,6 @@
 import '@/components/photoagent/photoagent.css';
 import type { Metadata } from 'next';
+import Breadcrumbs from '@/components/photoagent/Breadcrumbs';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
@@ -178,6 +179,7 @@ export default async function Demo(props: Props) {
   const dict = await getDictionary(lang);
   return (
     <div className="pa-root min-h-screen">
+      <Breadcrumbs lang={lang} title={t.title} path={pageUrl(lang, '/demo')} />
       <div className="mx-auto max-w-5xl px-5 pb-16">
         <header className="flex items-center gap-3 py-6">
           <a href={pageUrl(lang)} className="flex items-center gap-2 text-xl font-bold">

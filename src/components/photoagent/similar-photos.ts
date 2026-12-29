@@ -86,23 +86,37 @@ function quarterTurn(grid: number[], edge: number, channels: number) {
   return turned;
 }
 
+function colorDifference(a: Signature, b: Signature) {
+  let sum = 0;
+  for (let i = 0; i < a.color.length; i++) sum += Math.abs(a.color[i] - b.color[i]);
+  return sum / a.color.length;
+}
+
+/** The colors are compared first: that is quick, and it settles most pairs. */
 function within(a: Signature, b: Signature, limit: (typeof LIMITS)[Strictness]) {
-  const difference = a.color.reduce((sum, n, i) => sum + Math.abs(n - b.color[i]), 0) / a.color.length;
-  return difference <= limit.color && correlation(a.gray, b.gray) >= limit.shape;
+  return colorDifference(a, b) <= limit.color && correlation(a.gray, b.gray) >= limit.shape;
+}
+
+/** The three sideways versions of a signature, worked out once for each photo. */
+const turns = new WeakMap<Signature, Signature[]>();
+function turned(signature: Signature) {
+  let versions = turns.get(signature);
+  if (!versions) {
+    versions = [];
+    let last = signature;
+    for (let i = 0; i < 3; i++) {
+      last = { gray: quarterTurn(last.gray, GRID, 1), color: quarterTurn(last.color, COLOR_GRID, 3) };
+      versions.push(last);
+    }
+    turns.set(signature, versions);
+  }
+  return versions;
 }
 
 export function looksAlike(a: Signature, b: Signature, strictness: Strictness) {
   if (within(a, b, LIMITS[strictness])) return true;
   // A copy saved sideways. Always the strict limits: three more tries would let too many strangers through.
-  let turned = b;
-  for (let i = 0; i < 3; i++) {
-    turned = {
-      gray: quarterTurn(turned.gray, GRID, 1),
-      color: quarterTurn(turned.color, COLOR_GRID, 3),
-    };
-    if (within(a, turned, LIMITS.close)) return true;
-  }
-  return false;
+  return turned(b).some((version) => within(a, version, LIMITS.close));
 }
 
 /**

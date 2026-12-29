@@ -2,6 +2,7 @@ import '@/components/photoagent/photoagent.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Breadcrumbs from '@/components/photoagent/Breadcrumbs';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
 import LanguageSwitcher from '@/components/photoagent/LanguageSwitcher';
 import ThemeToggle from '@/components/photoagent/ThemeToggle';
@@ -55,6 +56,7 @@ export default async function PhotoAgentChangelogPage({ params }: { params: Para
 
   return (
     <div className="pa-root min-h-screen" lang={HREFLANG[lang]}>
+      <Breadcrumbs lang={lang} title={copy.title} path={pageUrl(lang, '/changelog')} />
       <header className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-5 py-4 sm:px-8">
         <Link href={pageUrl(lang)} className="text-sm font-semibold text-(--pa-accent-text) hover:underline">
           {copy.back}

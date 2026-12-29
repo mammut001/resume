@@ -12,10 +12,12 @@ import { RESUME_DATA } from "@/data/resume-data";
 
 const EFFECTIVE_DATE = "2026-11-25";
 
+const DESCRIPTION =
+  "Help with PhotoAgent for iPhone: undo a deletion, photo access, downloading the image model, restoring a purchase, and how to contact us. 含中文说明。";
+
 export const metadata: Metadata = {
   title: "PhotoAgent Support",
-  description:
-    "Support, FAQ and contact information for PhotoAgent for iPhone.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/photoagent/support",
   },
@@ -24,13 +26,13 @@ export const metadata: Metadata = {
     siteName: "PhotoAgent",
     url: "/photoagent/support",
     title: "PhotoAgent Support",
-    description: "Support, FAQ and contact information for PhotoAgent for iPhone.",
+    description: DESCRIPTION,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "PhotoAgent Support",
-    description: "Support, FAQ and contact information for PhotoAgent for iPhone.",
+    description: DESCRIPTION,
     images: [OG_IMAGE],
   },
 };

@@ -1,5 +1,6 @@
 import '@/components/photoagent/photoagent.css';
 import type { Metadata } from 'next';
+import Breadcrumbs from './Breadcrumbs';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import AppStoreButton from './AppStoreButton';
@@ -55,6 +56,7 @@ export default async function ToolPage({ id, lang, children }: { id: ToolId; lan
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
+      <Breadcrumbs lang={lang} title={copy.title} path={toolPath(id, lang)} />
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
         <a href={pageUrl(lang)} className="mr-auto flex items-center gap-3 text-xl font-bold">
           <Image src={ICON_SRC} alt="" width={40} height={40} className="rounded-xl" />
