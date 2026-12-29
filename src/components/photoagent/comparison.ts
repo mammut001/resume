@@ -2,10 +2,11 @@ import { pageUrl, type Locale } from './site';
 
 export const comparisonPath = (lang: Locale) => pageUrl(lang, '/compare');
 /** When the page last changed. Prices and requirements were last checked on 2026-12-26, Apple's guides on 2026-12-28. */
-export const comparisonDate = '2026-12-28';
+export const comparisonDate = '2026-12-29';
 
 export const comparison = {
   en: {
+    metaTitle: 'iPhone photo cleaners compared: Cleanup, Swipewipe, PhotoAgent',
     title: 'Apple Photos, HashPhotos or PhotoAgent for iPhone?',
     intro:
       'Start with the task. Apple Photos can merge duplicates, HashPhotos saves a search as a smart album, and PhotoAgent lets you describe a batch to review.',
@@ -32,6 +33,7 @@ export const comparison = {
     more: 'See the recorded searches',
   },
   zh: {
+    metaTitle: 'iPhone 照片清理 App 对比：Cleanup、Swipewipe、PhotoAgent',
     title: '苹果照片、HashPhotos 和 PhotoAgent 怎么选？',
     intro:
       '要合并重复项，可以先用苹果照片。需要自动更新的智能相簿，可以试试 HashPhotos。想用一句话筛出一批照片再逐张审核，可以用 PhotoAgent。',
@@ -58,6 +60,7 @@ export const comparison = {
     more: '查看搜索实测',
   },
   pt: {
+    metaTitle: 'Apps para limpar fotos no iPhone: Cleanup, Swipewipe, PhotoAgent',
     title: 'Fotos da Apple, HashPhotos ou PhotoAgent no iPhone?',
     intro:
       'Para combinar duplicatas, comece pelo Fotos da Apple. Para manter um álbum atualizado, experimente o HashPhotos. Para revisar várias capturas com um pedido, use o PhotoAgent.',
@@ -84,6 +87,7 @@ export const comparison = {
     more: 'Ver o exemplo de Tóquio',
   },
   es: {
+    metaTitle: 'Apps para limpiar fotos en iPhone: Cleanup, Swipewipe, PhotoAgent',
     title: '¿Fotos de Apple, HashPhotos o PhotoAgent para el iPhone?',
     intro:
       'Para fusionar duplicados, empieza por Fotos de Apple. Para mantener un álbum actualizado, prueba HashPhotos. Para revisar capturas con una sola petición, usa PhotoAgent.',
@@ -110,6 +114,7 @@ export const comparison = {
     more: 'Ver el ejemplo de Tokio',
   },
   ja: {
+    metaTitle: 'iPhone の写真整理アプリ比較：Cleanup、Swipewipe、PhotoAgent',
     title: 'Apple の「写真」、HashPhotos、PhotoAgent：iPhone ではどれを使う？',
     intro:
       'やりたいことから選びましょう。重複項目の結合は Apple の「写真」、自動で更新されるアルバムは HashPhotos、ひと言で写真を集めて確認するなら PhotoAgent です。',
@@ -136,6 +141,7 @@ export const comparison = {
     more: '検索の記録を見る（英語）',
   },
   ko: {
+    metaTitle: 'iPhone 사진 정리 앱 비교: Cleanup, Swipewipe, PhotoAgent',
     title: 'Apple 사진 앱, HashPhotos, PhotoAgent: iPhone에서 무엇을 쓸까요?',
     intro:
       '하려는 일에 따라 고르세요. 중복 사진 병합은 Apple 사진 앱, 자동으로 업데이트되는 앨범은 HashPhotos, 한 문장으로 사진을 모아 확인하려면 PhotoAgent가 맞습니다.',
@@ -162,6 +168,7 @@ export const comparison = {
     more: '기록된 검색 보기(영어)',
   },
   fr: {
+    metaTitle: 'Trier ses photos sur iPhone : Cleanup, Swipewipe ou PhotoAgent',
     title: 'Photos d’Apple, HashPhotos ou PhotoAgent sur iPhone ?',
     intro:
       'Partez de ce que vous voulez faire. Photos d’Apple fusionne les doublons, HashPhotos garde un album à jour, et PhotoAgent rassemble des photos à partir d’une phrase pour que vous les vérifiiez.',

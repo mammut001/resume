@@ -138,6 +138,14 @@ const copy = {
   },
 };
 
+/** Shorter than the headings, so search results show them whole. */
+const metaTitles = {
+  en: 'Find iPhone photos by place and month',
+  zh: '试试按地点和月份找 iPhone 照片',
+  pt: 'Encontrar fotos no iPhone por data e local',
+  es: 'Buscar fotos en el iPhone por fecha y lugar',
+};
+
 async function language({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang) || !hasDemo(lang)) notFound();
@@ -149,7 +157,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { title, description } = copy[lang];
   const url = pageUrl(lang, '/demo');
   return {
-    title: title + ' | PhotoAgent',
+    title: metaTitles[lang] + ' | PhotoAgent',
     description,
     icons: { icon: ICON_SRC },
     alternates: {

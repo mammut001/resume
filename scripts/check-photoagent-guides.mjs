@@ -317,11 +317,9 @@ for (const lang of Object.keys(tags)) {
     assert(home.includes('href="' + path + '"'));
     console.log("OK", path);
   }
-  if (lang === "en" || lang === "zh") {
-    const [app, homeFaq] = jsonLd(home);
-    assert.deepEqual(app.offers.map((o) => o.price), [0, prices.US[1], prices.US[2]]);
-    checkFaq(home, homeFaq);
-  }
+  const [app, homeFaq] = jsonLd(home);
+  assert.deepEqual(app.offers.map((o) => o.price), [0, prices.US[1], prices.US[2]]);
+  checkFaq(home, homeFaq);
 }
 for (const lang of Object.keys(tags)) {
   const html = await read("/photoagent/" + lang + "/compare");
@@ -344,3 +342,13 @@ assert.deepEqual(readDetails(withoutLocation(samplePhoto, true)), { location: nu
 assert.equal(readDetails(new Uint8Array([1, 2, 3])), null);
 assert.throws(() => withoutLocation(samplePhoto.subarray(0, 5000)));
 console.log("OK location remover");
+
+// The same for HEIC, on a small CC0 photo with a location in its Exif and a city in its XMP.
+const heic = new Uint8Array(await readFile(new URL("fixtures/location.heic", import.meta.url)));
+const cleaned = withoutLocation(heic);
+assert(readDetails(heic).location && Buffer.from(heic).includes("Nara"));
+assert.deepEqual(readDetails(cleaned), { ...readDetails(heic), location: null });
+assert(!Buffer.from(cleaned).includes("Nara"));
+assert.equal(cleaned.length, heic.length);
+assert.deepEqual(readDetails(withoutLocation(heic, true)), { location: null, taken: null, camera: null });
+console.log("OK location remover, HEIC");

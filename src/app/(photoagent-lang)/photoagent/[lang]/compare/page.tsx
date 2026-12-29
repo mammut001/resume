@@ -13,6 +13,8 @@ import { applePhotos, applePhotosSource } from '@/components/photoagent/apple-ph
 import { comparisonFaq } from '@/components/photoagent/comparison-questions';
 import Faq from '@/components/photoagent/Faq';
 import { faqJsonLd } from '@/components/photoagent/questions';
+import ToolLinks from '@/components/photoagent/ToolLinks';
+import { toolsTitle } from '@/components/photoagent/tools';
 import PriceLine from '@/components/photoagent/PriceLine';
 import { priceFor } from '@/components/photoagent/prices';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
@@ -28,7 +30,7 @@ function language(lang: string) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = language((await params).lang);
-  const { title, intro: description } = comparison[lang];
+  const { metaTitle: title, intro: description } = comparison[lang];
   const url = comparisonPath(lang);
   return {
     title,
@@ -180,6 +182,10 @@ export default async function ComparePage({ params }: Props) {
           <AppStoreButton placement="compare" dict={dict.appStore} />
         </section>
         <Faq title={faq.title} items={faq.items} className="max-w-5xl" />
+        <section className="pa-section max-w-5xl">
+          <h2 className="pa-h2">{toolsTitle[lang]}</h2>
+          <ToolLinks lang={lang} />
+        </section>
       </main>
     </div>
   );

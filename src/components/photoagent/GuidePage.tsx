@@ -135,7 +135,6 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
           </div>
           <figure className="mx-auto max-w-64 self-start md:sticky md:top-8">
             <Image
-              unoptimized
               src={image}
               width={320}
               height={692}
