@@ -4,11 +4,10 @@ import {
 } from "@/components/photoagent/changelog";
 import { guidePath, guides, guideDates } from "@/components/photoagent/guides";
 import {
-  comparisonLocales,
   comparisonDate,
   comparisonPath,
-  hasComparison,
 } from "@/components/photoagent/comparison";
+import { demoLocales, hasDemo } from "@/components/photoagent/examples";
 import { toolList, toolPath } from "@/components/photoagent/tools";
 import { pressLocales, pressPath } from "@/components/photoagent/press";
 import type { MetadataRoute } from "next";
@@ -56,9 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   function productDate(lang: (typeof LOCALES)[number], subpath: string) {
     const dates = [publishedRelease];
     if (!subpath) dates.push(...toolList.map((tool) => tool.date));
-    if (lang === "pt" || (!subpath && hasComparison(lang)))
+    if (lang === "pt" || !subpath)
       dates.push(comparisonDate);
-    if (!subpath && hasComparison(lang)) dates.push("2026-12-27");
+    if (!subpath && hasDemo(lang)) dates.push("2026-12-27");
     if (!subpath && (lang === "en" || lang === "zh")) {
       dates.push(...guides.map((g) => guideDates(g.slug, lang).modified));
     }
@@ -219,22 +218,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ),
       },
     })),
-    ...comparisonLocales.map((lang) => ({
+    ...LOCALES.map((lang) => ({
       url: baseUrl + comparisonPath(lang),
       lastModified: new Date(comparisonDate),
       alternates: {
         languages: Object.fromEntries(
-          comparisonLocales.map((l) => [
+          LOCALES.map((l) => [
             HREFLANG[l],
             baseUrl + comparisonPath(l),
           ]),
         ),
       },
     })),
-    ...comparisonLocales.map(lang => ({
+    ...demoLocales.map(lang => ({
       url: baseUrl + "/photoagent/" + lang + "/demo",
       lastModified: new Date("2026-12-27"),
-      alternates: { languages: Object.fromEntries(comparisonLocales.map(l => [HREFLANG[l], baseUrl + pageUrl(l, "/demo")])) },
+      alternates: { languages: Object.fromEntries(demoLocales.map(l => [HREFLANG[l], baseUrl + pageUrl(l, "/demo")])) },
     })),
     {
       url: `${baseUrl}/photoagent/privacy`,

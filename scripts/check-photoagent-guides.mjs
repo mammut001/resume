@@ -201,6 +201,9 @@ for (const [lang, tag] of Object.entries({
   zh: "zh-CN",
   pt: "pt-BR",
   es: "es",
+  ja: "ja",
+  ko: "ko",
+  fr: "fr",
 })) {
   const home = "/photoagent/" + lang;
   const path = home + "/compare";
@@ -216,7 +219,7 @@ for (const [lang, tag] of Object.entries({
   for (const id of ["1510944943", "1277110040", "1583884012"])
     assert(page.includes("https://apps.apple.com/us/app/") && page.includes("/id" + id + '"'));
   assert(sitemap.includes("<loc>" + site + path + "</loc>"));
-  for (const other of ["pt", "es", "en", "zh"]) {
+  for (const other of ["pt", "es", "en", "zh", "ja", "ko", "fr"]) {
     assert(
       page.includes('href="' + site + "/photoagent/" + other + '/compare"'),
     );
@@ -237,7 +240,6 @@ for (const [lang, tag] of Object.entries({
   }
   console.log("OK", path);
 }
-await read("/photoagent/fr/compare", 404);
 for (const lang of ["en", "zh", "pt", "es"]) {
   const home = "/photoagent/" + lang;
   const path = home + "/press";
@@ -321,7 +323,7 @@ for (const lang of Object.keys(tags)) {
     checkFaq(home, homeFaq);
   }
 }
-for (const lang of ["en", "zh", "pt", "es"]) {
+for (const lang of Object.keys(tags)) {
   const html = await read("/photoagent/" + lang + "/compare");
   checkFaq(html, jsonLd(html)[0], 5);
 }

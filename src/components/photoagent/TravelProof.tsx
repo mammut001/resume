@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import { comparison, type ComparisonLocale } from './comparison';
-import { examples } from './examples';
+import { comparison } from './comparison';
+import { examples, type DemoLocale } from './examples';
 
 const notes = {
   en: 'Save the eight sample photos adapted from Wikimedia Commons (CC0). Give PhotoAgent access to just those photos and wait for indexing to finish.',
@@ -9,7 +9,7 @@ const notes = {
   es: 'Las fotos provienen de Wikimedia Commons (CC0). Las capturas muestran búsquedas en inglés. Toca para ampliar.',
 };
 
-export default function TravelProof({ lang }: { lang: ComparisonLocale }) {
+export default function TravelProof({ lang }: { lang: DemoLocale }) {
   const copy = comparison[lang];
   const recorded = lang === 'zh' ? 'zh' : 'en';
   const photos = examples.filter((item) => item.lang === recorded && item.group === 'travel').slice(0, 2);

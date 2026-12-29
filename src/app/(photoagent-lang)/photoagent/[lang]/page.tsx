@@ -1,5 +1,6 @@
 import { photoAgentApplication } from '@/components/photoagent/application';
-import { comparison, comparisonPath, hasComparison } from '@/components/photoagent/comparison';
+import { comparison, comparisonPath } from '@/components/photoagent/comparison';
+import { hasDemo } from '@/components/photoagent/examples';
 import Faq from '@/components/photoagent/Faq';
 import { faqJsonLd, homeFaq } from '@/components/photoagent/questions';
 import TravelProof from '@/components/photoagent/TravelProof';
@@ -114,12 +115,10 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
       <main id="top" className="min-h-screen bg-(--pa-page)">
         <Hero dict={dict.hero} appStore={dict.appStore} screenshotLocale={screenshotLocale} />
         <div>
-          {hasComparison(lang) && (
-            <a className="mx-auto block max-w-4xl px-5 py-4 text-center font-semibold underline" href={comparisonPath(lang)}>
-              {comparison[lang].title} →
-            </a>
-          )}
-          {hasComparison(lang) ? (
+          <a className="mx-auto block max-w-4xl px-5 py-4 text-center font-semibold underline" href={comparisonPath(lang)}>
+            {comparison[lang].title} →
+          </a>
+          {hasDemo(lang) ? (
             <TravelProof lang={lang} />
           ) : (
             <SearchDemo dict={dict.searchDemo} />

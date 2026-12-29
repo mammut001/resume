@@ -5,12 +5,11 @@ import {
   cleaners,
   cleanerSources,
   comparison,
-  comparisonLocales,
   comparisonPath,
-  hasComparison,
 } from '@/components/photoagent/comparison';
-import { HREFLANG, LANGUAGE_NAMES, isLocale, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
+import { HREFLANG, LANGUAGE_NAMES, LOCALES, isLocale, localeAlternates, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
+import { applePhotos, applePhotosSource } from '@/components/photoagent/apple-photos';
 import { comparisonFaq } from '@/components/photoagent/comparison-questions';
 import Faq from '@/components/photoagent/Faq';
 import { faqJsonLd } from '@/components/photoagent/questions';
@@ -21,10 +20,10 @@ import AppStoreButton from '@/components/photoagent/AppStoreButton';
 type Props = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return comparisonLocales.map((lang) => ({ lang }));
+  return LOCALES.map((lang) => ({ lang }));
 }
 function language(lang: string) {
-  if (!isLocale(lang) || !hasComparison(lang)) notFound();
+  if (!isLocale(lang)) notFound();
   return lang;
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -34,13 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: {
-      canonical: url,
-      languages: {
-        ...Object.fromEntries(comparisonLocales.map((l) => [HREFLANG[l], comparisonPath(l)])),
-        'x-default': comparisonPath('en'),
-      },
-    },
+    alternates: localeAlternates(lang, '/compare'),
     openGraph: { title, description, url, images: [OG_IMAGE] },
   };
 }
@@ -50,8 +43,9 @@ export default async function ComparePage({ params }: Props) {
   const copy = comparison[lang];
   const pricing = cleaners[lang];
   const dict = await getDictionary(lang);
+  const apple = applePhotos[lang];
   const faq = comparisonFaq[lang];
-  const appleLocale = { en: 'en-us', zh: 'zh-cn', es: 'es-lamr', pt: 'pt-br' }[lang];
+  const appleLocale = { en: 'en-us', zh: 'zh-cn', ja: 'ja-jp', ko: 'ko-kr', es: 'es-lamr', pt: 'pt-br', fr: 'fr-fr' }[lang];
   const sources = [
     ['Apple Photos', 'https://support.apple.com/' + appleLocale + '/guide/iphone/iph1978d9c23/ios'],
     ['HashPhotos', 'https://www.hashphotos.app/guides/feature/organize/smart-albums/'],
@@ -70,7 +64,7 @@ export default async function ComparePage({ params }: Props) {
           ← PhotoAgent
         </a>
         <nav className="flex flex-wrap gap-4 text-sm" aria-label={dict.footer.language}>
-          {comparisonLocales.map((l) => (
+          {LOCALES.map((l) => (
             <a
               key={l}
               href={comparisonPath(l)}
@@ -100,6 +94,37 @@ export default async function ComparePage({ params }: Props) {
           ))}
         </div>
         <p className="mt-5 text-sm text-(--pa-secondary)">{copy.note}</p>
+        <section className="mt-14" id="apple-photos">
+          <h2 className="max-w-4xl text-3xl font-bold">{apple.title}</h2>
+          <p className="mt-5 max-w-3xl leading-relaxed">{apple.intro}</p>
+          <div className="mt-6">
+            <table className="w-full table-fixed border-collapse text-left text-sm wrap-break-word hyphens-auto sm:text-base">
+              <thead>
+                <tr>
+                  {apple.columns.map((column) => (
+                    <th className="border-b border-current/20 py-3 pr-3 text-sm first:w-1/4 sm:pr-5" key={column} scope="col">
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[...apple.rows, [apple.cost, apple.apple, dict.pro.description] as const].map(([task, photos, agent]) => (
+                  <tr className="align-top" key={task}>
+                    <th className="border-b border-current/20 py-4 pr-3 sm:pr-5" scope="row">
+                      {task}
+                    </th>
+                    <td className="border-b border-current/20 py-4 pr-3 sm:pr-5">{photos}</td>
+                    <td className="border-b border-current/20 py-4 pr-3 sm:pr-5">{agent}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <a className="mt-3 inline-block text-sm underline" href={applePhotosSource}>
+            {apple.source}
+          </a>
+        </section>
         <section className="mt-14" id="pricing">
           <h2 className="max-w-4xl text-3xl font-bold">{pricing.title}</h2>
           <p className="mt-5 max-w-3xl leading-relaxed">{pricing.intro}</p>
@@ -141,7 +166,7 @@ export default async function ComparePage({ params }: Props) {
           <h2 className="text-3xl font-bold">{copy.proof}</h2>
           <p>{copy.result}</p>
           <div className="flex flex-wrap gap-5 underline">
-            <a href={pageUrl(lang, lang === 'pt' || lang === 'es' ? '#search' : '/demo')}>{copy.more}</a>
+            <a href={lang === 'pt' || lang === 'es' ? pageUrl(lang, '#search') : pageUrl(lang === 'zh' ? 'zh' : 'en', '/demo')}>{copy.more}</a>
             <a href="/photoagent/demo/japan.zip" download>
               {copy.sample}
             </a>
