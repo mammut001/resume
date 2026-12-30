@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useTheme } from "next-themes";
 
 // The page's background in each theme; kept in step with --kj-paper in kanjo.css.
-const CHROME = { light: "#fbfaf9", dark: "#0b0b0d" } as const;
+const CHROME = { light: "#e9f2f1", dark: "#071317" } as const;
 
 /** Switches the cv site's light and dark theme (next-themes), which the Kanjo palette follows. */
 export default function ThemeToggle({ label }: { label: string }) {

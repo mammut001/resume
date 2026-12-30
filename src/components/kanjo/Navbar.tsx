@@ -2,21 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { LanguageToggle, T } from "./Language";
 import ThemeToggle from "./ThemeToggle";
 import { ICON_SRC, KANJO_PATH } from "./site";
 
-export type NavLink = { href: string; label: string };
+export type NavLink = { href: string; en: string; zh: string };
 
 // A hash-only href is a same-page anchor, so it stays a plain <a>; anything else is a route.
-function NavItem({ href, label, onClick, className }: NavLink & { onClick?: () => void; className?: string }) {
+function NavItem({ href, en, zh, onClick, className }: NavLink & { onClick?: () => void; className?: string }) {
   return href.startsWith("#") ? (
     <a href={href} onClick={onClick} className={className}>
-      {label}
+      <T en={en} zh={zh} />
     </a>
   ) : (
     <Link href={href} onClick={onClick} className={className}>
-      {label}
+      <T en={en} zh={zh} />
     </Link>
   );
 }
@@ -35,11 +36,20 @@ export default function Navbar({
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header className="kj-header">
       <div className="kj-wrap kj-header-inner">
         <Link href={KANJO_PATH} className="kj-brand">
-          <Image src={ICON_SRC} alt="" width={28} height={28} className="size-7 rounded-[7px]" />
+          <Image src={ICON_SRC} alt="" width={32} height={32} className="size-8 rounded-[9px]" />
           Kanjo
         </Link>
 
@@ -50,6 +60,7 @@ export default function Navbar({
         </nav>
 
         <div className="kj-header-right">
+          <LanguageToggle />
           <ThemeToggle label={themeLabel} />
           {cta ? (
             <span className="kj-header-cta">

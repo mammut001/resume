@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AppleLogo from "@/components/photoagent/AppleLogo";
+import { T } from "./Language";
 import {
   APP_STORE_LIVE,
   APP_STORE_URL,
@@ -13,7 +14,7 @@ import {
   GITHUB_URL,
 } from "./site";
 
-type Platform = "default" | "mac" | "windows" | "mobile";
+type Platform = "default" | "mac" | "windows" | "ios" | "android";
 type ShareStatus = "idle" | "copied" | "failed";
 
 type NavigatorWithUserAgentData = Navigator & {
@@ -34,7 +35,8 @@ function detectPlatform(): Platform {
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
   const isIPadOS = maxTouchPoints > 1 && (/Mac/i.test(platform) || /Macintosh/i.test(ua));
   const isAndroid = /Android/i.test(ua);
-  if (isIOS || isIPadOS || isAndroid) return "mobile";
+  if (isIOS || isIPadOS) return "ios";
+  if (isAndroid) return "android";
 
   if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows";
   if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) return "mac";
@@ -103,15 +105,6 @@ function ShareIcon() {
   );
 }
 
-function StackedLabel({ en, zh }: { en: string; zh: string }) {
-  return (
-    <span className="kj-btn-stack">
-      <span>{en}</span>{" "}
-      <span className="kj-btn-stack-zh">{zh}</span>
-    </span>
-  );
-}
-
 export default function HeroDownload({ latestVersion }: { latestVersion: string | null }) {
   const platform = useSyncExternalStore(subscribe, detectPlatform, getServerSnapshot);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
@@ -156,117 +149,122 @@ export default function HeroDownload({ latestVersion }: { latestVersion: string 
     showShareStatus(legacyCopyText(url) ? "copied" : "failed");
   };
 
+  const onPhone = platform === "ios" || platform === "android";
+
   return (
-    <div className="mt-8">
-      <div className="flex flex-wrap items-center gap-3">
-        {platform === "mobile" ? (
+    <div className="kj-download">
+      <div className="kj-download-buttons">
+        {onPhone ? (
           <>
-            <button type="button" onClick={handleShare} className="kj-btn-primary w-full sm:w-auto">
+            <button type="button" onClick={handleShare} className="kj-btn-primary">
               <ShareIcon />
-              <StackedLabel en="Send this page to your computer" zh="把这个页面发到电脑" />
+              <T en="Send this page to your computer" zh="把这个页面发到电脑" />
             </button>
-            {APP_STORE_LIVE ? (
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kj-btn-secondary w-full sm:w-auto"
-              >
+            {platform === "ios" && APP_STORE_LIVE ? (
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="kj-btn-secondary">
                 <AppleLogo className="size-4 shrink-0" />
-                <StackedLabel en="Download on the App Store" zh="App Store 下载" />
+                <T en="Get the iPhone app" zh="下载 iPhone 版" />
               </a>
-            ) : (
-              <span aria-disabled="true" className="kj-btn-disabled w-full justify-center text-center sm:w-auto">
-                <AppleLogo className="size-4 shrink-0" />
-                <StackedLabel en="App Store" zh="即将上架" />
-              </span>
-            )}
+            ) : null}
           </>
         ) : (
           <>
             <a
               href={DOWNLOAD_MAC_PATH}
-              className={platform === "mac" ? "kj-btn-primary" : "kj-btn-secondary"}
+              className={platform === "windows" ? "kj-btn-secondary kj-order-last" : "kj-btn-primary"}
             >
               <DownloadIcon />
-              Download for Mac · Mac 下载
+              <T en="Download for Mac" zh="下载 Mac 版" />
             </a>
             <a
               href={DOWNLOAD_WINDOWS_PATH}
               className={platform === "windows" ? "kj-btn-primary" : "kj-btn-secondary"}
             >
               <DownloadIcon />
-              Download for Windows · Windows 下载
+              <T en="Download for Windows" zh="下载 Windows 版" />
             </a>
-            {platform === "windows" ? (
-              <a
-                href={DOWNLOAD_WINDOWS_ARM64_PATH}
-                className="kj-link text-[14px]"
-                aria-label="Download for Windows Arm64 · Windows Arm64 下载"
-              >
-                Arm64
-              </a>
-            ) : null}
           </>
         )}
       </div>
 
-      {platform === "mobile" ? (
-        <p
-          role="status"
-          aria-live="polite"
-          className={
-            shareStatus === "idle"
-              ? "kj-body text-[var(--kj-ink)]"
-              : "kj-body mt-3 text-[var(--kj-ink)]"
-          }
-        >
-          {shareStatus === "copied"
-            ? "Link copied · 已复制链接"
-            : shareStatus === "failed"
-              ? "Couldn't copy link — copy the URL from your address bar. · 无法复制，请从地址栏复制链接。"
-              : ""}
+      {onPhone ? (
+        <p role="status" aria-live="polite" className="kj-download-status">
+          {shareStatus === "copied" ? (
+            <T en="Link copied" zh="已复制链接" />
+          ) : shareStatus === "failed" ? (
+            <T
+              en="Couldn't copy the link. Copy the URL from your address bar."
+              zh="无法复制，请从地址栏复制链接。"
+            />
+          ) : null}
         </p>
       ) : null}
 
-      <p className="kj-body mt-4 max-w-[62ch]">
-        {platform === "windows"
-          ? "Kanjo for Windows can't sync to iPhone yet."
-          : "Install Kanjo on your Mac and turn on Sync to iCloud in Settings → Sync. Then open Kanjo on your iPhone. If it is already open, close it and open it again."}
-      </p>
-      <p className="kj-body max-w-[62ch]" lang="zh-CN">
-        {platform === "windows"
-          ? "Windows 版暂时不能同步到 iPhone。"
-          : "在 Mac 上装好 Kanjo，再到「设置 → 同步」打开「同步到 iCloud」。然后打开 iPhone 版 Kanjo；如果已经开着，关掉重开一次。"}
+      <p className="kj-body kj-download-hint">
+        {platform === "windows" ? (
+          <T en="Kanjo for Windows can't sync to iPhone yet." zh="Windows 版暂时不能同步到 iPhone。" />
+        ) : platform === "android" ? (
+          <T
+            en="Kanjo runs on Mac and Windows, with a companion app for iPhone. There is no Android app."
+            zh="Kanjo 运行在 Mac 和 Windows 上，另有 iPhone 配套 App，没有 Android 版。"
+          />
+        ) : platform === "ios" ? (
+          <T
+            en="The iPhone app shows what your Mac works out. Install Kanjo on the Mac, turn on Sync to iCloud in Settings → Sync, then close and reopen Kanjo here."
+            zh="iPhone 版展示 Mac 算出的结果。先在 Mac 上装好 Kanjo，在「设置 → 同步」打开「同步到 iCloud」，再把这里的 Kanjo 关掉重开。"
+          />
+        ) : (
+          <T
+            en="Got the iPhone app too? Turn on Sync to iCloud on the Mac, in Settings → Sync."
+            zh="也装了 iPhone 版？在 Mac 的「设置 → 同步」里打开「同步到 iCloud」。"
+          />
+        )}
       </p>
 
-      <p className="mt-3 text-[15px] text-[var(--kj-muted)]">
-        {platform === "mobile" ? (
+      <ul className="kj-download-links">
+        {onPhone ? (
           <>
-            <a href={DOWNLOAD_MAC_PATH} className="kj-link">
-              Kanjo for Mac · Mac 版下载
-            </a>
-            {" · "}
-            <a href={DOWNLOAD_WINDOWS_PATH} className="kj-link">
-              Kanjo for Windows · Windows 版下载
-            </a>
+            <li>
+              <a href={DOWNLOAD_MAC_PATH} className="kj-link">
+                <T en="Mac installer" zh="Mac 安装包" />
+              </a>
+            </li>
+            <li>
+              <a href={DOWNLOAD_WINDOWS_PATH} className="kj-link">
+                <T en="Windows installer" zh="Windows 安装包" />
+              </a>
+            </li>
           </>
-        ) : APP_STORE_LIVE ? (
-          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
-            App Store · App Store 下载
+        ) : null}
+        {platform === "windows" ? (
+          <li>
+            <a href={DOWNLOAD_WINDOWS_ARM64_PATH} className="kj-link">
+              <T en="Windows on Arm64" zh="Windows Arm64 版" />
+            </a>
+          </li>
+        ) : null}
+        {!onPhone && APP_STORE_LIVE ? (
+          <li>
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+              <T en="iPhone app" zh="iPhone 版" />
+            </a>
+          </li>
+        ) : null}
+        <li>
+          <Link href={CHANGELOG_PATH} className="kj-link">
+            {latestVersion ? (
+              <T en={`What's new in ${latestVersion}`} zh={`${latestVersion} 更新内容`} />
+            ) : (
+              <T en="Changelog" zh="更新日志" />
+            )}
+          </Link>
+        </li>
+        <li>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
+            GitHub
           </a>
-        ) : (
-          "App Store · 即将上架"
-        )}
-        {" · "}
-        <Link href={CHANGELOG_PATH} className="kj-link">
-          {latestVersion ? `v${latestVersion} Changelog · 更新日志` : "Changelog · 更新日志"}
-        </Link>
-        {" · "}
-        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
-          GitHub
-        </a>
-      </p>
+        </li>
+      </ul>
     </div>
   );
 }
