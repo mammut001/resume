@@ -1,60 +1,60 @@
 {
   "schema_version": 1,
   "kind": "kanjo-public-summary",
-  "generated_at": "2026-12-22T20:21:58Z",
-  "generated_by": "kanjo 0.6.22",
+  "generated_at": "2026-12-30T04:14:30Z",
+  "generated_by": "kanjo 0.6.27",
   "timezone": "America/Montreal",
   "currency": "USD",
   "cost_note": "API-equivalent cost estimated from public API prices. Not actual subscription spend.",
   "all_time": {
     "period": "all",
     "first_day": "2026-06-28",
-    "last_day": "2026-12-22",
+    "last_day": "2026-12-29",
     "tokens": {
-      "input": 1526565041,
-      "output": 314542538,
-      "cache_read": 72257634249,
-      "cache_write": 534679999,
-      "total": 74633421827
+      "input": 1637444163,
+      "output": 423719399,
+      "cache_read": 81144401379,
+      "cache_write": 1148867480,
+      "total": 84354432421
     },
-    "cost_usd": 18965.35,
+    "cost_usd": 23540.12,
     "by_provider": [
       {
         "provider": "anthropic",
         "label": "Anthropic",
         "tokens": {
-          "input": 13859534,
-          "output": 129007358,
-          "cache_read": 38713385945,
-          "cache_write": 534662826,
-          "total": 39390915663
+          "input": 37763252,
+          "output": 213731791,
+          "cache_read": 47174298657,
+          "cache_write": 1148850307,
+          "total": 48574644007
         },
-        "cost_usd": 12096.58,
+        "cost_usd": 15274.15,
         "models": [
           {
             "model": "claude-opus-5.5",
-            "tokens_total": 25526224212,
-            "cost_usd": 8031.51
+            "tokens_total": 26765085626,
+            "cost_usd": 8474.39
           },
           {
             "model": "claude-sonnet-5.5",
-            "tokens_total": 10499030189,
-            "cost_usd": 2936.94
+            "tokens_total": 12462532713,
+            "cost_usd": 2582.57
+          },
+          {
+            "model": "claude-opus-5.6",
+            "tokens_total": 4472275936,
+            "cost_usd": 2872.27
           },
           {
             "model": "claude-haiku-5.5",
-            "tokens_total": 1866046993,
-            "cost_usd": 168.8
+            "tokens_total": 3041937993,
+            "cost_usd": 290.61
           },
           {
-            "model": "claude-fable-5.2",
-            "tokens_total": 640080234,
-            "cost_usd": 380.21
-          },
-          {
-            "model": "claude-fable-5.1",
-            "tokens_total": 411126050,
-            "cost_usd": 347.7
+            "model": "claude-sonnet-5.6",
+            "tokens_total": 718643166,
+            "cost_usd": 288.22
           }
         ]
       },
@@ -62,18 +62,18 @@
         "provider": "google",
         "label": "Google",
         "tokens": {
-          "input": 903567703,
-          "output": 107251769,
-          "cache_read": 15661398766,
+          "input": 991128389,
+          "output": 129142604,
+          "cache_read": 16414408908,
           "cache_write": 0,
-          "total": 16672218238
+          "total": 17534679901
         },
-        "cost_usd": 2942.96,
+        "cost_usd": 3939.45,
         "models": [
           {
             "model": "gemini-3.8-flash",
             "tokens_total": 10693732010,
-            "cost_usd": 1364.34
+            "cost_usd": 1500.78
           },
           {
             "model": "gemini-4-hydrogen",
@@ -81,19 +81,19 @@
             "cost_usd": 535.29
           },
           {
+            "model": "gemini-4-helium",
+            "tokens_total": 982410689,
+            "cost_usd": 675.96
+          },
+          {
             "model": "gemini-4-argon",
             "tokens_total": 803313085,
-            "cost_usd": 250.21
+            "cost_usd": 500.42
           },
           {
             "model": "gemini-default",
             "tokens_total": 618235323,
             "cost_usd": 248.48
-          },
-          {
-            "model": "gemini-3-flash-a",
-            "tokens_total": 517779223,
-            "cost_usd": 46.64
           }
         ]
       },
@@ -101,18 +101,18 @@
         "provider": "openai",
         "label": "OpenAI",
         "tokens": {
-          "input": 268578461,
-          "output": 23831394,
-          "cache_read": 12307464671,
+          "input": 264504406,
+          "output": 23599340,
+          "cache_read": 12230483099,
           "cache_write": 17173,
-          "total": 12599891699
+          "total": 12518604018
         },
-        "cost_usd": 2046.74,
+        "cost_usd": 2036.85,
         "models": [
           {
             "model": "gpt-5.6-luna",
-            "tokens_total": 3269136920,
-            "cost_usd": 88.7
+            "tokens_total": 3049416704,
+            "cost_usd": 82.79
           },
           {
             "model": "gpt-6.1-sol",
@@ -121,18 +121,18 @@
           },
           {
             "model": "gpt-6-luna",
-            "tokens_total": 1799586161,
-            "cost_usd": 24.23
+            "tokens_total": 1800412176,
+            "cost_usd": 24.31
           },
           {
             "model": "gpt-6.1-terra",
             "tokens_total": 1254542293,
-            "cost_usd": 306.68
+            "cost_usd": 90.43
           },
           {
             "model": "muse-spark-1.3-contributor",
-            "tokens_total": 1001722678,
-            "cost_usd": 2.95
+            "tokens_total": 1000811379,
+            "cost_usd": 2.88
           }
         ]
       },
@@ -140,18 +140,18 @@
         "provider": "xai",
         "label": "xAI",
         "tokens": {
-          "input": 173544667,
-          "output": 34030897,
-          "cache_read": 2858715136,
+          "input": 181660533,
+          "output": 37012066,
+          "cache_read": 3038813056,
           "cache_write": 0,
-          "total": 3066290700
+          "total": 3257485655
         },
-        "cost_usd": 1683.27,
+        "cost_usd": 2098.88,
         "models": [
           {
             "model": "grok-4.7",
-            "tokens_total": 2227994201,
-            "cost_usd": 1165.73
+            "tokens_total": 2419189156,
+            "cost_usd": 1581.33
           },
           {
             "model": "grok-4.6",
@@ -167,30 +167,6 @@
             "model": "grok",
             "tokens_total": 0,
             "cost_usd": 0.0
-          }
-        ]
-      },
-      {
-        "provider": "meta",
-        "label": "Meta",
-        "tokens": {
-          "input": 104513886,
-          "output": 5208408,
-          "cache_read": 1066936370,
-          "cache_write": 0,
-          "total": 1176658664
-        },
-        "cost_usd": 14.06,
-        "models": [
-          {
-            "model": "muse-spark-1.3-contributor",
-            "tokens_total": 1175816399,
-            "cost_usd": 13.6
-          },
-          {
-            "model": "muse-spark-1.2",
-            "tokens_total": 842265,
-            "cost_usd": 0.45
           }
         ]
       },
@@ -214,6 +190,30 @@
         ]
       },
       {
+        "provider": "meta",
+        "label": "Meta",
+        "tokens": {
+          "input": 99886793,
+          "output": 5020886,
+          "cache_read": 636664298,
+          "cache_write": 0,
+          "total": 741571977
+        },
+        "cost_usd": 12.69,
+        "models": [
+          {
+            "model": "muse-spark-1.3-contributor",
+            "tokens_total": 740729712,
+            "cost_usd": 12.24
+          },
+          {
+            "model": "muse-spark-1.2",
+            "tokens_total": 842265,
+            "cost_usd": 0.45
+          }
+        ]
+      },
+      {
         "provider": "minimax",
         "label": "MiniMax",
         "tokens": {
@@ -223,7 +223,7 @@
           "cache_write": 0,
           "total": 331965650
         },
-        "cost_usd": 19.73,
+        "cost_usd": 19.25,
         "models": [
           {
             "model": "minimax-m3",
@@ -233,7 +233,7 @@
           {
             "model": "minimax-m3.1-flash",
             "tokens_total": 53382077,
-            "cost_usd": 0.96
+            "cost_usd": 0.48
           },
           {
             "model": "minimax-m2.7",
@@ -262,17 +262,17 @@
           "cache_write": 0,
           "total": 204601652
         },
-        "cost_usd": 3.15,
+        "cost_usd": 2.99,
         "models": [
           {
             "model": "deepseek-v4.1-flash",
             "tokens_total": 108195431,
-            "cost_usd": 1.16
+            "cost_usd": 0.97
           },
           {
             "model": "deepseek-v4-flash",
             "tokens_total": 96029015,
-            "cost_usd": 1.94
+            "cost_usd": 1.97
           },
           {
             "model": "deepseek-flash",
@@ -340,17 +340,17 @@
           "cache_write": 0,
           "total": 71226090
         },
-        "cost_usd": 14.43,
+        "cost_usd": 12.47,
         "models": [
           {
             "model": "kimi-k2.7-code",
             "tokens_total": 46042778,
-            "cost_usd": 9.29
+            "cost_usd": 7.89
           },
           {
             "model": "kimi-k2.6",
             "tokens_total": 25183312,
-            "cost_usd": 5.14
+            "cost_usd": 4.58
           }
         ]
       },
@@ -364,17 +364,17 @@
           "cache_write": 0,
           "total": 69914834
         },
-        "cost_usd": 6.4,
+        "cost_usd": 5.36,
         "models": [
           {
             "model": "glm-5.3-flash",
             "tokens_total": 41393400,
-            "cost_usd": 2.41
+            "cost_usd": 0.82
           },
           {
             "model": "glm-5.2",
             "tokens_total": 28521434,
-            "cost_usd": 3.99
+            "cost_usd": 4.54
           },
           {
             "model": "glm-5.3",
@@ -403,7 +403,7 @@
           {
             "model": "qwen3.7-plus",
             "tokens_total": 195977,
-            "cost_usd": 0.04
+            "cost_usd": 0.03
           }
         ]
       }
@@ -412,56 +412,56 @@
       {
         "agent": "claude",
         "label": "Claude Code",
-        "tokens_total": 39246860906,
-        "cost_usd": 12010.44,
+        "tokens_total": 48412316424,
+        "cost_usd": 15184.23,
         "models": [
           "claude-opus-5.5",
           "claude-sonnet-5.5",
+          "claude-opus-5.6",
           "claude-haiku-5.5",
+          "claude-sonnet-5.6",
           "claude-fable-5.2",
           "claude-fable-5.1",
-          "claude-opus-5-6",
-          "claude-sonnet-5-6",
           "claude-sonnet-5"
         ]
       },
       {
         "agent": "antigravity",
         "label": "Antigravity",
-        "tokens_total": 16813584480,
-        "cost_usd": 3025.96,
+        "tokens_total": 17694318969,
+        "cost_usd": 4026.23,
         "models": [
           "gemini-3.8-flash",
           "gemini-4-hydrogen",
+          "gemini-4-helium",
           "gemini-4-argon",
           "gemini-default",
           "gemini-3-flash-a",
           "gemini-3.6-flash",
-          "gemini-4-neon",
-          "gemini-3.7-flash"
+          "gemini-4-neon"
         ]
       },
       {
         "agent": "codex",
         "label": "Codex CLI",
-        "tokens_total": 13034598488,
-        "cost_usd": 2047.91,
+        "tokens_total": 12518224120,
+        "cost_usd": 2036.66,
         "models": [
           "gpt-5.6-luna",
           "gpt-6.1-sol",
           "gpt-6-luna",
-          "muse-spark-1.3-contributor",
           "gpt-6.1-terra",
+          "muse-spark-1.3-contributor",
           "gpt-5.6-sol",
           "gpt-6.2-sol",
-          "gpt-5.6-terra"
+          "gpt-6.3-astra"
         ]
       },
       {
         "agent": "grok",
         "label": "Grok CLI",
-        "tokens_total": 3059843146,
-        "cost_usd": 1680.37,
+        "tokens_total": 3251038101,
+        "cost_usd": 2095.97,
         "models": [
           "grok-4.7",
           "grok-4.6",
@@ -498,7 +498,7 @@
         "agent": "opencode",
         "label": "OpenCode",
         "tokens_total": 492029947,
-        "cost_usd": 39.61,
+        "cost_usd": 37.38,
         "models": [
           "minimax-m3",
           "deepseek-v4.1-flash",
@@ -514,7 +514,7 @@
         "agent": "minimax",
         "label": "MiniMax",
         "tokens_total": 148636576,
-        "cost_usd": 10.31,
+        "cost_usd": 10.32,
         "models": [
           "minimax-m3",
           "minimax-m2.7"
@@ -524,7 +524,7 @@
         "agent": "workbuddy",
         "label": "WorkBuddy",
         "tokens_total": 133825935,
-        "cost_usd": 19.79,
+        "cost_usd": 18.35,
         "models": [
           "kimi-k2.7-code",
           "hy3",
@@ -546,7 +546,7 @@
         "agent": "qwen",
         "label": "Qwen Code",
         "tokens_total": 20481950,
-        "cost_usd": 9.49,
+        "cost_usd": 9.48,
         "models": [
           "qwen3.8-max",
           "qwen3.7-plus"
@@ -578,7 +578,7 @@
         "agent": "zcode",
         "label": "ZCode",
         "tokens_total": 1031979,
-        "cost_usd": 0.24,
+        "cost_usd": 0.27,
         "models": [
           "glm-5.2"
         ]
@@ -645,50 +645,50 @@
       {
         "model": "claude-opus-5.5",
         "provider": "anthropic",
-        "tokens_total": 25526224212,
-        "cost_usd": 8031.51
+        "tokens_total": 26765085626,
+        "cost_usd": 8474.39
+      },
+      {
+        "model": "claude-sonnet-5.5",
+        "provider": "anthropic",
+        "tokens_total": 12462532713,
+        "cost_usd": 2582.57
       },
       {
         "model": "gemini-3.8-flash",
         "provider": "google",
         "tokens_total": 10693732010,
-        "cost_usd": 1364.34
+        "cost_usd": 1500.78
       },
       {
-        "model": "claude-sonnet-5.5",
+        "model": "claude-opus-5.6",
         "provider": "anthropic",
-        "tokens_total": 10499030189,
-        "cost_usd": 2936.94
+        "tokens_total": 4472275936,
+        "cost_usd": 2872.27
       },
       {
         "model": "gpt-5.6-luna",
         "provider": "openai",
-        "tokens_total": 3269136920,
-        "cost_usd": 88.7
+        "tokens_total": 3049416704,
+        "cost_usd": 82.79
+      },
+      {
+        "model": "claude-haiku-5.5",
+        "provider": "anthropic",
+        "tokens_total": 3041937993,
+        "cost_usd": 290.61
+      },
+      {
+        "model": "grok-4.7",
+        "provider": "xai",
+        "tokens_total": 2419189156,
+        "cost_usd": 1581.33
       },
       {
         "model": "gemini-4-hydrogen",
         "provider": "google",
         "tokens_total": 2287584593,
         "cost_usd": 535.29
-      },
-      {
-        "model": "grok-4.7",
-        "provider": "xai",
-        "tokens_total": 2227994201,
-        "cost_usd": 1165.73
-      },
-      {
-        "model": "muse-spark-1.3-contributor",
-        "provider": "meta",
-        "tokens_total": 2177539077,
-        "cost_usd": 16.55
-      },
-      {
-        "model": "gpt-6.1-sol",
-        "provider": "openai",
-        "tokens_total": 2117034710,
-        "cost_usd": 300.42
       }
     ],
     "models_used": [
@@ -701,12 +701,12 @@
       "claude-haiku-4.5",
       "claude-haiku-5.5",
       "claude-opus-4.6",
-      "claude-opus-5-6",
       "claude-opus-5.5",
+      "claude-opus-5.6",
       "claude-sonnet-4.6",
       "claude-sonnet-5",
-      "claude-sonnet-5-6",
       "claude-sonnet-5.5",
+      "claude-sonnet-5.6",
       "codex-auto-review",
       "custom_model",
       "deepseek-flash",
@@ -714,6 +714,7 @@
       "deepseek-v4-pro",
       "deepseek-v4-pro-0813",
       "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-1017",
       "gemini-3-flash-a",
       "gemini-3-flash-medium-a",
       "gemini-3.1-pro-preview",
@@ -738,7 +739,9 @@
       "gpt-5-mini",
       "gpt-5.5",
       "gpt-5.6-luna",
+      "gpt-5.6-luna-fast",
       "gpt-5.6-sol",
+      "gpt-5.6-sol-fast",
       "gpt-5.6-terra",
       "gpt-6-astra",
       "gpt-6-luna",
@@ -899,7 +902,7 @@
         "cache_write": 1295775,
         "total": 4162386337
       },
-      "cost_usd": 761.8,
+      "cost_usd": 786.16,
       "by_provider": [
         {
           "provider": "openai",
@@ -911,7 +914,7 @@
             "cache_write": 0,
             "total": 2068515367
           },
-          "cost_usd": 328.4,
+          "cost_usd": 352.65,
           "models": [
             {
               "model": "gpt-5.6-luna",
@@ -931,7 +934,7 @@
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 126533649,
-              "cost_usd": 62.18
+              "cost_usd": 86.4
             },
             {
               "model": "codex-auto-review",
@@ -950,7 +953,7 @@
             "cache_write": 0,
             "total": 1543199121
           },
-          "cost_usd": 348.2,
+          "cost_usd": 348.18,
           "models": [
             {
               "model": "gemini-default",
@@ -989,7 +992,7 @@
             "cache_write": 0,
             "total": 278583573
           },
-          "cost_usd": 18.76,
+          "cost_usd": 18.77,
           "models": [
             {
               "model": "minimax-m3",
@@ -1013,12 +1016,12 @@
             "cache_write": 0,
             "total": 91239942
           },
-          "cost_usd": 1.82,
+          "cost_usd": 1.85,
           "models": [
             {
               "model": "deepseek-v4-flash",
               "tokens_total": 91239942,
-              "cost_usd": 1.82
+              "cost_usd": 1.85
             }
           ]
         },
@@ -1032,7 +1035,7 @@
             "cache_write": 0,
             "total": 62714581
           },
-          "cost_usd": 27.88,
+          "cost_usd": 27.87,
           "models": [
             {
               "model": "qwen3.8-max",
@@ -1042,7 +1045,7 @@
             {
               "model": "qwen3.7-plus",
               "tokens_total": 195977,
-              "cost_usd": 0.04
+              "cost_usd": 0.03
             }
           ]
         },
@@ -1095,12 +1098,12 @@
             "cache_write": 0,
             "total": 28521434
           },
-          "cost_usd": 3.99,
+          "cost_usd": 4.54,
           "models": [
             {
               "model": "glm-5.2",
               "tokens_total": 28521434,
-              "cost_usd": 3.99
+              "cost_usd": 4.54
             }
           ]
         },
@@ -1143,17 +1146,17 @@
             "cache_write": 0,
             "total": 15480243
           },
-          "cost_usd": 3.36,
+          "cost_usd": 2.91,
           "models": [
             {
               "model": "kimi-k2.7-code",
               "tokens_total": 10601907,
-              "cost_usd": 2.28
+              "cost_usd": 1.96
             },
             {
               "model": "kimi-k2.6",
               "tokens_total": 4878336,
-              "cost_usd": 1.08
+              "cost_usd": 0.95
             }
           ]
         },
@@ -1182,7 +1185,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 2067868349,
-          "cost_usd": 328.21,
+          "cost_usd": 352.44,
           "models": [
             "gpt-5.6-luna",
             "gpt-5.6-terra",
@@ -1195,7 +1198,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 1562299046,
-          "cost_usd": 362.35,
+          "cost_usd": 362.34,
           "models": [
             "gemini-default",
             "gemini-3-flash-a",
@@ -1211,7 +1214,7 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 285362955,
-          "cost_usd": 34.99,
+          "cost_usd": 35.02,
           "models": [
             "minimax-m3",
             "deepseek-v4-flash",
@@ -1226,7 +1229,7 @@
           "agent": "minimax",
           "label": "MiniMax",
           "tokens_total": 148636576,
-          "cost_usd": 10.31,
+          "cost_usd": 10.32,
           "models": [
             "minimax-m3",
             "minimax-m2.7"
@@ -1236,7 +1239,7 @@
           "agent": "workbuddy",
           "label": "WorkBuddy",
           "tokens_total": 78080088,
-          "cost_usd": 8.72,
+          "cost_usd": 8.79,
           "models": [
             "hy3",
             "glm-5.2",
@@ -1279,7 +1282,7 @@
           "agent": "zcode",
           "label": "ZCode",
           "tokens_total": 1031979,
-          "cost_usd": 0.24,
+          "cost_usd": 0.27,
           "models": [
             "glm-5.2"
           ]
@@ -1341,7 +1344,7 @@
           "model": "gpt-5.6-sol",
           "provider": "openai",
           "tokens_total": 126533649,
-          "cost_usd": 62.18
+          "cost_usd": 86.4
         }
       ],
       "models_used": [
@@ -1390,7 +1393,7 @@
         "cache_write": 0,
         "total": 2877067514
       },
-      "cost_usd": 632.76,
+      "cost_usd": 715.32,
       "by_provider": [
         {
           "provider": "openai",
@@ -1402,7 +1405,7 @@
             "cache_write": 0,
             "total": 1826271023
           },
-          "cost_usd": 291.49,
+          "cost_usd": 375.56,
           "models": [
             {
               "model": "gpt-5.6-luna",
@@ -1412,7 +1415,7 @@
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 377882815,
-              "cost_usd": 210.4
+              "cost_usd": 294.47
             },
             {
               "model": "gpt-5.6-terra",
@@ -1489,17 +1492,17 @@
             "cache_write": 0,
             "total": 55745847
           },
-          "cost_usd": 11.07,
+          "cost_usd": 9.56,
           "models": [
             {
               "model": "kimi-k2.7-code",
               "tokens_total": 35440871,
-              "cost_usd": 7.01
+              "cost_usd": 5.93
             },
             {
               "model": "kimi-k2.6",
               "tokens_total": 20304976,
-              "cost_usd": 4.06
+              "cost_usd": 3.63
             }
           ]
         },
@@ -1595,7 +1598,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 1826271023,
-          "cost_usd": 291.5,
+          "cost_usd": 375.57,
           "models": [
             "gpt-5.6-luna",
             "gpt-5.6-sol",
@@ -1630,7 +1633,7 @@
           "agent": "workbuddy",
           "label": "WorkBuddy",
           "tokens_total": 55745847,
-          "cost_usd": 11.07,
+          "cost_usd": 9.56,
           "models": [
             "kimi-k2.7-code",
             "kimi-k2.6"
@@ -1690,7 +1693,7 @@
           "model": "gpt-5.6-sol",
           "provider": "openai",
           "tokens_total": 377882815,
-          "cost_usd": 210.4
+          "cost_usd": 294.47
         },
         {
           "model": "gemini-3.7-flash",
@@ -1748,35 +1751,35 @@
       "first_day": "2026-09-01",
       "last_day": "2026-09-30",
       "tokens": {
-        "input": 232721513,
-        "output": 16575210,
-        "cache_read": 5547487642,
+        "input": 221765792,
+        "output": 15906311,
+        "cache_read": 4886325503,
         "cache_write": 6247186,
-        "total": 5803031551
+        "total": 5130244792
       },
-      "cost_usd": 956.96,
+      "cost_usd": 1002.66,
       "by_provider": [
         {
           "provider": "openai",
           "label": "OpenAI",
           "tokens": {
-            "input": 40075846,
-            "output": 5268118,
-            "cache_read": 2615603711,
+            "input": 33747218,
+            "output": 4786741,
+            "cache_read": 2384713644,
             "cache_write": 0,
-            "total": 2660947675
+            "total": 2423247603
           },
-          "cost_usd": 315.28,
+          "cost_usd": 329.35,
           "models": [
             {
               "model": "muse-spark-1.3-contributor",
-              "tokens_total": 1001722678,
-              "cost_usd": 2.95
+              "tokens_total": 1000811379,
+              "cost_usd": 2.88
             },
             {
               "model": "gpt-5.6-luna",
-              "tokens_total": 649278549,
-              "cost_usd": 17.42
+              "tokens_total": 429558333,
+              "cost_usd": 11.51
             },
             {
               "model": "gpt-6-luna",
@@ -1790,8 +1793,8 @@
             },
             {
               "model": "gpt-5.6-sol",
-              "tokens_total": 271528785,
-              "cost_usd": 135.49
+              "tokens_total": 233347672,
+              "cost_usd": 160.95
             }
           ]
         },
@@ -1805,12 +1808,12 @@
             "cache_write": 0,
             "total": 1175203139
           },
-          "cost_usd": 161.49,
+          "cost_usd": 177.36,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 1161515042,
-              "cost_usd": 158.63
+              "cost_usd": 174.49
             },
             {
               "model": "gemini-3.7-flash",
@@ -1828,18 +1831,18 @@
           "provider": "meta",
           "label": "Meta",
           "tokens": {
-            "input": 71357524,
-            "output": 1259330,
-            "cache_read": 941237429,
+            "input": 66730431,
+            "output": 1071808,
+            "cache_read": 510965357,
             "cache_write": 0,
-            "total": 1013854283
+            "total": 578767596
           },
-          "cost_usd": 9.27,
+          "cost_usd": 7.91,
           "models": [
             {
               "model": "muse-spark-1.3-contributor",
-              "tokens_total": 1013854283,
-              "cost_usd": 9.27
+              "tokens_total": 578767596,
+              "cost_usd": 7.91
             }
           ]
         },
@@ -1853,7 +1856,7 @@
             "cache_write": 0,
             "total": 531696049
           },
-          "cost_usd": 323.14,
+          "cost_usd": 340.26,
           "models": [
             {
               "model": "grok-4.6",
@@ -1863,7 +1866,7 @@
             {
               "model": "grok-4.7",
               "tokens_total": 130031916,
-              "cost_usd": 68.5
+              "cost_usd": 85.63
             },
             {
               "model": "grok-4.5",
@@ -1950,24 +1953,24 @@
         {
           "agent": "codex",
           "label": "Codex CLI",
-          "tokens_total": 3096034362,
-          "cost_usd": 316.64,
+          "tokens_total": 2423247603,
+          "cost_usd": 329.35,
           "models": [
             "muse-spark-1.3-contributor",
             "gpt-5.6-luna",
             "gpt-6-luna",
             "gpt-6-sol",
             "gpt-5.6-sol",
-            "gpt-6-astra",
             "gpt-reserve",
-            "gpt-6.1-sol"
+            "gpt-5.6-luna-fast",
+            "gpt-6-astra"
           ]
         },
         {
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 1186897699,
-          "cost_usd": 169.82,
+          "cost_usd": 185.69,
           "models": [
             "gemini-3.8-flash",
             "gemini-3.7-flash",
@@ -1993,7 +1996,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 531696049,
-          "cost_usd": 323.14,
+          "cost_usd": 340.26,
           "models": [
             "grok-4.6",
             "grok-4.7",
@@ -2034,20 +2037,20 @@
         {
           "model": "muse-spark-1.3-contributor",
           "provider": "meta",
-          "tokens_total": 2015576961,
-          "cost_usd": 12.22
+          "tokens_total": 1579578975,
+          "cost_usd": 10.79
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 1161515042,
-          "cost_usd": 158.63
+          "cost_usd": 174.49
         },
         {
           "model": "gpt-5.6-luna",
           "provider": "openai",
-          "tokens_total": 649278549,
-          "cost_usd": 17.42
+          "tokens_total": 429558333,
+          "cost_usd": 11.51
         },
         {
           "model": "grok-4.6",
@@ -2076,8 +2079,8 @@
         {
           "model": "gpt-5.6-sol",
           "provider": "openai",
-          "tokens_total": 271528785,
-          "cost_usd": 135.49
+          "tokens_total": 233347672,
+          "cost_usd": 160.95
         }
       ],
       "models_used": [
@@ -2089,7 +2092,9 @@
         "gemini-3.7-flash",
         "gemini-3.8-flash",
         "gpt-5.6-luna",
+        "gpt-5.6-luna-fast",
         "gpt-5.6-sol",
+        "gpt-5.6-sol-fast",
         "gpt-6-astra",
         "gpt-6-luna",
         "gpt-6-sol",
@@ -2112,45 +2117,45 @@
       "first_day": "2026-10-01",
       "last_day": "2026-10-31",
       "tokens": {
-        "input": 403920417,
-        "output": 91150202,
-        "cache_read": 18869285031,
-        "cache_write": 130289801,
-        "total": 19494645451
+        "input": 408368216,
+        "output": 92026564,
+        "cache_read": 19250305558,
+        "cache_write": 149223296,
+        "total": 19899923634
       },
-      "cost_usd": 4702.58,
+      "cost_usd": 4882.57,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 1988745,
-            "output": 32455166,
-            "cache_read": 8989862252,
-            "cache_write": 130272628,
-            "total": 9154578791
+            "input": 6436544,
+            "output": 33331528,
+            "cache_read": 9370882779,
+            "cache_write": 149206123,
+            "total": 9559856974
           },
-          "cost_usd": 3089.34,
+          "cost_usd": 3118.43,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 7732385515,
-              "cost_usd": 2482.74
+              "tokens_total": 8092746565,
+              "cost_usd": 2578.59
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 729726008,
-              "cost_usd": 234.89
+              "tokens_total": 730442472,
+              "cost_usd": 164.33
             },
             {
               "model": "claude-fable-5.1",
-              "tokens_total": 393920623,
-              "cost_usd": 331.89
+              "tokens_total": 394526329,
+              "cost_usd": 332.84
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 298546645,
-              "cost_usd": 39.81
+              "tokens_total": 342141608,
+              "cost_usd": 42.67
             }
           ]
         },
@@ -2164,17 +2169,17 @@
             "cache_write": 0,
             "total": 5903523700
           },
-          "cost_usd": 774.1,
+          "cost_usd": 888.1,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 5744893005,
-              "cost_usd": 733.45
+              "cost_usd": 806.79
             },
             {
               "model": "gemini-4-argon",
               "tokens_total": 158630695,
-              "cost_usd": 40.65
+              "cost_usd": 81.31
             }
           ]
         },
@@ -2188,7 +2193,7 @@
             "cache_write": 17173,
             "total": 3301900924
           },
-          "cost_usd": 407.02,
+          "cost_usd": 339.99,
           "models": [
             {
               "model": "gpt-6.1-sol",
@@ -2203,7 +2208,7 @@
             {
               "model": "gpt-6.1-terra",
               "tokens_total": 385861035,
-              "cost_usd": 95.62
+              "cost_usd": 28.58
             },
             {
               "model": "gpt-6-astra",
@@ -2227,12 +2232,12 @@
             "cache_write": 0,
             "total": 812772445
           },
-          "cost_usd": 424.21,
+          "cost_usd": 530.26,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 812772445,
-              "cost_usd": 424.21
+              "cost_usd": 530.26
             },
             {
               "model": "grok",
@@ -2270,12 +2275,12 @@
             "cache_write": 0,
             "total": 53382077
           },
-          "cost_usd": 0.96,
+          "cost_usd": 0.48,
           "models": [
             {
               "model": "minimax-m3.1-flash",
               "tokens_total": 53382077,
-              "cost_usd": 0.96
+              "cost_usd": 0.48
             }
           ]
         },
@@ -2289,12 +2294,12 @@
             "cache_write": 0,
             "total": 41381591
           },
-          "cost_usd": 2.41,
+          "cost_usd": 0.82,
           "models": [
             {
               "model": "glm-5.3-flash",
               "tokens_total": 41381591,
-              "cost_usd": 2.41
+              "cost_usd": 0.82
             }
           ]
         },
@@ -2347,12 +2352,12 @@
             "cache_write": 0,
             "total": 30846826
           },
-          "cost_usd": 0.31,
+          "cost_usd": 0.26,
           "models": [
             {
               "model": "deepseek-v4.1-flash",
               "tokens_total": 30846826,
-              "cost_usd": 0.31
+              "cost_usd": 0.26
             }
           ]
         }
@@ -2361,8 +2366,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 9140242171,
-          "cost_usd": 3081.1,
+          "tokens_total": 9545520354,
+          "cost_usd": 3111.17,
           "models": [
             "claude-opus-5.5",
             "claude-sonnet-5.5",
@@ -2374,7 +2379,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 5917860320,
-          "cost_usd": 782.34,
+          "cost_usd": 895.36,
           "models": [
             "gemini-3.8-flash",
             "gemini-4-argon",
@@ -2386,7 +2391,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 3301866564,
-          "cost_usd": 407.01,
+          "cost_usd": 339.98,
           "models": [
             "gpt-6.1-sol",
             "gpt-6-luna",
@@ -2401,7 +2406,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 812772445,
-          "cost_usd": 424.21,
+          "cost_usd": 530.26,
           "models": [
             "grok-4.7",
             "grok"
@@ -2425,7 +2430,7 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 125610494,
-          "cost_usd": 3.68,
+          "cost_usd": 1.56,
           "models": [
             "minimax-m3.1-flash",
             "glm-5.3-flash",
@@ -2455,14 +2460,14 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 7732385515,
-          "cost_usd": 2482.74
+          "tokens_total": 8092746565,
+          "cost_usd": 2578.59
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 5744893005,
-          "cost_usd": 733.45
+          "cost_usd": 806.79
         },
         {
           "model": "gpt-6.1-sol",
@@ -2480,25 +2485,25 @@
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 812772445,
-          "cost_usd": 424.21
+          "cost_usd": 530.26
         },
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 729726008,
-          "cost_usd": 234.89
+          "tokens_total": 730442472,
+          "cost_usd": 164.33
         },
         {
           "model": "claude-fable-5.1",
           "provider": "anthropic",
-          "tokens_total": 393920623,
-          "cost_usd": 331.89
+          "tokens_total": 394526329,
+          "cost_usd": 332.84
         },
         {
           "model": "gpt-6.1-terra",
           "provider": "openai",
           "tokens_total": 385861035,
-          "cost_usd": 95.62
+          "cost_usd": 28.58
         }
       ],
       "models_used": [
@@ -2534,45 +2539,45 @@
       "first_day": "2026-11-01",
       "last_day": "2026-11-30",
       "tokens": {
-        "input": 412324988,
-        "output": 145789625,
-        "cache_read": 30875262750,
-        "cache_write": 293160403,
-        "total": 31726537766
+        "input": 418653812,
+        "output": 150057306,
+        "cache_read": 31910370389,
+        "cache_write": 363783967,
+        "total": 32842865474
       },
-      "cost_usd": 8582.67,
+      "cost_usd": 8807.55,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 5945296,
-            "output": 75008397,
-            "cache_read": 21849772078,
-            "cache_write": 293160403,
-            "total": 22223886174
+            "input": 12274120,
+            "output": 79276078,
+            "cache_read": 22884879717,
+            "cache_write": 363783967,
+            "total": 23340213882
           },
-          "cost_usd": 6648.6,
+          "cost_usd": 6659.9,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 16506251943,
-              "cost_usd": 5066.45
+              "tokens_total": 17352939317,
+              "cost_usd": 5404.55
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 3560361838,
-              "cost_usd": 1061.67
+              "tokens_total": 3612161629,
+              "cost_usd": 721.45
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 1499986732,
-              "cost_usd": 124.47
+              "tokens_total": 1704734011,
+              "cost_usd": 133.32
             },
             {
               "model": "claude-fable-5.2",
-              "tokens_total": 640080234,
-              "cost_usd": 380.21
+              "tokens_total": 653173498,
+              "cost_usd": 384.78
             },
             {
               "model": "claude-fable-5.1",
@@ -2591,12 +2596,12 @@
             "cache_write": 0,
             "total": 6030094772
           },
-          "cost_usd": 1080.66,
+          "cost_usd": 1350.23,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 3787323963,
-              "cost_usd": 472.27
+              "cost_usd": 519.49
             },
             {
               "model": "gemini-4-hydrogen",
@@ -2606,12 +2611,12 @@
             {
               "model": "gemini-4-argon",
               "tokens_total": 644682390,
-              "cost_usd": 209.56
+              "cost_usd": 419.12
             },
             {
               "model": "gemini-3.8-flash-r",
               "tokens_total": 102066027,
-              "cost_usd": 15.48
+              "cost_usd": 17.03
             },
             {
               "model": "gemini-4-neon",
@@ -2630,12 +2635,12 @@
             "cache_write": 0,
             "total": 1840841089
           },
-          "cost_usd": 381.3,
+          "cost_usd": 232.07,
           "models": [
             {
               "model": "gpt-6.1-terra",
               "tokens_total": 868681258,
-              "cost_usd": 211.07
+              "cost_usd": 61.84
             },
             {
               "model": "gpt-6.1-sol",
@@ -2688,12 +2693,12 @@
             "cache_write": 0,
             "total": 696359326
           },
-          "cost_usd": 373.48,
+          "cost_usd": 466.85,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 696359326,
-              "cost_usd": 373.48
+              "cost_usd": 466.85
             },
             {
               "model": "grok",
@@ -2712,12 +2717,12 @@
             "cache_write": 0,
             "total": 76804753
           },
-          "cost_usd": 0.88,
+          "cost_usd": 0.75,
           "models": [
             {
               "model": "deepseek-v4.1-flash",
               "tokens_total": 76515469,
-              "cost_usd": 0.83
+              "cost_usd": 0.7
             },
             {
               "model": "deepseek-v4-flash",
@@ -2728,6 +2733,11 @@
               "model": "deepseek-v4-pro",
               "tokens_total": 54203,
               "cost_usd": 0.04
+            },
+            {
+              "model": "deepseek-v4.1-flash-1017",
+              "tokens_total": 0,
+              "cost_usd": 0.0
             }
           ]
         },
@@ -2856,8 +2866,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 22138901525,
-          "cost_usd": 6606.78,
+          "tokens_total": 23255229233,
+          "cost_usd": 6619.98,
           "models": [
             "claude-opus-5.5",
             "claude-sonnet-5.5",
@@ -2870,7 +2880,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 6115079421,
-          "cost_usd": 1122.49,
+          "cost_usd": 1390.17,
           "models": [
             "gemini-3.8-flash",
             "gemini-4-hydrogen",
@@ -2886,7 +2896,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 1840841089,
-          "cost_usd": 381.3,
+          "cost_usd": 232.07,
           "models": [
             "gpt-6.1-terra",
             "gpt-6.1-sol",
@@ -2908,7 +2918,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 696359326,
-          "cost_usd": 373.48,
+          "cost_usd": 466.85,
           "models": [
             "grok-4.7",
             "grok"
@@ -2918,7 +2928,7 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 76474845,
-          "cost_usd": 0.83,
+          "cost_usd": 0.69,
           "models": [
             "deepseek-v4.1-flash",
             "mimo-v2.6-flash",
@@ -2926,8 +2936,8 @@
             "glm-5.3-flash",
             "iceman-free",
             "deepseek-v4-pro",
-            "glm-5.3",
-            "kimi-k2.7-code"
+            "deepseek-v4.1-flash-1017",
+            "glm-5.3"
           ]
         },
         {
@@ -2958,26 +2968,26 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 16506251943,
-          "cost_usd": 5066.45
+          "tokens_total": 17352939317,
+          "cost_usd": 5404.55
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 3787323963,
-          "cost_usd": 472.27
+          "cost_usd": 519.49
         },
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 3560361838,
-          "cost_usd": 1061.67
+          "tokens_total": 3612161629,
+          "cost_usd": 721.45
         },
         {
           "model": "claude-haiku-5.5",
           "provider": "anthropic",
-          "tokens_total": 1499986732,
-          "cost_usd": 124.47
+          "tokens_total": 1704734011,
+          "cost_usd": 133.32
         },
         {
           "model": "gemini-4-hydrogen",
@@ -2989,7 +2999,7 @@
           "model": "gpt-6.1-terra",
           "provider": "openai",
           "tokens_total": 868681258,
-          "cost_usd": 211.07
+          "cost_usd": 61.84
         },
         {
           "model": "step-5-preview",
@@ -3001,7 +3011,7 @@
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 696359326,
-          "cost_usd": 373.48
+          "cost_usd": 466.85
         }
       ],
       "models_used": [
@@ -3015,6 +3025,7 @@
         "deepseek-v4-flash",
         "deepseek-v4-pro",
         "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
         "gemini-3.8-flash",
         "gemini-3.8-flash-r",
         "gemini-4-argon",
@@ -3045,52 +3056,52 @@
     {
       "period": "2026-12",
       "first_day": "2026-12-01",
-      "last_day": "2026-12-22",
+      "last_day": "2026-12-29",
       "tokens": {
-        "input": 167664813,
-        "output": 41498651,
-        "cache_read": 10254203560,
-        "cache_write": 103655805,
-        "total": 10567022829
+        "input": 278723033,
+        "output": 146200368,
+        "cache_read": 18386004663,
+        "cache_write": 628286227,
+        "total": 19439214291
       },
-      "cost_usd": 3325.25,
+      "cost_usd": 7342.53,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 1974921,
-            "output": 20331747,
-            "cache_read": 7483682575,
-            "cache_write": 103655805,
-            "total": 7609645048
+            "input": 15102016,
+            "output": 99912137,
+            "cache_read": 14528467121,
+            "cache_write": 628286227,
+            "total": 15271767501
           },
-          "cost_usd": 2191.88,
+          "cost_usd": 5329.06,
           "models": [
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 6208942343,
-              "cost_usd": 1640.38
+              "tokens_total": 8119928612,
+              "cost_usd": 1696.79
             },
             {
-              "model": "claude-opus-5.5",
-              "tokens_total": 934044423,
-              "cost_usd": 348.23
-            },
-            {
-              "model": "claude-opus-5-6",
-              "tokens_total": 304529983,
-              "cost_usd": 166.4
-            },
-            {
-              "model": "claude-sonnet-5-6",
-              "tokens_total": 94614683,
-              "cost_usd": 32.36
+              "model": "claude-opus-5.6",
+              "tokens_total": 4472275936,
+              "cost_usd": 2872.27
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 67513616,
-              "cost_usd": 4.52
+              "tokens_total": 995062374,
+              "cost_usd": 114.62
+            },
+            {
+              "model": "claude-opus-5.5",
+              "tokens_total": 965857413,
+              "cost_usd": 357.16
+            },
+            {
+              "model": "claude-sonnet-5.6",
+              "tokens_total": 718643166,
+              "cost_usd": 288.22
             }
           ]
         },
@@ -3098,14 +3109,19 @@
           "provider": "google",
           "label": "Google",
           "tokens": {
-            "input": 125243850,
-            "output": 12744048,
-            "cache_read": 1330654838,
+            "input": 212804536,
+            "output": 34634883,
+            "cache_read": 2083664980,
             "cache_write": 0,
-            "total": 1468642736
+            "total": 2331104399
           },
-          "cost_usd": 513.81,
+          "cost_usd": 1110.86,
           "models": [
+            {
+              "model": "gemini-4-helium",
+              "tokens_total": 982410689,
+              "cost_usd": 675.96
+            },
             {
               "model": "gemini-4-hydrogen",
               "tokens_total": 946497541,
@@ -3113,18 +3129,13 @@
             },
             {
               "model": "gemini-4-neon",
-              "tokens_total": 317425048,
-              "cost_usd": 181.86
-            },
-            {
-              "model": "gemini-4-helium",
-              "tokens_total": 166735498,
-              "cost_usd": 111.16
+              "tokens_total": 364211520,
+              "cost_usd": 208.35
             },
             {
               "model": "gemini-flash-worker-agy",
               "tokens_total": 25625402,
-              "cost_usd": 2.29
+              "cost_usd": 8.06
             },
             {
               "model": "gemini-pro-orchestrator-neon",
@@ -3137,18 +3148,18 @@
           "provider": "openai",
           "label": "OpenAI",
           "tokens": {
-            "input": 13209916,
-            "output": 1190281,
-            "cache_read": 884348195,
+            "input": 15464489,
+            "output": 1439604,
+            "cache_read": 1038256690,
             "cache_write": 0,
-            "total": 898748392
+            "total": 1055160783
           },
-          "cost_usd": 319.99,
+          "cost_usd": 403.99,
           "models": [
             {
               "model": "gpt-6.3-astra",
-              "tokens_total": 440982210,
-              "cost_usd": 233.43
+              "tokens_total": 596568586,
+              "cost_usd": 317.36
             },
             {
               "model": "gpt-6.2-sol",
@@ -3157,8 +3168,8 @@
             },
             {
               "model": "gpt-6-luna",
-              "tokens_total": 47663964,
-              "cost_usd": 0.69
+              "tokens_total": 48489979,
+              "cost_usd": 0.76
             },
             {
               "model": "gpt-6.2-astra",
@@ -3171,18 +3182,18 @@
           "provider": "xai",
           "label": "xAI",
           "tokens": {
-            "input": 26837577,
-            "output": 7227625,
-            "cache_read": 554765312,
+            "input": 34953443,
+            "output": 10208794,
+            "cache_read": 734863232,
             "cache_write": 0,
-            "total": 588830514
+            "total": 780025469
           },
-          "cost_usd": 299.54,
+          "cost_usd": 498.59,
           "models": [
             {
               "model": "grok-4.7",
-              "tokens_total": 588830514,
-              "cost_usd": 299.54
+              "tokens_total": 780025469,
+              "cost_usd": 498.59
             },
             {
               "model": "grok",
@@ -3206,7 +3217,7 @@
             {
               "model": "deepseek-v4.1-flash",
               "tokens_total": 833136,
-              "cost_usd": 0.02
+              "cost_usd": 0.01
             },
             {
               "model": "deepseek-flash",
@@ -3220,6 +3231,11 @@
             },
             {
               "model": "deepseek-v4-pro-0813",
+              "tokens_total": 0,
+              "cost_usd": 0.0
+            },
+            {
+              "model": "deepseek-v4.1-flash-1017",
               "tokens_total": 0,
               "cost_usd": 0.0
             }
@@ -3278,36 +3294,36 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 7600465397,
-          "cost_usd": 2183.71,
+          "tokens_total": 15244315024,
+          "cost_usd": 5314.23,
           "models": [
             "claude-sonnet-5.5",
+            "claude-opus-5.6",
+            "claude-haiku-5.5",
             "claude-opus-5.5",
-            "claude-opus-5-6",
-            "claude-sonnet-5-6",
-            "claude-haiku-5.5"
+            "claude-sonnet-5.6"
           ]
         },
         {
           "agent": "antigravity",
           "label": "Antigravity",
-          "tokens_total": 1477822387,
-          "cost_usd": 521.98,
+          "tokens_total": 2358556876,
+          "cost_usd": 1125.69,
           "models": [
+            "gemini-4-helium",
             "gemini-4-hydrogen",
             "gemini-4-neon",
-            "gemini-4-helium",
             "gemini-flash-worker-agy",
-            "gemini-pro-orchestrator-neon",
             "claude-sonnet-5.5",
+            "gemini-pro-orchestrator-neon",
             "claude-opus-5.5"
           ]
         },
         {
           "agent": "codex",
           "label": "Codex CLI",
-          "tokens_total": 899071395,
-          "cost_usd": 320.01,
+          "tokens_total": 1055483786,
+          "cost_usd": 404.01,
           "models": [
             "gpt-6.3-astra",
             "gpt-6.2-sol",
@@ -3319,8 +3335,8 @@
         {
           "agent": "grok",
           "label": "Grok CLI",
-          "tokens_total": 588830514,
-          "cost_usd": 299.54,
+          "tokens_total": 780025469,
+          "cost_usd": 498.59,
           "models": [
             "grok-4.7",
             "grok"
@@ -3343,7 +3359,8 @@
           "models": [
             "deepseek-v4.1-flash",
             "deepseek-v4-pro",
-            "deepseek-v4-pro-0813"
+            "deepseek-v4-pro-0813",
+            "deepseek-v4.1-flash-1017"
           ]
         },
         {
@@ -3389,8 +3406,32 @@
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 6208942343,
-          "cost_usd": 1640.38
+          "tokens_total": 8119928612,
+          "cost_usd": 1696.79
+        },
+        {
+          "model": "claude-opus-5.6",
+          "provider": "anthropic",
+          "tokens_total": 4472275936,
+          "cost_usd": 2872.27
+        },
+        {
+          "model": "claude-haiku-5.5",
+          "provider": "anthropic",
+          "tokens_total": 995062374,
+          "cost_usd": 114.62
+        },
+        {
+          "model": "gemini-4-helium",
+          "provider": "google",
+          "tokens_total": 982410689,
+          "cost_usd": 675.96
+        },
+        {
+          "model": "claude-opus-5.5",
+          "provider": "anthropic",
+          "tokens_total": 965857413,
+          "cost_usd": 357.16
         },
         {
           "model": "gemini-4-hydrogen",
@@ -3399,52 +3440,29 @@
           "cost_usd": 212.99
         },
         {
-          "model": "claude-opus-5.5",
-          "provider": "anthropic",
-          "tokens_total": 934044423,
-          "cost_usd": 348.23
-        },
-        {
           "model": "grok-4.7",
           "provider": "xai",
-          "tokens_total": 588830514,
-          "cost_usd": 299.54
+          "tokens_total": 780025469,
+          "cost_usd": 498.59
         },
         {
-          "model": "gpt-6.3-astra",
-          "provider": "openai",
-          "tokens_total": 440982210,
-          "cost_usd": 233.43
-        },
-        {
-          "model": "gpt-6.2-sol",
-          "provider": "openai",
-          "tokens_total": 409462174,
-          "cost_usd": 84.91
-        },
-        {
-          "model": "gemini-4-neon",
-          "provider": "google",
-          "tokens_total": 317425048,
-          "cost_usd": 181.86
-        },
-        {
-          "model": "claude-opus-5-6",
+          "model": "claude-sonnet-5.6",
           "provider": "anthropic",
-          "tokens_total": 304529983,
-          "cost_usd": 166.4
+          "tokens_total": 718643166,
+          "cost_usd": 288.22
         }
       ],
       "models_used": [
         "claude-haiku-5.5",
-        "claude-opus-5-6",
         "claude-opus-5.5",
-        "claude-sonnet-5-6",
+        "claude-opus-5.6",
         "claude-sonnet-5.5",
+        "claude-sonnet-5.6",
         "deepseek-flash",
         "deepseek-v4-pro",
         "deepseek-v4-pro-0813",
         "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
         "gemini-4-helium",
         "gemini-4-hydrogen",
         "gemini-4-neon",
@@ -3465,263 +3483,6 @@
   ],
   "weeks": [
     {
-      "period": "2026-W27",
-      "start": "2026-06-29",
-      "first_day": "2026-06-30",
-      "last_day": "2026-07-05",
-      "tokens": {
-        "input": 38839987,
-        "output": 2388092,
-        "cache_read": 500858579,
-        "cache_write": 342453,
-        "total": 542429111
-      },
-      "cost_usd": 186.56,
-      "by_provider": [
-        {
-          "provider": "google",
-          "label": "Google",
-          "tokens": {
-            "input": 32126789,
-            "output": 1830907,
-            "cache_read": 338302620,
-            "cache_write": 0,
-            "total": 372260316
-          },
-          "cost_usd": 153.88,
-          "models": [
-            {
-              "model": "gemini-default",
-              "tokens_total": 372154794,
-              "cost_usd": 153.41
-            },
-            {
-              "model": "unknown",
-              "tokens_total": 105522,
-              "cost_usd": 0.48
-            }
-          ]
-        },
-        {
-          "provider": "minimax",
-          "label": "MiniMax",
-          "tokens": {
-            "input": 3848029,
-            "output": 413063,
-            "cache_read": 144375484,
-            "cache_write": 0,
-            "total": 148636576
-          },
-          "cost_usd": 10.31,
-          "models": [
-            {
-              "model": "minimax-m3",
-              "tokens_total": 148611249,
-              "cost_usd": 10.31
-            },
-            {
-              "model": "minimax-m2.7",
-              "tokens_total": 25327,
-              "cost_usd": 0.01
-            }
-          ]
-        },
-        {
-          "provider": "openai",
-          "label": "OpenAI",
-          "tokens": {
-            "input": 2079468,
-            "output": 60900,
-            "cache_read": 14130816,
-            "cache_write": 0,
-            "total": 16271184
-          },
-          "cost_usd": 18.29,
-          "models": [
-            {
-              "model": "gpt-5.5",
-              "tokens_total": 15658742,
-              "cost_usd": 16.91
-            },
-            {
-              "model": "codex-auto-review",
-              "tokens_total": 312753,
-              "cost_usd": 1.28
-            },
-            {
-              "model": "gpt-5-mini",
-              "tokens_total": 299689,
-              "cost_usd": 0.09
-            }
-          ]
-        },
-        {
-          "provider": "anthropic",
-          "label": "Anthropic",
-          "tokens": {
-            "input": 727647,
-            "output": 40817,
-            "cache_read": 3118139,
-            "cache_write": 342453,
-            "total": 4229056
-          },
-          "cost_usd": 3.84,
-          "models": [
-            {
-              "model": "claude-sonnet-4.6",
-              "tokens_total": 2624308,
-              "cost_usd": 1.72
-            },
-            {
-              "model": "claude-opus-4.6",
-              "tokens_total": 905226,
-              "cost_usd": 1.27
-            },
-            {
-              "model": "claude-haiku-4.5",
-              "tokens_total": 699522,
-              "cost_usd": 0.84
-            }
-          ]
-        },
-        {
-          "provider": "zhipu",
-          "label": "Zhipu (GLM)",
-          "tokens": {
-            "input": 58054,
-            "output": 42405,
-            "cache_read": 931520,
-            "cache_write": 0,
-            "total": 1031979
-          },
-          "cost_usd": 0.24,
-          "models": [
-            {
-              "model": "glm-5.2",
-              "tokens_total": 1031979,
-              "cost_usd": 0.24
-            }
-          ]
-        }
-      ],
-      "by_agent": [
-        {
-          "agent": "antigravity",
-          "label": "Antigravity",
-          "tokens_total": 375789850,
-          "cost_usd": 156.89,
-          "models": [
-            "gemini-default",
-            "claude-sonnet-4.6",
-            "claude-opus-4.6",
-            "unknown"
-          ]
-        },
-        {
-          "agent": "minimax",
-          "label": "MiniMax",
-          "tokens_total": 148636576,
-          "cost_usd": 10.31,
-          "models": [
-            "minimax-m3",
-            "minimax-m2.7"
-          ]
-        },
-        {
-          "agent": "codex",
-          "label": "Codex CLI",
-          "tokens_total": 15971495,
-          "cost_usd": 18.19,
-          "models": [
-            "gpt-5.5",
-            "codex-auto-review"
-          ]
-        },
-        {
-          "agent": "zcode",
-          "label": "ZCode",
-          "tokens_total": 1031979,
-          "cost_usd": 0.24,
-          "models": [
-            "glm-5.2"
-          ]
-        },
-        {
-          "agent": "copilot",
-          "label": "Copilot CLI",
-          "tokens_total": 999211,
-          "cost_usd": 0.93,
-          "models": [
-            "claude-haiku-4.5",
-            "gpt-5-mini"
-          ]
-        }
-      ],
-      "top_models": [
-        {
-          "model": "gemini-default",
-          "provider": "google",
-          "tokens_total": 372154794,
-          "cost_usd": 153.41
-        },
-        {
-          "model": "minimax-m3",
-          "provider": "minimax",
-          "tokens_total": 148611249,
-          "cost_usd": 10.31
-        },
-        {
-          "model": "gpt-5.5",
-          "provider": "openai",
-          "tokens_total": 15658742,
-          "cost_usd": 16.91
-        },
-        {
-          "model": "claude-sonnet-4.6",
-          "provider": "anthropic",
-          "tokens_total": 2624308,
-          "cost_usd": 1.72
-        },
-        {
-          "model": "glm-5.2",
-          "provider": "zhipu",
-          "tokens_total": 1031979,
-          "cost_usd": 0.24
-        },
-        {
-          "model": "claude-opus-4.6",
-          "provider": "anthropic",
-          "tokens_total": 905226,
-          "cost_usd": 1.27
-        },
-        {
-          "model": "claude-haiku-4.5",
-          "provider": "anthropic",
-          "tokens_total": 699522,
-          "cost_usd": 0.84
-        },
-        {
-          "model": "codex-auto-review",
-          "provider": "openai",
-          "tokens_total": 312753,
-          "cost_usd": 1.28
-        }
-      ],
-      "models_used": [
-        "claude-haiku-4.5",
-        "claude-opus-4.6",
-        "claude-sonnet-4.6",
-        "codex-auto-review",
-        "gemini-default",
-        "glm-5.2",
-        "gpt-5-mini",
-        "gpt-5.5",
-        "minimax-m2.7",
-        "minimax-m3",
-        "unknown"
-      ]
-    },
-    {
       "period": "2026-W28",
       "start": "2026-07-06",
       "first_day": "2026-07-06",
@@ -3733,7 +3494,7 @@
         "cache_write": 757092,
         "total": 1018881574
       },
-      "cost_usd": 230.65,
+      "cost_usd": 254.09,
       "by_provider": [
         {
           "provider": "openai",
@@ -3745,7 +3506,7 @@
             "cache_write": 0,
             "total": 415091267
           },
-          "cost_usd": 183.52,
+          "cost_usd": 206.93,
           "models": [
             {
               "model": "gpt-5.6-luna",
@@ -3760,7 +3521,7 @@
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 123484922,
-              "cost_usd": 60.03
+              "cost_usd": 83.44
             },
             {
               "model": "gpt-5.6-terra",
@@ -3827,12 +3588,12 @@
             "cache_write": 0,
             "total": 90882100
           },
-          "cost_usd": 1.81,
+          "cost_usd": 1.84,
           "models": [
             {
               "model": "deepseek-v4-flash",
               "tokens_total": 90882100,
-              "cost_usd": 1.81
+              "cost_usd": 1.84
             }
           ]
         },
@@ -3885,7 +3646,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 414820260,
-          "cost_usd": 183.46,
+          "cost_usd": 206.87,
           "models": [
             "gpt-5.6-luna",
             "gpt-5.5",
@@ -3908,7 +3669,7 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 197651987,
-          "cost_usd": 8.72,
+          "cost_usd": 8.75,
           "models": [
             "minimax-m3",
             "deepseek-v4-flash"
@@ -3966,7 +3727,7 @@
           "model": "gpt-5.6-sol",
           "provider": "openai",
           "tokens_total": 123484922,
-          "cost_usd": 60.03
+          "cost_usd": 83.44
         },
         {
           "model": "minimax-m3",
@@ -3978,7 +3739,7 @@
           "model": "deepseek-v4-flash",
           "provider": "deepseek",
           "tokens_total": 90882100,
-          "cost_usd": 1.81
+          "cost_usd": 1.84
         },
         {
           "model": "gpt-5.6-terra",
@@ -4256,7 +4017,7 @@
         "cache_write": 70324,
         "total": 674886856
       },
-      "cost_usd": 98.58,
+      "cost_usd": 98.14,
       "by_provider": [
         {
           "provider": "openai",
@@ -4350,17 +4111,17 @@
             "cache_write": 0,
             "total": 15229552
           },
-          "cost_usd": 3.29,
+          "cost_usd": 2.85,
           "models": [
             {
               "model": "kimi-k2.7-code",
               "tokens_total": 10351216,
-              "cost_usd": 2.21
+              "cost_usd": 1.89
             },
             {
               "model": "kimi-k2.6",
               "tokens_total": 4878336,
-              "cost_usd": 1.08
+              "cost_usd": 0.95
             }
           ]
         },
@@ -4487,7 +4248,7 @@
           "agent": "workbuddy",
           "label": "WorkBuddy",
           "tokens_total": 15229552,
-          "cost_usd": 3.29,
+          "cost_usd": 2.85,
           "models": [
             "kimi-k2.7-code",
             "kimi-k2.6"
@@ -4562,7 +4323,7 @@
           "model": "kimi-k2.7-code",
           "provider": "moonshot",
           "tokens_total": 10351216,
-          "cost_usd": 2.21
+          "cost_usd": 1.89
         }
       ],
       "models_used": [
@@ -4598,7 +4359,7 @@
         "cache_write": 0,
         "total": 1256960101
       },
-      "cost_usd": 113.24,
+      "cost_usd": 114.56,
       "by_provider": [
         {
           "provider": "openai",
@@ -4610,7 +4371,7 @@
             "cache_write": 0,
             "total": 888949218
           },
-          "cost_usd": 53.54,
+          "cost_usd": 54.37,
           "models": [
             {
               "model": "gpt-5.6-luna",
@@ -4625,7 +4386,7 @@
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 3048727,
-              "cost_usd": 2.14
+              "cost_usd": 2.96
             }
           ]
         },
@@ -4658,12 +4419,12 @@
             "cache_write": 0,
             "total": 27489455
           },
-          "cost_usd": 3.76,
+          "cost_usd": 4.27,
           "models": [
             {
               "model": "glm-5.2",
               "tokens_total": 27489455,
-              "cost_usd": 3.76
+              "cost_usd": 4.27
             }
           ]
         },
@@ -4677,7 +4438,7 @@
             "cache_write": 0,
             "total": 26142039
           },
-          "cost_usd": 15.53,
+          "cost_usd": 15.52,
           "models": [
             {
               "model": "qwen3.8-max",
@@ -4687,7 +4448,7 @@
             {
               "model": "qwen3.7-plus",
               "tokens_total": 195977,
-              "cost_usd": 0.04
+              "cost_usd": 0.03
             }
           ]
         },
@@ -4763,12 +4524,12 @@
             "cache_write": 0,
             "total": 250691
           },
-          "cost_usd": 0.07,
+          "cost_usd": 0.06,
           "models": [
             {
               "model": "kimi-k2.7-code",
               "tokens_total": 250691,
-              "cost_usd": 0.07
+              "cost_usd": 0.06
             }
           ]
         }
@@ -4778,7 +4539,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 888949218,
-          "cost_usd": 53.55,
+          "cost_usd": 54.36,
           "models": [
             "gpt-5.6-luna",
             "gpt-5.6-terra",
@@ -4798,7 +4559,7 @@
           "agent": "workbuddy",
           "label": "WorkBuddy",
           "tokens_total": 41592086,
-          "cost_usd": 4.51,
+          "cost_usd": 5.02,
           "models": [
             "glm-5.2",
             "hy3",
@@ -4851,7 +4612,7 @@
           "model": "glm-5.2",
           "provider": "zhipu",
           "tokens_total": 27489455,
-          "cost_usd": 3.76
+          "cost_usd": 4.27
         },
         {
           "model": "qwen3.8-max",
@@ -4905,7 +4666,7 @@
         "cache_write": 0,
         "total": 783333299
       },
-      "cost_usd": 89.21,
+      "cost_usd": 87.7,
       "by_provider": [
         {
           "provider": "openai",
@@ -4965,17 +4726,17 @@
             "cache_write": 0,
             "total": 55745847
           },
-          "cost_usd": 11.07,
+          "cost_usd": 9.56,
           "models": [
             {
               "model": "kimi-k2.7-code",
               "tokens_total": 35440871,
-              "cost_usd": 7.01
+              "cost_usd": 5.93
             },
             {
               "model": "kimi-k2.6",
               "tokens_total": 20304976,
-              "cost_usd": 4.06
+              "cost_usd": 3.63
             }
           ]
         },
@@ -5106,7 +4867,7 @@
           "agent": "workbuddy",
           "label": "WorkBuddy",
           "tokens_total": 55745847,
-          "cost_usd": 11.07,
+          "cost_usd": 9.56,
           "models": [
             "kimi-k2.7-code",
             "kimi-k2.6"
@@ -5187,13 +4948,13 @@
           "model": "kimi-k2.7-code",
           "provider": "moonshot",
           "tokens_total": 35440871,
-          "cost_usd": 7.01
+          "cost_usd": 5.93
         },
         {
           "model": "kimi-k2.6",
           "provider": "moonshot",
           "tokens_total": 20304976,
-          "cost_usd": 4.06
+          "cost_usd": 3.63
         },
         {
           "model": "qwen3.8-max",
@@ -5235,7 +4996,7 @@
         "cache_write": 0,
         "total": 481630886
       },
-      "cost_usd": 77.24,
+      "cost_usd": 89.69,
       "by_provider": [
         {
           "provider": "openai",
@@ -5247,7 +5008,7 @@
             "cache_write": 0,
             "total": 381575303
           },
-          "cost_usd": 39.54,
+          "cost_usd": 51.99,
           "models": [
             {
               "model": "gpt-5.6-luna",
@@ -5262,7 +5023,7 @@
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 56234255,
-              "cost_usd": 30.96
+              "cost_usd": 43.41
             },
             {
               "model": "gpt-5.6-terra",
@@ -5344,7 +5105,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 381575303,
-          "cost_usd": 39.54,
+          "cost_usd": 51.99,
           "models": [
             "gpt-5.6-luna",
             "muse-spark-1.2-contributor",
@@ -5399,7 +5160,7 @@
           "model": "gpt-5.6-sol",
           "provider": "openai",
           "tokens_total": 56234255,
-          "cost_usd": 30.96
+          "cost_usd": 43.41
         },
         {
           "model": "grok-4.6",
@@ -5456,7 +5217,7 @@
         "cache_write": 0,
         "total": 852454963
       },
-      "cost_usd": 259.36,
+      "cost_usd": 300.31,
       "by_provider": [
         {
           "provider": "openai",
@@ -5468,7 +5229,7 @@
             "cache_write": 0,
             "total": 507903970
           },
-          "cost_usd": 117.46,
+          "cost_usd": 158.41,
           "models": [
             {
               "model": "gpt-5.6-luna",
@@ -5478,7 +5239,7 @@
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 187567582,
-              "cost_usd": 102.88
+              "cost_usd": 143.83
             },
             {
               "model": "muse-spark-1.2-contributor",
@@ -5541,7 +5302,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 507903970,
-          "cost_usd": 117.46,
+          "cost_usd": 158.41,
           "models": [
             "gpt-5.6-luna",
             "gpt-5.6-sol",
@@ -5586,7 +5347,7 @@
           "model": "gpt-5.6-sol",
           "provider": "openai",
           "tokens_total": 187567582,
-          "cost_usd": 102.88
+          "cost_usd": 143.83
         },
         {
           "model": "gemini-3.7-flash",
@@ -5635,7 +5396,7 @@
         "cache_write": 0,
         "total": 540484676
       },
-      "cost_usd": 183.84,
+      "cost_usd": 207.44,
       "by_provider": [
         {
           "provider": "google",
@@ -5666,12 +5427,12 @@
             "cache_write": 0,
             "total": 178013926
           },
-          "cost_usd": 61.1,
+          "cost_usd": 84.7,
           "models": [
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 104669736,
-              "cost_usd": 59.04
+              "cost_usd": 82.65
             },
             {
               "model": "gpt-5.6-luna",
@@ -5744,7 +5505,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 178013926,
-          "cost_usd": 61.1,
+          "cost_usd": 84.7,
           "models": [
             "gpt-5.6-sol",
             "gpt-5.6-luna",
@@ -5779,7 +5540,7 @@
           "model": "gpt-5.6-sol",
           "provider": "openai",
           "tokens_total": 104669736,
-          "cost_usd": 59.04
+          "cost_usd": 82.65
         },
         {
           "model": "gpt-5.6-luna",
@@ -5822,50 +5583,50 @@
       "first_day": "2026-08-31",
       "last_day": "2026-09-06",
       "tokens": {
-        "input": 31251912,
-        "output": 3508789,
-        "cache_read": 1622734397,
+        "input": 30548086,
+        "output": 3506967,
+        "cache_read": 1622528746,
         "cache_write": 0,
-        "total": 1657495098
+        "total": 1656583799
       },
-      "cost_usd": 166.39,
+      "cost_usd": 196.47,
       "by_provider": [
         {
           "provider": "openai",
           "label": "OpenAI",
           "tokens": {
-            "input": 15496053,
-            "output": 2232836,
-            "cache_read": 1344525727,
+            "input": 14792227,
+            "output": 2231014,
+            "cache_read": 1344320076,
             "cache_write": 0,
-            "total": 1362254616
+            "total": 1361343317
           },
-          "cost_usd": 79.24,
+          "cost_usd": 107.15,
           "models": [
             {
               "model": "muse-spark-1.3-contributor",
-              "tokens_total": 1001722678,
-              "cost_usd": 2.95
+              "tokens_total": 1000811379,
+              "cost_usd": 2.88
             },
             {
               "model": "gpt-5.6-luna",
-              "tokens_total": 224129535,
-              "cost_usd": 5.99
+              "tokens_total": 217260265,
+              "cost_usd": 5.78
             },
             {
               "model": "gpt-5.6-sol",
               "tokens_total": 129420308,
-              "cost_usd": 69.16
+              "cost_usd": 96.92
+            },
+            {
+              "model": "gpt-5.6-luna-fast",
+              "tokens_total": 6869270,
+              "cost_usd": 0.42
             },
             {
               "model": "muse-spark-1.2-contributor",
               "tokens_total": 3888725,
               "cost_usd": 0.04
-            },
-            {
-              "model": "gpt-5.6-terra",
-              "tokens_total": 3093370,
-              "cost_usd": 1.1
             }
           ]
         },
@@ -5879,12 +5640,12 @@
             "cache_write": 0,
             "total": 191002193
           },
-          "cost_usd": 23.75,
+          "cost_usd": 25.92,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 177690699,
-              "cost_usd": 21.76
+              "cost_usd": 23.93
             },
             {
               "model": "gemini-3.7-flash",
@@ -5917,12 +5678,13 @@
         {
           "agent": "codex",
           "label": "Codex CLI",
-          "tokens_total": 1362254616,
-          "cost_usd": 79.24,
+          "tokens_total": 1361343317,
+          "cost_usd": 107.15,
           "models": [
             "muse-spark-1.3-contributor",
             "gpt-5.6-luna",
             "gpt-5.6-sol",
+            "gpt-5.6-luna-fast",
             "muse-spark-1.2-contributor",
             "gpt-5.6-terra"
           ]
@@ -5931,7 +5693,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 191002193,
-          "cost_usd": 23.75,
+          "cost_usd": 25.92,
           "models": [
             "gemini-3.8-flash",
             "gemini-3.7-flash"
@@ -5951,26 +5713,26 @@
         {
           "model": "muse-spark-1.3-contributor",
           "provider": "openai",
-          "tokens_total": 1001722678,
-          "cost_usd": 2.95
+          "tokens_total": 1000811379,
+          "cost_usd": 2.88
         },
         {
           "model": "gpt-5.6-luna",
           "provider": "openai",
-          "tokens_total": 224129535,
-          "cost_usd": 5.99
+          "tokens_total": 217260265,
+          "cost_usd": 5.78
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 177690699,
-          "cost_usd": 21.76
+          "cost_usd": 23.93
         },
         {
           "model": "gpt-5.6-sol",
           "provider": "openai",
           "tokens_total": 129420308,
-          "cost_usd": 69.16
+          "cost_usd": 96.92
         },
         {
           "model": "grok-4.6",
@@ -5985,22 +5747,23 @@
           "cost_usd": 1.99
         },
         {
+          "model": "gpt-5.6-luna-fast",
+          "provider": "openai",
+          "tokens_total": 6869270,
+          "cost_usd": 0.42
+        },
+        {
           "model": "muse-spark-1.2-contributor",
           "provider": "openai",
           "tokens_total": 3888725,
           "cost_usd": 0.04
-        },
-        {
-          "model": "gpt-5.6-terra",
-          "provider": "openai",
-          "tokens_total": 3093370,
-          "cost_usd": 1.1
         }
       ],
       "models_used": [
         "gemini-3.7-flash",
         "gemini-3.8-flash",
         "gpt-5.6-luna",
+        "gpt-5.6-luna-fast",
         "gpt-5.6-sol",
         "gpt-5.6-terra",
         "grok-4.6",
@@ -6014,33 +5777,14 @@
       "first_day": "2026-09-07",
       "last_day": "2026-09-13",
       "tokens": {
-        "input": 33678912,
-        "output": 2688884,
-        "cache_read": 934917536,
+        "input": 28204088,
+        "output": 2421325,
+        "cache_read": 469746648,
         "cache_write": 0,
-        "total": 971285332
+        "total": 500372061
       },
-      "cost_usd": 154.38,
+      "cost_usd": 133.8,
       "by_provider": [
-        {
-          "provider": "meta",
-          "label": "Meta",
-          "tokens": {
-            "input": 5586633,
-            "output": 297122,
-            "cache_read": 469930559,
-            "cache_write": 0,
-            "total": 475814314
-          },
-          "cost_usd": 1.56,
-          "models": [
-            {
-              "model": "muse-spark-1.3-contributor",
-              "tokens_total": 475814314,
-              "cost_usd": 1.56
-            }
-          ]
-        },
         {
           "provider": "google",
           "label": "Google",
@@ -6051,12 +5795,12 @@
             "cache_write": 0,
             "total": 256581636
           },
-          "cost_usd": 32.53,
+          "cost_usd": 35.78,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 256581636,
-              "cost_usd": 32.53
+              "cost_usd": 35.78
             }
           ]
         },
@@ -6093,13 +5837,13 @@
           "provider": "openai",
           "label": "OpenAI",
           "tokens": {
-            "input": 2512695,
-            "output": 217369,
-            "cache_read": 93426432,
+            "input": 1664964,
+            "output": 137332,
+            "cache_read": 58527616,
             "cache_write": 0,
-            "total": 96156496
+            "total": 60329912
           },
-          "cost_usd": 27.59,
+          "cost_usd": 5.12,
           "models": [
             {
               "model": "gpt-5.6-luna",
@@ -6108,35 +5852,37 @@
             },
             {
               "model": "gpt-5.6-sol",
-              "tokens_total": 34201675,
-              "cost_usd": 18.45
-            },
+              "tokens_total": 4321635,
+              "cost_usd": 3.58
+            }
+          ]
+        },
+        {
+          "provider": "meta",
+          "label": "Meta",
+          "tokens": {
+            "input": 959540,
+            "output": 109600,
+            "cache_read": 39658487,
+            "cache_write": 0,
+            "total": 40727627
+          },
+          "cost_usd": 0.2,
+          "models": [
             {
-              "model": "gpt-6-astra",
-              "tokens_total": 5946544,
-              "cost_usd": 7.6
+              "model": "muse-spark-1.3-contributor",
+              "tokens_total": 40727627,
+              "cost_usd": 0.2
             }
           ]
         }
       ],
       "by_agent": [
         {
-          "agent": "codex",
-          "label": "Codex CLI",
-          "tokens_total": 531243183,
-          "cost_usd": 28.95,
-          "models": [
-            "muse-spark-1.3-contributor",
-            "gpt-5.6-luna",
-            "gpt-5.6-sol",
-            "gpt-6-astra"
-          ]
-        },
-        {
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 256581636,
-          "cost_usd": 32.53,
+          "cost_usd": 35.78,
           "models": [
             "gemini-3.8-flash"
           ]
@@ -6149,6 +5895,16 @@
           "models": [
             "grok-4.6",
             "grok-4.5"
+          ]
+        },
+        {
+          "agent": "codex",
+          "label": "Codex CLI",
+          "tokens_total": 60329912,
+          "cost_usd": 5.12,
+          "models": [
+            "gpt-5.6-luna",
+            "gpt-5.6-sol"
           ]
         },
         {
@@ -6172,16 +5928,10 @@
       ],
       "top_models": [
         {
-          "model": "muse-spark-1.3-contributor",
-          "provider": "meta",
-          "tokens_total": 475814314,
-          "cost_usd": 1.56
-        },
-        {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 256581636,
-          "cost_usd": 32.53
+          "cost_usd": 35.78
         },
         {
           "model": "grok-4.6",
@@ -6196,10 +5946,10 @@
           "cost_usd": 1.54
         },
         {
-          "model": "gpt-5.6-sol",
-          "provider": "openai",
-          "tokens_total": 34201675,
-          "cost_usd": 18.45
+          "model": "muse-spark-1.3-contributor",
+          "provider": "meta",
+          "tokens_total": 40727627,
+          "cost_usd": 0.2
         },
         {
           "model": "grok-4.5",
@@ -6208,10 +5958,10 @@
           "cost_usd": 9.42
         },
         {
-          "model": "gpt-6-astra",
+          "model": "gpt-5.6-sol",
           "provider": "openai",
-          "tokens_total": 5946544,
-          "cost_usd": 7.6
+          "tokens_total": 4321635,
+          "cost_usd": 3.58
         },
         {
           "model": "grok",
@@ -6224,7 +5974,6 @@
         "gemini-3.8-flash",
         "gpt-5.6-luna",
         "gpt-5.6-sol",
-        "gpt-6-astra",
         "grok",
         "grok-4.5",
         "grok-4.6",
@@ -6237,45 +5986,50 @@
       "first_day": "2026-09-14",
       "last_day": "2026-09-20",
       "tokens": {
-        "input": 53991232,
-        "output": 2868739,
-        "cache_read": 861199449,
+        "input": 50162953,
+        "output": 2530663,
+        "cache_read": 696762585,
         "cache_write": 0,
-        "total": 918059420
+        "total": 749456201
       },
-      "cost_usd": 245.98,
+      "cost_usd": 264.43,
       "by_provider": [
         {
           "provider": "openai",
           "label": "OpenAI",
           "tokens": {
-            "input": 9517276,
-            "output": 928058,
-            "cache_read": 457826560,
+            "input": 5688997,
+            "output": 589982,
+            "cache_read": 293389696,
             "cache_write": 0,
-            "total": 468271894
+            "total": 299668675
           },
-          "cost_usd": 147.97,
+          "cost_usd": 164.57,
           "models": [
             {
-              "model": "gpt-5.6-luna",
-              "tokens_total": 274715837,
-              "cost_usd": 7.33
-            },
-            {
               "model": "gpt-5.6-sol",
-              "tokens_total": 137318044,
-              "cost_usd": 65.39
+              "tokens_total": 129016971,
+              "cost_usd": 85.03
             },
             {
-              "model": "gpt-6-astra",
-              "tokens_total": 28489440,
-              "cost_usd": 39.58
+              "model": "gpt-5.6-luna",
+              "tokens_total": 94223861,
+              "cost_usd": 2.53
             },
             {
               "model": "gpt-reserve",
               "tokens_total": 27748573,
               "cost_usd": 35.67
+            },
+            {
+              "model": "gpt-6-astra",
+              "tokens_total": 21892372,
+              "cost_usd": 29.85
+            },
+            {
+              "model": "gpt-5.6-luna-fast",
+              "tokens_total": 19278197,
+              "cost_usd": 1.14
             }
           ]
         },
@@ -6337,12 +6091,12 @@
             "cache_write": 0,
             "total": 97386579
           },
-          "cost_usd": 19.41,
+          "cost_usd": 21.26,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 97009976,
-              "cost_usd": 18.53
+              "cost_usd": 20.38
             },
             {
               "model": "gemini-3.1-pro-preview",
@@ -6375,13 +6129,15 @@
         {
           "agent": "codex",
           "label": "Codex CLI",
-          "tokens_total": 468271894,
-          "cost_usd": 147.98,
+          "tokens_total": 299668675,
+          "cost_usd": 164.57,
           "models": [
-            "gpt-5.6-luna",
             "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gpt-reserve",
             "gpt-6-astra",
-            "gpt-reserve"
+            "gpt-5.6-luna-fast",
+            "gpt-5.6-sol-fast"
           ]
         },
         {
@@ -6407,7 +6163,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 99964447,
-          "cost_usd": 22.77,
+          "cost_usd": 24.63,
           "models": [
             "gemini-3.8-flash",
             "claude-opus-4.6",
@@ -6426,12 +6182,6 @@
       ],
       "top_models": [
         {
-          "model": "gpt-5.6-luna",
-          "provider": "openai",
-          "tokens_total": 274715837,
-          "cost_usd": 7.33
-        },
-        {
           "model": "muse-spark-1.3-contributor",
           "provider": "meta",
           "tokens_total": 241309090,
@@ -6440,8 +6190,8 @@
         {
           "model": "gpt-5.6-sol",
           "provider": "openai",
-          "tokens_total": 137318044,
-          "cost_usd": 65.39
+          "tokens_total": 129016971,
+          "cost_usd": 85.03
         },
         {
           "model": "grok-4.6",
@@ -6453,13 +6203,13 @@
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 97009976,
-          "cost_usd": 18.53
+          "cost_usd": 20.38
         },
         {
-          "model": "gpt-6-astra",
+          "model": "gpt-5.6-luna",
           "provider": "openai",
-          "tokens_total": 28489440,
-          "cost_usd": 39.58
+          "tokens_total": 94223861,
+          "cost_usd": 2.53
         },
         {
           "model": "gpt-reserve",
@@ -6468,10 +6218,16 @@
           "cost_usd": 35.67
         },
         {
-          "model": "grok-4.5",
-          "provider": "xai",
-          "tokens_total": 5486184,
-          "cost_usd": 3.25
+          "model": "gpt-6-astra",
+          "provider": "openai",
+          "tokens_total": 21892372,
+          "cost_usd": 29.85
+        },
+        {
+          "model": "gpt-5.6-luna-fast",
+          "provider": "openai",
+          "tokens_total": 19278197,
+          "cost_usd": 1.14
         }
       ],
       "models_used": [
@@ -6479,7 +6235,9 @@
         "gemini-3.1-pro-preview",
         "gemini-3.8-flash",
         "gpt-5.6-luna",
+        "gpt-5.6-luna-fast",
         "gpt-5.6-sol",
+        "gpt-5.6-sol-fast",
         "gpt-6-astra",
         "gpt-reserve",
         "grok",
@@ -6494,25 +6252,25 @@
       "first_day": "2026-09-21",
       "last_day": "2026-09-27",
       "tokens": {
-        "input": 84402695,
-        "output": 5109859,
-        "cache_read": 1506050259,
+        "input": 83453903,
+        "output": 5048417,
+        "cache_read": 1474701523,
         "cache_write": 934718,
-        "total": 1596497531
+        "total": 1564138561
       },
-      "cost_usd": 221.74,
+      "cost_usd": 235.74,
       "by_provider": [
         {
           "provider": "openai",
           "label": "OpenAI",
           "tokens": {
-            "input": 12936577,
-            "output": 1895043,
-            "cache_read": 683648000,
+            "input": 11987785,
+            "output": 1833601,
+            "cache_read": 652299264,
             "cache_write": 0,
-            "total": 698479620
+            "total": 666120650
           },
-          "cost_usd": 63.76,
+          "cost_usd": 62.87,
           "models": [
             {
               "model": "gpt-6-luna",
@@ -6526,8 +6284,8 @@
             },
             {
               "model": "gpt-5.6-luna",
-              "tokens_total": 94424900,
-              "cost_usd": 2.56
+              "tokens_total": 62065930,
+              "cost_usd": 1.67
             },
             {
               "model": "gpt-reserve",
@@ -6546,12 +6304,12 @@
             "cache_write": 0,
             "total": 472090760
           },
-          "cost_usd": 64.41,
+          "cost_usd": 70.85,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 472090760,
-              "cost_usd": 64.42
+              "cost_usd": 70.86
             }
           ]
         },
@@ -6584,12 +6342,12 @@
             "cache_write": 0,
             "total": 112434619
           },
-          "cost_usd": 59.66,
+          "cost_usd": 68.11,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 66255650,
-              "cost_usd": 33.78
+              "cost_usd": 42.23
             },
             {
               "model": "grok-4.6",
@@ -6661,8 +6419,8 @@
         {
           "agent": "codex",
           "label": "Codex CLI",
-          "tokens_total": 698479620,
-          "cost_usd": 63.76,
+          "tokens_total": 666120650,
+          "cost_usd": 62.87,
           "models": [
             "gpt-6-luna",
             "gpt-6-sol",
@@ -6674,7 +6432,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 481207452,
-          "cost_usd": 69.37,
+          "cost_usd": 75.81,
           "models": [
             "gemini-3.8-flash",
             "claude-sonnet-4.6"
@@ -6695,7 +6453,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 112434619,
-          "cost_usd": 59.66,
+          "cost_usd": 68.11,
           "models": [
             "grok-4.7",
             "grok-4.6",
@@ -6727,7 +6485,7 @@
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 472090760,
-          "cost_usd": 64.42
+          "cost_usd": 70.86
         },
         {
           "model": "gpt-6-luna",
@@ -6748,16 +6506,16 @@
           "cost_usd": 54.47
         },
         {
-          "model": "gpt-5.6-luna",
-          "provider": "openai",
-          "tokens_total": 94424900,
-          "cost_usd": 2.56
-        },
-        {
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 66255650,
-          "cost_usd": 33.78
+          "cost_usd": 42.23
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "provider": "openai",
+          "tokens_total": 62065930,
+          "cost_usd": 1.67
         },
         {
           "model": "claude-opus-5.5",
@@ -6801,7 +6559,7 @@
         "cache_write": 10778950,
         "total": 1543129660
       },
-      "cost_usd": 412.64,
+      "cost_usd": 443.68,
       "by_provider": [
         {
           "provider": "google",
@@ -6813,12 +6571,12 @@
             "cache_write": 0,
             "total": 534357102
           },
-          "cost_usd": 71.81,
+          "cost_usd": 78.99,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 534357102,
-              "cost_usd": 71.81
+              "cost_usd": 78.99
             }
           ]
         },
@@ -6885,12 +6643,12 @@
             "cache_write": 0,
             "total": 174136686
           },
-          "cost_usd": 95.43,
+          "cost_usd": 119.29,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 174136686,
-              "cost_usd": 95.43
+              "cost_usd": 119.29
             },
             {
               "model": "grok",
@@ -6948,7 +6706,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 534357102,
-          "cost_usd": 71.81,
+          "cost_usd": 78.99,
           "models": [
             "gemini-3.8-flash"
           ]
@@ -6978,7 +6736,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 174136686,
-          "cost_usd": 95.43,
+          "cost_usd": 119.29,
           "models": [
             "grok-4.7"
           ]
@@ -7009,7 +6767,7 @@
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 534357102,
-          "cost_usd": 71.81
+          "cost_usd": 78.99
         },
         {
           "model": "claude-opus-5.5",
@@ -7021,7 +6779,7 @@
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 174136686,
-          "cost_usd": 95.43
+          "cost_usd": 119.29
         },
         {
           "model": "gpt-6.1-sol",
@@ -7074,13 +6832,13 @@
       "first_day": "2026-10-05",
       "last_day": "2026-10-11",
       "tokens": {
-        "input": 104408827,
-        "output": 18929726,
-        "cache_read": 3174733158,
-        "cache_write": 18516416,
-        "total": 3316588127
+        "input": 105280519,
+        "output": 18944503,
+        "cache_read": 3233518205,
+        "cache_write": 19634089,
+        "total": 3377377316
       },
-      "cost_usd": 709.79,
+      "cost_usd": 774.22,
       "by_provider": [
         {
           "provider": "google",
@@ -7092,12 +6850,12 @@
             "cache_write": 0,
             "total": 1443919150
           },
-          "cost_usd": 202.39,
+          "cost_usd": 222.63,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 1443919150,
-              "cost_usd": 202.39
+              "cost_usd": 222.63
             }
           ]
         },
@@ -7105,23 +6863,23 @@
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 6232,
-            "output": 3554484,
-            "cache_read": 999517356,
-            "cache_write": 18516416,
-            "total": 1021594488
+            "input": 877924,
+            "output": 3569261,
+            "cache_read": 1058302403,
+            "cache_write": 19634089,
+            "total": 1082383677
           },
-          "cost_usd": 350.95,
+          "cost_usd": 366.78,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 969810700,
-              "cost_usd": 344.0
+              "tokens_total": 1026302489,
+              "cost_usd": 359.68
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 51783788,
-              "cost_usd": 6.94
+              "tokens_total": 56081188,
+              "cost_usd": 7.1
             }
           ]
         },
@@ -7164,12 +6922,12 @@
             "cache_write": 0,
             "total": 217674691
           },
-          "cost_usd": 113.41,
+          "cost_usd": 141.77,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 217674691,
-              "cost_usd": 113.41
+              "cost_usd": 141.77
             },
             {
               "model": "grok",
@@ -7203,7 +6961,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 1443919150,
-          "cost_usd": 202.39,
+          "cost_usd": 222.63,
           "models": [
             "gemini-3.8-flash"
           ]
@@ -7211,8 +6969,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 1021594488,
-          "cost_usd": 350.95,
+          "tokens_total": 1082383677,
+          "cost_usd": 366.78,
           "models": [
             "claude-opus-5.5",
             "claude-haiku-5.5"
@@ -7233,7 +6991,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 217674691,
-          "cost_usd": 113.41,
+          "cost_usd": 141.77,
           "models": [
             "grok-4.7",
             "grok"
@@ -7263,13 +7021,13 @@
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 1443919150,
-          "cost_usd": 202.39
+          "cost_usd": 222.63
         },
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 969810700,
-          "cost_usd": 344.0
+          "tokens_total": 1026302489,
+          "cost_usd": 359.68
         },
         {
           "model": "gpt-6-luna",
@@ -7281,7 +7039,7 @@
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 217674691,
-          "cost_usd": 113.41
+          "cost_usd": 141.77
         },
         {
           "model": "gpt-6.1-sol",
@@ -7292,8 +7050,8 @@
         {
           "model": "claude-haiku-5.5",
           "provider": "anthropic",
-          "tokens_total": 51783788,
-          "cost_usd": 6.94
+          "tokens_total": 56081188,
+          "cost_usd": 7.1
         },
         {
           "model": "gpt-reserve",
@@ -7326,13 +7084,13 @@
       "first_day": "2026-10-12",
       "last_day": "2026-10-18",
       "tokens": {
-        "input": 80552487,
-        "output": 24177984,
-        "cache_read": 3481043292,
-        "cache_write": 27724535,
-        "total": 3613498298
+        "input": 81745379,
+        "output": 24601859,
+        "cache_read": 3511111836,
+        "cache_write": 34556763,
+        "total": 3652015837
       },
-      "cost_usd": 715.37,
+      "cost_usd": 761.81,
       "by_provider": [
         {
           "provider": "google",
@@ -7344,12 +7102,12 @@
             "cache_write": 0,
             "total": 1382735487
           },
-          "cost_usd": 173.3,
+          "cost_usd": 190.63,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 1382735487,
-              "cost_usd": 173.3
+              "cost_usd": 190.63
             }
           ]
         },
@@ -7357,23 +7115,23 @@
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 9740,
-            "output": 11133444,
-            "cache_read": 1296166155,
-            "cache_write": 27707362,
-            "total": 1335016701
+            "input": 1202632,
+            "output": 11557319,
+            "cache_read": 1326234699,
+            "cache_write": 34539590,
+            "total": 1373534240
           },
-          "cost_usd": 369.07,
+          "cost_usd": 379.19,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 1142564438,
-              "cost_usd": 339.66
+              "tokens_total": 1169065238,
+              "cost_usd": 348.63
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 192452263,
-              "cost_usd": 29.42
+              "tokens_total": 204469002,
+              "cost_usd": 30.56
             }
           ]
         },
@@ -7426,12 +7184,12 @@
             "cache_write": 0,
             "total": 139226503
           },
-          "cost_usd": 75.97,
+          "cost_usd": 94.96,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 139226503,
-              "cost_usd": 75.97
+              "cost_usd": 94.96
             },
             {
               "model": "grok",
@@ -7484,7 +7242,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 1382735487,
-          "cost_usd": 173.3,
+          "cost_usd": 190.63,
           "models": [
             "gemini-3.8-flash"
           ]
@@ -7492,8 +7250,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 1335016701,
-          "cost_usd": 369.07,
+          "tokens_total": 1373534240,
+          "cost_usd": 379.19,
           "models": [
             "claude-opus-5.5",
             "claude-haiku-5.5"
@@ -7515,7 +7273,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 139226503,
-          "cost_usd": 75.97,
+          "cost_usd": 94.96,
           "models": [
             "grok-4.7"
           ]
@@ -7554,13 +7312,13 @@
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 1382735487,
-          "cost_usd": 173.3
+          "cost_usd": 190.63
         },
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 1142564438,
-          "cost_usd": 339.66
+          "tokens_total": 1169065238,
+          "cost_usd": 348.63
         },
         {
           "model": "gpt-6.1-sol",
@@ -7577,14 +7335,14 @@
         {
           "model": "claude-haiku-5.5",
           "provider": "anthropic",
-          "tokens_total": 192452263,
-          "cost_usd": 29.42
+          "tokens_total": 204469002,
+          "cost_usd": 30.56
         },
         {
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 139226503,
-          "cost_usd": 75.97
+          "cost_usd": 94.96
         },
         {
           "model": "gpt-6-astra",
@@ -7620,30 +7378,30 @@
       "first_day": "2026-10-19",
       "last_day": "2026-10-25",
       "tokens": {
-        "input": 75518894,
-        "output": 18658856,
-        "cache_read": 5763355217,
-        "cache_write": 38467159,
-        "total": 5896000126
+        "input": 77304487,
+        "output": 18812683,
+        "cache_read": 5944155538,
+        "cache_write": 43629717,
+        "total": 6083902425
       },
-      "cost_usd": 1604.16,
+      "cost_usd": 1720.98,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 299226,
-            "output": 7261938,
-            "cache_read": 3350618485,
-            "cache_write": 38467159,
-            "total": 3396646808
+            "input": 2084819,
+            "output": 7415765,
+            "cache_read": 3531418806,
+            "cache_write": 43629717,
+            "total": 3584549107
           },
-          "cost_usd": 1227.1,
+          "cost_usd": 1274.73,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 2990652926,
-              "cost_usd": 924.62
+              "tokens_total": 3172468624,
+              "cost_usd": 971.66
             },
             {
               "model": "claude-fable-5.1",
@@ -7652,13 +7410,13 @@
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 49710087,
-              "cost_usd": 3.18
+              "tokens_total": 55796688,
+              "cost_usd": 3.81
             },
             {
               "model": "claude-sonnet-5.5",
               "tokens_total": 440368,
-              "cost_usd": 0.42
+              "cost_usd": 0.39
             }
           ]
         },
@@ -7701,17 +7459,17 @@
             "cache_write": 0,
             "total": 1022488884
           },
-          "cost_usd": 137.8,
+          "cost_usd": 176.82,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 905717323,
-              "cost_usd": 109.76
+              "cost_usd": 120.74
             },
             {
               "model": "gemini-4-argon",
               "tokens_total": 116771561,
-              "cost_usd": 28.04
+              "cost_usd": 56.08
             }
           ]
         },
@@ -7725,12 +7483,12 @@
             "cache_write": 0,
             "total": 243064143
           },
-          "cost_usd": 122.63,
+          "cost_usd": 153.28,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 243064143,
-              "cost_usd": 122.63
+              "cost_usd": 153.28
             },
             {
               "model": "grok",
@@ -7749,12 +7507,12 @@
             "cache_write": 0,
             "total": 53382077
           },
-          "cost_usd": 0.96,
+          "cost_usd": 0.48,
           "models": [
             {
               "model": "minimax-m3.1-flash",
               "tokens_total": 53382077,
-              "cost_usd": 0.96
+              "cost_usd": 0.48
             }
           ]
         },
@@ -7782,8 +7540,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 3393754630,
-          "cost_usd": 1224.75,
+          "tokens_total": 3581656929,
+          "cost_usd": 1272.39,
           "models": [
             "claude-opus-5.5",
             "claude-fable-5.1",
@@ -7806,7 +7564,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 1025381062,
-          "cost_usd": 140.15,
+          "cost_usd": 179.16,
           "models": [
             "gemini-3.8-flash",
             "gemini-4-argon",
@@ -7817,7 +7575,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 243064143,
-          "cost_usd": 122.63,
+          "cost_usd": 153.28,
           "models": [
             "grok-4.7"
           ]
@@ -7826,7 +7584,7 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 53382077,
-          "cost_usd": 0.96,
+          "cost_usd": 0.48,
           "models": [
             "minimax-m3.1-flash"
           ]
@@ -7854,14 +7612,14 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 2990652926,
-          "cost_usd": 924.62
+          "tokens_total": 3172468624,
+          "cost_usd": 971.66
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 905717323,
-          "cost_usd": 109.76
+          "cost_usd": 120.74
         },
         {
           "model": "gpt-6.1-sol",
@@ -7885,19 +7643,19 @@
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 243064143,
-          "cost_usd": 122.63
+          "cost_usd": 153.28
         },
         {
           "model": "gemini-4-argon",
           "provider": "google",
           "tokens_total": 116771561,
-          "cost_usd": 28.04
+          "cost_usd": 56.08
         },
         {
-          "model": "minimax-m3.1-flash",
-          "provider": "minimax",
-          "tokens_total": 53382077,
-          "cost_usd": 0.96
+          "model": "claude-haiku-5.5",
+          "provider": "anthropic",
+          "tokens_total": 55796688,
+          "cost_usd": 3.81
         }
       ],
       "models_used": [
@@ -7922,45 +7680,45 @@
       "first_day": "2026-10-26",
       "last_day": "2026-11-01",
       "tokens": {
-        "input": 120708089,
-        "output": 28883343,
-        "cache_read": 6426714680,
-        "cache_write": 45874116,
-        "total": 6622180228
+        "input": 121316059,
+        "output": 29206197,
+        "cache_read": 6539921453,
+        "cache_write": 51696921,
+        "total": 6742140630
       },
-      "cost_usd": 1700.11,
+      "cost_usd": 1617.15,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 3473569,
-            "output": 11371070,
-            "cache_read": 3570088917,
-            "cache_write": 45874116,
-            "total": 3630807672
+            "input": 4081539,
+            "output": 11693924,
+            "cache_read": 3683295690,
+            "cache_write": 51696921,
+            "total": 3750768074
           },
-          "cost_usd": 1190.66,
+          "cost_usd": 1120.34,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 2588141852,
-              "cost_usd": 846.92
+              "tokens_total": 2683931675,
+              "cost_usd": 871.19
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 999953379,
-              "cost_usd": 310.46
+              "tokens_total": 1002324029,
+              "cost_usd": 213.98
             },
             {
               "model": "claude-fable-5.1",
-              "tokens_total": 38077196,
-              "cost_usd": 33.01
+              "tokens_total": 38682902,
+              "cost_usd": 33.97
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 4635245,
-              "cost_usd": 0.27
+              "tokens_total": 25829468,
+              "cost_usd": 1.2
             }
           ]
         },
@@ -7974,17 +7732,17 @@
             "cache_write": 0,
             "total": 1795570775
           },
-          "cost_usd": 235.13,
+          "cost_usd": 284.89,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 1694502136,
-              "cost_usd": 205.96
+              "cost_usd": 226.56
             },
             {
               "model": "gemini-4-argon",
               "tokens_total": 101068639,
-              "cost_usd": 29.17
+              "cost_usd": 58.34
             }
           ]
         },
@@ -7998,12 +7756,12 @@
             "cache_write": 0,
             "total": 760546291
           },
-          "cost_usd": 160.83,
+          "cost_usd": 73.06,
           "models": [
             {
               "model": "gpt-6.1-terra",
               "tokens_total": 512604849,
-              "cost_usd": 124.37
+              "cost_usd": 36.6
             },
             {
               "model": "gpt-6.1-sol",
@@ -8037,12 +7795,12 @@
             "cache_write": 0,
             "total": 214877889
           },
-          "cost_usd": 108.04,
+          "cost_usd": 135.05,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 214877889,
-              "cost_usd": 108.04
+              "cost_usd": 135.05
             },
             {
               "model": "grok",
@@ -8080,12 +7838,12 @@
             "cache_write": 0,
             "total": 41381591
           },
-          "cost_usd": 2.41,
+          "cost_usd": 0.82,
           "models": [
             {
               "model": "glm-5.3-flash",
               "tokens_total": 41381591,
-              "cost_usd": 2.41
+              "cost_usd": 0.82
             }
           ]
         },
@@ -8099,12 +7857,12 @@
             "cache_write": 0,
             "total": 30846826
           },
-          "cost_usd": 0.31,
+          "cost_usd": 0.26,
           "models": [
             {
               "model": "deepseek-v4.1-flash",
               "tokens_total": 30846826,
-              "cost_usd": 0.31
+              "cost_usd": 0.26
             }
           ]
         },
@@ -8142,8 +7900,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 3610080266,
-          "cost_usd": 1179.45,
+          "tokens_total": 3730040668,
+          "cost_usd": 1110.85,
           "models": [
             "claude-opus-5.5",
             "claude-sonnet-5.5",
@@ -8155,7 +7913,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 1816298181,
-          "cost_usd": 246.34,
+          "cost_usd": 294.38,
           "models": [
             "gemini-3.8-flash",
             "gemini-4-argon",
@@ -8166,7 +7924,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 760546291,
-          "cost_usd": 160.83,
+          "cost_usd": 73.06,
           "models": [
             "gpt-6.1-terra",
             "gpt-6.1-sol",
@@ -8179,7 +7937,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 214877889,
-          "cost_usd": 108.04,
+          "cost_usd": 135.05,
           "models": [
             "grok-4.7",
             "grok"
@@ -8201,10 +7959,19 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 72228417,
-          "cost_usd": 2.72,
+          "cost_usd": 1.08,
           "models": [
             "glm-5.3-flash",
             "deepseek-v4.1-flash"
+          ]
+        },
+        {
+          "agent": "grok_bot",
+          "label": "Grok Bot",
+          "tokens_total": 0,
+          "cost_usd": 0.0,
+          "models": [
+            "grok"
           ]
         }
       ],
@@ -8212,32 +7979,32 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 2588141852,
-          "cost_usd": 846.92
+          "tokens_total": 2683931675,
+          "cost_usd": 871.19
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 1694502136,
-          "cost_usd": 205.96
+          "cost_usd": 226.56
         },
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 999953379,
-          "cost_usd": 310.46
+          "tokens_total": 1002324029,
+          "cost_usd": 213.98
         },
         {
           "model": "gpt-6.1-terra",
           "provider": "openai",
           "tokens_total": 512604849,
-          "cost_usd": 124.37
+          "cost_usd": 36.6
         },
         {
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 214877889,
-          "cost_usd": 108.04
+          "cost_usd": 135.05
         },
         {
           "model": "gpt-6.1-sol",
@@ -8255,7 +8022,7 @@
           "model": "gemini-4-argon",
           "provider": "google",
           "tokens_total": 101068639,
-          "cost_usd": 29.17
+          "cost_usd": 58.34
         }
       ],
       "models_used": [
@@ -8286,40 +8053,40 @@
       "first_day": "2026-11-02",
       "last_day": "2026-11-08",
       "tokens": {
-        "input": 118110414,
-        "output": 37504520,
-        "cache_read": 7250617628,
-        "cache_write": 46404953,
-        "total": 7452637515
+        "input": 118729509,
+        "output": 37741236,
+        "cache_read": 7290040765,
+        "cache_write": 50917521,
+        "total": 7497429031
       },
-      "cost_usd": 1842.94,
+      "cost_usd": 1908.15,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 2478875,
-            "output": 13022480,
-            "cache_read": 4268177023,
-            "cache_write": 46404953,
-            "total": 4330083331
+            "input": 3097970,
+            "output": 13259196,
+            "cache_read": 4307600160,
+            "cache_write": 50917521,
+            "total": 4374874847
           },
-          "cost_usd": 1315.45,
+          "cost_usd": 1311.95,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 3812715883,
-              "cost_usd": 1178.27
+              "tokens_total": 3854098384,
+              "cost_usd": 1201.53
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 284778423,
-              "cost_usd": 107.18
+              "tokens_total": 285450840,
+              "cost_usd": 80.07
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 215383598,
-              "cost_usd": 14.19
+              "tokens_total": 218120196,
+              "cost_usd": 14.54
             },
             {
               "model": "claude-fable-5.1",
@@ -8338,17 +8105,17 @@
             "cache_write": 0,
             "total": 2028100207
           },
-          "cost_usd": 274.78,
+          "cost_usd": 338.39,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 1883975596,
-              "cost_usd": 234.64
+              "cost_usd": 258.11
             },
             {
               "model": "gemini-4-argon",
               "tokens_total": 144124611,
-              "cost_usd": 40.14
+              "cost_usd": 80.29
             }
           ]
         },
@@ -8362,7 +8129,7 @@
             "cache_write": 0,
             "total": 561496671
           },
-          "cost_usd": 91.67,
+          "cost_usd": 65.31,
           "models": [
             {
               "model": "gpt-6.1-sol",
@@ -8372,7 +8139,7 @@
             {
               "model": "gpt-6.1-terra",
               "tokens_total": 149625642,
-              "cost_usd": 37.73
+              "cost_usd": 11.37
             },
             {
               "model": "gpt-6-luna",
@@ -8410,12 +8177,12 @@
             "cache_write": 0,
             "total": 207886355
           },
-          "cost_usd": 125.86,
+          "cost_usd": 157.32,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 207886355,
-              "cost_usd": 125.86
+              "cost_usd": 157.32
             },
             {
               "model": "grok",
@@ -8496,8 +8263,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 4267683973,
-          "cost_usd": 1286.77,
+          "tokens_total": 4312475489,
+          "cost_usd": 1284.04,
           "models": [
             "claude-opus-5.5",
             "claude-sonnet-5.5",
@@ -8509,7 +8276,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 2090499565,
-          "cost_usd": 303.46,
+          "cost_usd": 366.3,
           "models": [
             "gemini-3.8-flash",
             "gemini-4-argon",
@@ -8521,7 +8288,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 561496671,
-          "cost_usd": 91.67,
+          "cost_usd": 65.31,
           "models": [
             "gpt-6.1-sol",
             "gpt-6.1-terra",
@@ -8541,7 +8308,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 207886355,
-          "cost_usd": 125.86,
+          "cost_usd": 157.32,
           "models": [
             "grok-4.7",
             "grok"
@@ -8575,14 +8342,14 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 3812715883,
-          "cost_usd": 1178.27
+          "tokens_total": 3854098384,
+          "cost_usd": 1201.53
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 1883975596,
-          "cost_usd": 234.64
+          "cost_usd": 258.11
         },
         {
           "model": "gpt-6.1-sol",
@@ -8599,26 +8366,26 @@
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 284778423,
-          "cost_usd": 107.18
+          "tokens_total": 285450840,
+          "cost_usd": 80.07
         },
         {
           "model": "claude-haiku-5.5",
           "provider": "anthropic",
-          "tokens_total": 215383598,
-          "cost_usd": 14.19
+          "tokens_total": 218120196,
+          "cost_usd": 14.54
         },
         {
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 207886355,
-          "cost_usd": 125.86
+          "cost_usd": 157.32
         },
         {
           "model": "gpt-6.1-terra",
           "provider": "openai",
           "tokens_total": 149625642,
-          "cost_usd": 37.73
+          "cost_usd": 11.37
         }
       ],
       "models_used": [
@@ -8647,45 +8414,45 @@
       "first_day": "2026-11-09",
       "last_day": "2026-11-15",
       "tokens": {
-        "input": 129431613,
-        "output": 48221873,
-        "cache_read": 7607897654,
-        "cache_write": 84871652,
-        "total": 7870422792
+        "input": 130268344,
+        "output": 48613696,
+        "cache_read": 7833169041,
+        "cache_write": 107240719,
+        "total": 8119291800
       },
-      "cost_usd": 2072.67,
+      "cost_usd": 2097.64,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 1220114,
-            "output": 23552082,
-            "cache_read": 4328885914,
-            "cache_write": 84871652,
-            "total": 4438529762
+            "input": 2056845,
+            "output": 23943905,
+            "cache_read": 4554157301,
+            "cache_write": 107240719,
+            "total": 4687398770
           },
-          "cost_usd": 1499.93,
+          "cost_usd": 1521.22,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 3937948052,
-              "cost_usd": 1339.75
+              "tokens_total": 4081696016,
+              "cost_usd": 1373.43
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 243466246,
-              "cost_usd": 27.98
+              "tokens_total": 341865063,
+              "cost_usd": 31.68
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 184711557,
-              "cost_usd": 78.79
+              "tokens_total": 187482476,
+              "cost_usd": 61.8
             },
             {
               "model": "claude-fable-5.2",
-              "tokens_total": 72403907,
-              "cost_usd": 53.42
+              "tokens_total": 76355215,
+              "cost_usd": 54.31
             }
           ]
         },
@@ -8699,12 +8466,12 @@
             "cache_write": 0,
             "total": 2329121144
           },
-          "cost_usd": 338.48,
+          "cost_usd": 398.52,
           "models": [
             {
               "model": "gemini-3.8-flash",
               "tokens_total": 1840753573,
-              "cost_usd": 228.4
+              "cost_usd": 251.24
             },
             {
               "model": "gemini-4-hydrogen",
@@ -8714,17 +8481,17 @@
             {
               "model": "gemini-3.8-flash-r",
               "tokens_total": 102066027,
-              "cost_usd": 15.48
+              "cost_usd": 17.03
             },
             {
               "model": "gemini-4-argon",
               "tokens_total": 89635858,
-              "cost_usd": 28.56
+              "cost_usd": 57.12
             },
             {
               "model": "gemini-4-argon-d",
               "tokens_total": 33560431,
-              "cost_usd": 7.09
+              "cost_usd": 14.18
             }
           ]
         },
@@ -8738,12 +8505,12 @@
             "cache_write": 0,
             "total": 560787907
           },
-          "cost_usd": 121.27,
+          "cost_usd": 49.48,
           "models": [
             {
               "model": "gpt-6.1-terra",
               "tokens_total": 431310838,
-              "cost_usd": 100.5
+              "cost_usd": 28.72
             },
             {
               "model": "gpt-6.1-sol",
@@ -8786,12 +8553,12 @@
             "cache_write": 0,
             "total": 122978147
           },
-          "cost_usd": 61.88,
+          "cost_usd": 77.34,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 122978147,
-              "cost_usd": 61.88
+              "cost_usd": 77.34
             },
             {
               "model": "grok",
@@ -8810,15 +8577,20 @@
             "cache_write": 0,
             "total": 19007575
           },
-          "cost_usd": 0.21,
+          "cost_usd": 0.18,
           "models": [
             {
               "model": "deepseek-v4.1-flash",
               "tokens_total": 19007575,
-              "cost_usd": 0.21
+              "cost_usd": 0.18
             },
             {
               "model": "deepseek-v4-pro",
+              "tokens_total": 0,
+              "cost_usd": 0.0
+            },
+            {
+              "model": "deepseek-v4.1-flash-1017",
               "tokens_total": 0,
               "cost_usd": 0.0
             }
@@ -8886,8 +8658,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 4429659621,
-          "cost_usd": 1494.83,
+          "tokens_total": 4678528629,
+          "cost_usd": 1516.49,
           "models": [
             "claude-opus-5.5",
             "claude-haiku-5.5",
@@ -8899,7 +8671,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 2337991285,
-          "cost_usd": 343.58,
+          "cost_usd": 403.25,
           "models": [
             "gemini-3.8-flash",
             "gemini-4-hydrogen",
@@ -8914,7 +8686,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 560787907,
-          "cost_usd": 121.27,
+          "cost_usd": 49.48,
           "models": [
             "gpt-6.1-terra",
             "gpt-6.1-sol",
@@ -8934,7 +8706,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 122978147,
-          "cost_usd": 61.88,
+          "cost_usd": 77.34,
           "models": [
             "grok-4.7"
           ]
@@ -8943,10 +8715,11 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 19007575,
-          "cost_usd": 0.21,
+          "cost_usd": 0.18,
           "models": [
             "deepseek-v4.1-flash",
             "deepseek-v4-pro",
+            "deepseek-v4.1-flash-1017",
             "glm-5.3",
             "kimi-k2.7-code"
           ]
@@ -8974,20 +8747,20 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 3937948052,
-          "cost_usd": 1339.75
+          "tokens_total": 4081696016,
+          "cost_usd": 1373.43
         },
         {
           "model": "gemini-3.8-flash",
           "provider": "google",
           "tokens_total": 1840753573,
-          "cost_usd": 228.4
+          "cost_usd": 251.24
         },
         {
           "model": "gpt-6.1-terra",
           "provider": "openai",
           "tokens_total": 431310838,
-          "cost_usd": 100.5
+          "cost_usd": 28.72
         },
         {
           "model": "step-5-preview",
@@ -8996,28 +8769,28 @@
           "cost_usd": 50.9
         },
         {
+          "model": "claude-haiku-5.5",
+          "provider": "anthropic",
+          "tokens_total": 341865063,
+          "cost_usd": 31.68
+        },
+        {
           "model": "gemini-4-hydrogen",
           "provider": "google",
           "tokens_total": 263105255,
           "cost_usd": 58.95
         },
         {
-          "model": "claude-haiku-5.5",
-          "provider": "anthropic",
-          "tokens_total": 243466246,
-          "cost_usd": 27.98
-        },
-        {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 184711557,
-          "cost_usd": 78.79
+          "tokens_total": 187482476,
+          "cost_usd": 61.8
         },
         {
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 122978147,
-          "cost_usd": 61.88
+          "cost_usd": 77.34
         }
       ],
       "models_used": [
@@ -9028,6 +8801,7 @@
         "claude-sonnet-5.5",
         "deepseek-v4-pro",
         "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
         "gemini-3.8-flash",
         "gemini-3.8-flash-r",
         "gemini-4-argon",
@@ -9049,40 +8823,40 @@
       "first_day": "2026-11-16",
       "last_day": "2026-11-22",
       "tokens": {
-        "input": 86211276,
-        "output": 35138190,
-        "cache_read": 9232788829,
-        "cache_write": 78514826,
-        "total": 9432653121
+        "input": 88622014,
+        "output": 35620226,
+        "cache_read": 9454625358,
+        "cache_write": 96340250,
+        "total": 9675207848
       },
-      "cost_usd": 2531.03,
+      "cost_usd": 2537.73,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 376871,
-            "output": 22414404,
-            "cache_read": 7725490050,
-            "cache_write": 78514826,
-            "total": 7826796151
+            "input": 2787609,
+            "output": 22896440,
+            "cache_read": 7947326579,
+            "cache_write": 96340250,
+            "total": 8069350878
           },
-          "cost_usd": 2098.63,
+          "cost_usd": 2051.9,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 6313024374,
-              "cost_usd": 1769.03
+              "tokens_total": 6454769453,
+              "cost_usd": 1806.29
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 927413808,
-              "cost_usd": 281.25
+              "tokens_total": 954687132,
+              "cost_usd": 194.25
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 586357969,
-              "cost_usd": 48.35
+              "tokens_total": 659894293,
+              "cost_usd": 51.36
             }
           ]
         },
@@ -9096,7 +8870,7 @@
             "cache_write": 0,
             "total": 994895442
           },
-          "cost_usd": 258.54,
+          "cost_usd": 316.51,
           "models": [
             {
               "model": "gemini-4-hydrogen",
@@ -9106,7 +8880,7 @@
             {
               "model": "gemini-4-argon",
               "tokens_total": 147519127,
-              "cost_usd": 57.61
+              "cost_usd": 115.22
             },
             {
               "model": "gemini-4-neon",
@@ -9121,7 +8895,7 @@
             {
               "model": "gemini-flash-worker-agy",
               "tokens_total": 606878,
-              "cost_usd": 0.1
+              "cost_usd": 0.47
             }
           ]
         },
@@ -9135,12 +8909,12 @@
             "cache_write": 0,
             "total": 220526498
           },
-          "cost_usd": 58.18,
+          "cost_usd": 27.84,
           "models": [
             {
               "model": "gpt-6.1-terra",
               "tokens_total": 161000964,
-              "cost_usd": 44.08
+              "cost_usd": 13.74
             },
             {
               "model": "gpt-6.2-sol",
@@ -9169,12 +8943,12 @@
             "cache_write": 0,
             "total": 201223560
           },
-          "cost_usd": 103.59,
+          "cost_usd": 129.49,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 201223560,
-              "cost_usd": 103.59
+              "cost_usd": 129.49
             },
             {
               "model": "grok",
@@ -9212,12 +8986,12 @@
             "cache_write": 0,
             "total": 57374928
           },
-          "cost_usd": 0.6,
+          "cost_usd": 0.5,
           "models": [
             {
               "model": "deepseek-v4.1-flash",
               "tokens_total": 57374928,
-              "cost_usd": 0.6
+              "cost_usd": 0.5
             }
           ]
         },
@@ -9298,8 +9072,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 7822494850,
-          "cost_usd": 2096.0,
+          "tokens_total": 8065049577,
+          "cost_usd": 2049.26,
           "models": [
             "claude-opus-5.5",
             "claude-sonnet-5.5",
@@ -9310,7 +9084,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 999196743,
-          "cost_usd": 261.17,
+          "cost_usd": 319.15,
           "models": [
             "gemini-4-hydrogen",
             "gemini-4-argon",
@@ -9324,7 +9098,7 @@
           "agent": "codex",
           "label": "Codex CLI",
           "tokens_total": 220526498,
-          "cost_usd": 58.18,
+          "cost_usd": 27.84,
           "models": [
             "gpt-6.1-terra",
             "gpt-6.2-sol",
@@ -9336,7 +9110,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 201223560,
-          "cost_usd": 103.59,
+          "cost_usd": 129.49,
           "models": [
             "grok-4.7",
             "grok"
@@ -9355,7 +9129,7 @@
           "agent": "opencode",
           "label": "OpenCode",
           "tokens_total": 57467270,
-          "cost_usd": 0.62,
+          "cost_usd": 0.52,
           "models": [
             "deepseek-v4.1-flash",
             "mimo-v2.6-flash",
@@ -9380,14 +9154,14 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 6313024374,
-          "cost_usd": 1769.03
+          "tokens_total": 6454769453,
+          "cost_usd": 1806.29
         },
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 927413808,
-          "cost_usd": 281.25
+          "tokens_total": 954687132,
+          "cost_usd": 194.25
         },
         {
           "model": "gemini-4-hydrogen",
@@ -9398,26 +9172,26 @@
         {
           "model": "claude-haiku-5.5",
           "provider": "anthropic",
-          "tokens_total": 586357969,
-          "cost_usd": 48.35
+          "tokens_total": 659894293,
+          "cost_usd": 51.36
         },
         {
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 201223560,
-          "cost_usd": 103.59
+          "cost_usd": 129.49
         },
         {
           "model": "gpt-6.1-terra",
           "provider": "openai",
           "tokens_total": 161000964,
-          "cost_usd": 44.08
+          "cost_usd": 13.74
         },
         {
           "model": "gemini-4-argon",
           "provider": "google",
           "tokens_total": 147519127,
-          "cost_usd": 57.61
+          "cost_usd": 115.22
         },
         {
           "model": "step-5-preview",
@@ -9457,45 +9231,45 @@
       "first_day": "2026-11-23",
       "last_day": "2026-11-29",
       "tokens": {
-        "input": 62700117,
-        "output": 20836181,
-        "cache_read": 5796067924,
-        "cache_write": 74507848,
-        "total": 5954112070
+        "input": 65126052,
+        "output": 23951953,
+        "cache_read": 6342804352,
+        "cache_write": 99903123,
+        "total": 6531785480
       },
-      "cost_usd": 1823.62,
+      "cost_usd": 1976.26,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 66852,
-            "output": 14350779,
-            "cache_read": 4918272074,
-            "cache_write": 74507848,
-            "total": 5007197553
+            "input": 2492787,
+            "output": 17466551,
+            "cache_read": 5465008502,
+            "cache_write": 99903123,
+            "total": 5584870963
           },
-          "cost_usd": 1537.6,
+          "cost_usd": 1613.28,
           "models": [
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 2191402105,
-              "cost_usd": 690.3
+              "tokens_total": 2710976875,
+              "cost_usd": 934.1
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 1793374940,
-              "cost_usd": 486.56
+              "tokens_total": 1812803885,
+              "cost_usd": 313.06
             },
             {
               "model": "claude-fable-5.2",
-              "tokens_total": 567676327,
-              "cost_usd": 326.79
+              "tokens_total": 576818283,
+              "cost_usd": 330.47
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 454744181,
-              "cost_usd": 33.95
+              "tokens_total": 484271920,
+              "cost_usd": 35.66
             }
           ]
         },
@@ -9509,7 +9283,7 @@
             "cache_write": 0,
             "total": 560572252
           },
-          "cost_usd": 183.91,
+          "cost_usd": 254.47,
           "models": [
             {
               "model": "gemini-4-hydrogen",
@@ -9519,7 +9293,7 @@
             {
               "model": "gemini-4-argon",
               "tokens_total": 204193289,
-              "cost_usd": 66.69
+              "cost_usd": 133.38
             },
             {
               "model": "gemini-4-neon",
@@ -9529,7 +9303,7 @@
             {
               "model": "gemini-flash-worker-agy",
               "tokens_total": 16243010,
-              "cost_usd": 1.52
+              "cost_usd": 5.3
             },
             {
               "model": "gemini-pro-orchestrator-neon",
@@ -9577,12 +9351,12 @@
             "cache_write": 0,
             "total": 51840063
           },
-          "cost_usd": 25.61,
+          "cost_usd": 32.01,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 51840063,
-              "cost_usd": 25.61
+              "cost_usd": 32.01
             },
             {
               "model": "grok",
@@ -9615,8 +9389,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 5007066668,
-          "cost_usd": 1537.5,
+          "tokens_total": 5584740078,
+          "cost_usd": 1613.19,
           "models": [
             "claude-opus-5.5",
             "claude-sonnet-5.5",
@@ -9628,7 +9402,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 560703137,
-          "cost_usd": 184.01,
+          "cost_usd": 254.56,
           "models": [
             "gemini-4-hydrogen",
             "gemini-4-argon",
@@ -9654,7 +9428,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 51840063,
-          "cost_usd": 25.61,
+          "cost_usd": 32.01,
           "models": [
             "grok-4.7"
           ]
@@ -9682,26 +9456,26 @@
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 2191402105,
-          "cost_usd": 690.3
+          "tokens_total": 2710976875,
+          "cost_usd": 934.1
         },
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 1793374940,
-          "cost_usd": 486.56
+          "tokens_total": 1812803885,
+          "cost_usd": 313.06
         },
         {
           "model": "claude-fable-5.2",
           "provider": "anthropic",
-          "tokens_total": 567676327,
-          "cost_usd": 326.79
+          "tokens_total": 576818283,
+          "cost_usd": 330.47
         },
         {
           "model": "claude-haiku-5.5",
           "provider": "anthropic",
-          "tokens_total": 454744181,
-          "cost_usd": 33.95
+          "tokens_total": 484271920,
+          "cost_usd": 35.66
         },
         {
           "model": "gemini-4-hydrogen",
@@ -9719,13 +9493,13 @@
           "model": "gemini-4-argon",
           "provider": "google",
           "tokens_total": 204193289,
-          "cost_usd": 66.69
+          "cost_usd": 133.38
         },
         {
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 51840063,
-          "cost_usd": 25.61
+          "cost_usd": 32.01
         }
       ],
       "models_used": [
@@ -9753,40 +9527,40 @@
       "first_day": "2026-11-30",
       "last_day": "2026-12-06",
       "tokens": {
-        "input": 56052433,
-        "output": 13525222,
-        "cache_read": 3671860208,
-        "cache_write": 43452145,
-        "total": 3784890008
+        "input": 57553624,
+        "output": 14802212,
+        "cache_read": 3919706713,
+        "cache_write": 81126493,
+        "total": 4073189042
       },
-      "cost_usd": 1081.68,
+      "cost_usd": 899.26,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 20038,
-            "output": 9687786,
-            "cache_read": 3129083774,
-            "cache_write": 43452145,
-            "total": 3182243743
+            "input": 1521229,
+            "output": 10964776,
+            "cache_read": 3376930279,
+            "cache_write": 81126493,
+            "total": 3470542777
           },
-          "cost_usd": 920.03,
+          "cost_usd": 731.19,
           "models": [
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 2510505502,
-              "cost_usd": 667.73
+              "tokens_total": 2707251122,
+              "cost_usd": 468.38
             },
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 628660030,
-              "cost_usd": 248.82
+              "tokens_total": 654753271,
+              "cost_usd": 254.96
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 43078211,
-              "cost_usd": 3.49
+              "tokens_total": 108538384,
+              "cost_usd": 7.85
             }
           ]
         },
@@ -9800,7 +9574,7 @@
             "cache_write": 0,
             "total": 481068180
           },
-          "cost_usd": 140.33,
+          "cost_usd": 146.09,
           "models": [
             {
               "model": "gemini-4-hydrogen",
@@ -9810,7 +9584,7 @@
             {
               "model": "gemini-flash-worker-agy",
               "tokens_total": 25625402,
-              "cost_usd": 2.29
+              "cost_usd": 8.06
             },
             {
               "model": "gemini-4-neon",
@@ -9858,12 +9632,12 @@
             "cache_write": 0,
             "total": 3919422
           },
-          "cost_usd": 2.64,
+          "cost_usd": 3.3,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 3919422,
-              "cost_usd": 2.64
+              "cost_usd": 3.3
             },
             {
               "model": "grok",
@@ -9915,8 +9689,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 3182243743,
-          "cost_usd": 920.03,
+          "tokens_total": 3470542777,
+          "cost_usd": 731.19,
           "models": [
             "claude-sonnet-5.5",
             "claude-opus-5.5",
@@ -9927,7 +9701,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 481068180,
-          "cost_usd": 140.33,
+          "cost_usd": 146.09,
           "models": [
             "gemini-4-hydrogen",
             "gemini-flash-worker-agy",
@@ -9949,7 +9723,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 3919422,
-          "cost_usd": 2.64,
+          "cost_usd": 3.3,
           "models": [
             "grok-4.7"
           ]
@@ -9986,20 +9760,26 @@
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 2510505502,
-          "cost_usd": 667.73
+          "tokens_total": 2707251122,
+          "cost_usd": 468.38
         },
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 628660030,
-          "cost_usd": 248.82
+          "tokens_total": 654753271,
+          "cost_usd": 254.96
         },
         {
           "model": "gemini-4-hydrogen",
           "provider": "google",
           "tokens_total": 418443864,
           "cost_usd": 110.38
+        },
+        {
+          "model": "claude-haiku-5.5",
+          "provider": "anthropic",
+          "tokens_total": 108538384,
+          "cost_usd": 7.85
         },
         {
           "model": "gpt-6-luna",
@@ -10014,16 +9794,10 @@
           "cost_usd": 17.77
         },
         {
-          "model": "claude-haiku-5.5",
-          "provider": "anthropic",
-          "tokens_total": 43078211,
-          "cost_usd": 3.49
-        },
-        {
           "model": "gemini-flash-worker-agy",
           "provider": "google",
           "tokens_total": 25625402,
-          "cost_usd": 2.29
+          "cost_usd": 8.06
         },
         {
           "model": "gemini-4-neon",
@@ -10054,40 +9828,40 @@
       "first_day": "2026-12-07",
       "last_day": "2026-12-13",
       "tokens": {
-        "input": 55991116,
-        "output": 12345819,
-        "cache_read": 4027998673,
-        "cache_write": 29952383,
-        "total": 4126287991
+        "input": 61748681,
+        "output": 19545116,
+        "cache_read": 5003106205,
+        "cache_write": 111267694,
+        "total": 5195667696
       },
-      "cost_usd": 1185.23,
+      "cost_usd": 1307.6,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 1012026,
-            "output": 5049597,
-            "cache_read": 2867649297,
-            "cache_write": 29952383,
-            "total": 2903663303
+            "input": 6769591,
+            "output": 12248894,
+            "cache_read": 3842756829,
+            "cache_write": 111267694,
+            "total": 3973043008
           },
-          "cost_usd": 750.19,
+          "cost_usd": 842.52,
           "models": [
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 2490795645,
-              "cost_usd": 630.59
+              "tokens_total": 3515149289,
+              "cost_usd": 719.9
             },
             {
               "model": "claude-opus-5.5",
-              "tokens_total": 388679847,
-              "cost_usd": 118.6
+              "tokens_total": 390234024,
+              "cost_usd": 119.01
             },
             {
               "model": "claude-haiku-5.5",
-              "tokens_total": 24187811,
-              "cost_usd": 1.0
+              "tokens_total": 67659695,
+              "cost_usd": 3.61
             }
           ]
         },
@@ -10154,12 +9928,12 @@
             "cache_write": 0,
             "total": 243468881
           },
-          "cost_usd": 120.16,
+          "cost_usd": 150.2,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 243468881,
-              "cost_usd": 120.16
+              "cost_usd": 150.2
             },
             {
               "model": "grok",
@@ -10216,8 +9990,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 2897302546,
-          "cost_usd": 746.37,
+          "tokens_total": 3966682251,
+          "cost_usd": 839.23,
           "models": [
             "claude-sonnet-5.5",
             "claude-opus-5.5",
@@ -10228,7 +10002,7 @@
           "agent": "antigravity",
           "label": "Antigravity",
           "tokens_total": 519291097,
-          "cost_usd": 192.92,
+          "cost_usd": 192.39,
           "models": [
             "gemini-4-hydrogen",
             "gemini-4-neon",
@@ -10250,7 +10024,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 243468881,
-          "cost_usd": 120.16,
+          "cost_usd": 150.2,
           "models": [
             "grok-4.7",
             "grok"
@@ -10298,14 +10072,14 @@
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 2490795645,
-          "cost_usd": 630.59
+          "tokens_total": 3515149289,
+          "cost_usd": 719.9
         },
         {
           "model": "claude-opus-5.5",
           "provider": "anthropic",
-          "tokens_total": 388679847,
-          "cost_usd": 118.6
+          "tokens_total": 390234024,
+          "cost_usd": 119.01
         },
         {
           "model": "gpt-6.2-sol",
@@ -10323,7 +10097,7 @@
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 243468881,
-          "cost_usd": 120.16
+          "cost_usd": 150.2
         },
         {
           "model": "gemini-4-neon",
@@ -10340,8 +10114,8 @@
         {
           "model": "claude-haiku-5.5",
           "provider": "anthropic",
-          "tokens_total": 24187811,
-          "cost_usd": 1.0
+          "tokens_total": 67659695,
+          "cost_usd": 3.61
         }
       ],
       "models_used": [
@@ -10366,40 +10140,40 @@
       "first_day": "2026-12-14",
       "last_day": "2026-12-20",
       "tokens": {
-        "input": 33215730,
-        "output": 7086197,
-        "cache_read": 1891411096,
-        "cache_write": 18408726,
-        "total": 1950121749
+        "input": 34097216,
+        "output": 10413276,
+        "cache_read": 2444633211,
+        "cache_write": 84237949,
+        "total": 2573381652
       },
-      "cost_usd": 672.94,
+      "cost_usd": 843.03,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 938075,
-            "output": 3592855,
-            "cache_read": 1067015579,
-            "cache_write": 18408726,
-            "total": 1089955235
+            "input": 1819561,
+            "output": 6919934,
+            "cache_read": 1620237694,
+            "cache_write": 84237949,
+            "total": 1713215138
           },
-          "cost_usd": 319.75,
+          "cost_usd": 461.4,
           "models": [
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 1086830619,
-              "cost_usd": 315.08
+              "tokens_total": 1706648289,
+              "cost_usd": 456.37
+            },
+            {
+              "model": "claude-haiku-5.5",
+              "tokens_total": 3689827,
+              "cost_usd": 0.39
             },
             {
               "model": "claude-opus-5.5",
               "tokens_total": 2877022,
               "cost_usd": 4.65
-            },
-            {
-              "model": "claude-haiku-5.5",
-              "tokens_total": 247594,
-              "cost_usd": 0.03
             }
           ]
         },
@@ -10471,12 +10245,12 @@
             "cache_write": 0,
             "total": 232235886
           },
-          "cost_usd": 113.76,
+          "cost_usd": 142.2,
           "models": [
             {
               "model": "grok-4.7",
               "tokens_total": 232235886,
-              "cost_usd": 113.76
+              "cost_usd": 142.2
             },
             {
               "model": "grok",
@@ -10516,6 +10290,11 @@
               "model": "deepseek-v4-pro-0813",
               "tokens_total": 0,
               "cost_usd": 0.0
+            },
+            {
+              "model": "deepseek-v4.1-flash-1017",
+              "tokens_total": 0,
+              "cost_usd": 0.0
             }
           ]
         },
@@ -10543,8 +10322,8 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 1087136341,
-          "cost_usd": 315.41,
+          "tokens_total": 1710396244,
+          "cost_usd": 457.06,
           "models": [
             "claude-sonnet-5.5",
             "claude-haiku-5.5",
@@ -10579,7 +10358,7 @@
           "agent": "grok",
           "label": "Grok CLI",
           "tokens_total": 232235886,
-          "cost_usd": 113.76,
+          "cost_usd": 142.2,
           "models": [
             "grok-4.7",
             "grok"
@@ -10593,7 +10372,17 @@
           "models": [
             "deepseek-v4.1-flash",
             "deepseek-v4-pro",
-            "deepseek-v4-pro-0813"
+            "deepseek-v4-pro-0813",
+            "deepseek-v4.1-flash-1017"
+          ]
+        },
+        {
+          "agent": "grok_bot",
+          "label": "Grok Bot",
+          "tokens_total": 0,
+          "cost_usd": 0.0,
+          "models": [
+            "grok"
           ]
         },
         {
@@ -10610,8 +10399,8 @@
         {
           "model": "claude-sonnet-5.5",
           "provider": "anthropic",
-          "tokens_total": 1086830619,
-          "cost_usd": 315.08
+          "tokens_total": 1706648289,
+          "cost_usd": 456.37
         },
         {
           "model": "gpt-6.3-astra",
@@ -10629,13 +10418,19 @@
           "model": "grok-4.7",
           "provider": "xai",
           "tokens_total": 232235886,
-          "cost_usd": 113.76
+          "cost_usd": 142.2
         },
         {
           "model": "gemini-4-neon",
           "provider": "google",
           "tokens_total": 61127337,
           "cost_usd": 31.88
+        },
+        {
+          "model": "claude-haiku-5.5",
+          "provider": "anthropic",
+          "tokens_total": 3689827,
+          "cost_usd": 0.39
         },
         {
           "model": "gemini-4-helium",
@@ -10648,12 +10443,6 @@
           "provider": "anthropic",
           "tokens_total": 2877022,
           "cost_usd": 4.65
-        },
-        {
-          "model": "gpt-6.2-astra",
-          "provider": "openai",
-          "tokens_total": 640044,
-          "cost_usd": 0.97
         }
       ],
       "models_used": [
@@ -10664,6 +10453,7 @@
         "deepseek-v4-pro",
         "deepseek-v4-pro-0813",
         "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
         "gemini-4-helium",
         "gemini-4-hydrogen",
         "gemini-4-neon",
@@ -10679,42 +10469,52 @@
       "period": "2026-W52",
       "start": "2026-12-21",
       "first_day": "2026-12-21",
-      "last_day": "2026-12-22",
+      "last_day": "2026-12-27",
       "tokens": {
-        "input": 23213778,
-        "output": 8982989,
-        "cache_read": 874558426,
-        "cache_write": 14944768,
-        "total": 921699961
+        "input": 118103141,
+        "output": 91256016,
+        "cache_read": 5810310925,
+        "cache_write": 300489156,
+        "total": 6320159238
       },
-      "cost_usd": 445.43,
+      "cost_usd": 3491.68,
       "by_provider": [
         {
           "provider": "anthropic",
           "label": "Anthropic",
           "tokens": {
-            "input": 5780,
-            "output": 2354290,
-            "cache_read": 602065776,
-            "cache_write": 14944768,
-            "total": 619370614
+            "input": 3920324,
+            "output": 61196710,
+            "cache_read": 4543860025,
+            "cache_write": 300489156,
+            "total": 4909466215
           },
-          "cost_usd": 257.63,
+          "cost_usd": 2544.0,
           "models": [
             {
-              "model": "claude-opus-5-6",
-              "tokens_total": 304529983,
-              "cost_usd": 166.4
+              "model": "claude-opus-5.6",
+              "tokens_total": 3089209745,
+              "cost_usd": 2079.76
+            },
+            {
+              "model": "claude-haiku-5.5",
+              "tokens_total": 812565547,
+              "cost_usd": 102.1
+            },
+            {
+              "model": "claude-sonnet-5.6",
+              "tokens_total": 713230068,
+              "cost_usd": 285.4
             },
             {
               "model": "claude-sonnet-5.5",
-              "tokens_total": 220225948,
-              "cost_usd": 58.88
+              "tokens_total": 290295283,
+              "cost_usd": 74.36
             },
             {
-              "model": "claude-sonnet-5-6",
-              "tokens_total": 94614683,
-              "cost_usd": 32.36
+              "model": "claude-opus-5.5",
+              "tokens_total": 4165572,
+              "cost_usd": 2.38
             }
           ]
         },
@@ -10722,23 +10522,23 @@
           "provider": "google",
           "label": "Google",
           "tokens": {
-            "input": 16861522,
-            "output": 3824256,
-            "cache_read": 142528473,
+            "input": 98007542,
+            "output": 24060768,
+            "cache_read": 809424543,
             "cache_write": 0,
-            "total": 163214251
+            "total": 931492853
           },
-          "cost_usd": 108.14,
+          "cost_usd": 649.29,
           "models": [
             {
               "model": "gemini-4-helium",
-              "tokens_total": 163200078,
-              "cost_usd": 108.09
+              "tokens_total": 888025244,
+              "cost_usd": 624.58
             },
             {
               "model": "gemini-4-neon",
-              "tokens_total": 14173,
-              "cost_usd": 0.05
+              "tokens_total": 43467609,
+              "cost_usd": 24.71
             }
           ]
         },
@@ -10746,18 +10546,23 @@
           "provider": "xai",
           "label": "xAI",
           "tokens": {
-            "input": 5978157,
-            "output": 2756104,
-            "cache_read": 100472064,
+            "input": 14094023,
+            "output": 5737273,
+            "cache_read": 280569984,
             "cache_write": 0,
-            "total": 109206325
+            "total": 300401280
           },
-          "cost_usd": 62.98,
+          "cost_usd": 202.9,
           "models": [
             {
               "model": "grok-4.7",
-              "tokens_total": 109206325,
-              "cost_usd": 62.98
+              "tokens_total": 300401280,
+              "cost_usd": 202.9
+            },
+            {
+              "model": "grok",
+              "tokens_total": 0,
+              "cost_usd": 0.0
             }
           ]
         },
@@ -10765,18 +10570,23 @@
           "provider": "openai",
           "label": "OpenAI",
           "tokens": {
-            "input": 368319,
-            "output": 48339,
-            "cache_read": 29492113,
+            "input": 2081252,
+            "output": 261265,
+            "cache_read": 176456373,
             "cache_write": 0,
-            "total": 29908771
+            "total": 178798890
           },
-          "cost_usd": 16.68,
+          "cost_usd": 95.49,
           "models": [
             {
               "model": "gpt-6.3-astra",
-              "tokens_total": 29908771,
-              "cost_usd": 16.68
+              "tokens_total": 178444713,
+              "cost_usd": 95.46
+            },
+            {
+              "model": "gpt-6-luna",
+              "tokens_total": 354177,
+              "cost_usd": 0.03
             }
           ]
         }
@@ -10785,95 +10595,333 @@
         {
           "agent": "claude",
           "label": "Claude Code",
-          "tokens_total": 619370614,
-          "cost_usd": 257.63,
+          "tokens_total": 4891193389,
+          "cost_usd": 2536.82,
           "models": [
-            "claude-opus-5-6",
-            "claude-sonnet-5.5",
-            "claude-sonnet-5-6"
+            "claude-opus-5.6",
+            "claude-haiku-5.5",
+            "claude-sonnet-5.6",
+            "claude-sonnet-5.5"
           ]
         },
         {
           "agent": "antigravity",
           "label": "Antigravity",
-          "tokens_total": 163214251,
-          "cost_usd": 108.14,
+          "tokens_total": 949765679,
+          "cost_usd": 656.47,
+          "models": [
+            "gemini-4-helium",
+            "gemini-4-neon",
+            "claude-sonnet-5.5",
+            "claude-opus-5.5"
+          ]
+        },
+        {
+          "agent": "grok",
+          "label": "Grok CLI",
+          "tokens_total": 300401280,
+          "cost_usd": 202.9,
+          "models": [
+            "grok-4.7",
+            "grok"
+          ]
+        },
+        {
+          "agent": "codex",
+          "label": "Codex CLI",
+          "tokens_total": 178798890,
+          "cost_usd": 95.49,
+          "models": [
+            "gpt-6.3-astra",
+            "gpt-6-luna"
+          ]
+        },
+        {
+          "agent": "grok_bot",
+          "label": "Grok Bot",
+          "tokens_total": 0,
+          "cost_usd": 0.0,
+          "models": [
+            "grok"
+          ]
+        }
+      ],
+      "top_models": [
+        {
+          "model": "claude-opus-5.6",
+          "provider": "anthropic",
+          "tokens_total": 3089209745,
+          "cost_usd": 2079.76
+        },
+        {
+          "model": "gemini-4-helium",
+          "provider": "google",
+          "tokens_total": 888025244,
+          "cost_usd": 624.58
+        },
+        {
+          "model": "claude-haiku-5.5",
+          "provider": "anthropic",
+          "tokens_total": 812565547,
+          "cost_usd": 102.1
+        },
+        {
+          "model": "claude-sonnet-5.6",
+          "provider": "anthropic",
+          "tokens_total": 713230068,
+          "cost_usd": 285.4
+        },
+        {
+          "model": "grok-4.7",
+          "provider": "xai",
+          "tokens_total": 300401280,
+          "cost_usd": 202.9
+        },
+        {
+          "model": "claude-sonnet-5.5",
+          "provider": "anthropic",
+          "tokens_total": 290295283,
+          "cost_usd": 74.36
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "provider": "openai",
+          "tokens_total": 178444713,
+          "cost_usd": 95.46
+        },
+        {
+          "model": "gemini-4-neon",
+          "provider": "google",
+          "tokens_total": 43467609,
+          "cost_usd": 24.71
+        }
+      ],
+      "models_used": [
+        "claude-haiku-5.5",
+        "claude-opus-5.5",
+        "claude-opus-5.6",
+        "claude-sonnet-5.5",
+        "claude-sonnet-5.6",
+        "gemini-4-helium",
+        "gemini-4-neon",
+        "gpt-6-luna",
+        "gpt-6.3-astra",
+        "grok",
+        "grok-4.7"
+      ]
+    },
+    {
+      "period": "2026-W53",
+      "start": "2026-12-28",
+      "first_day": "2026-12-28",
+      "last_day": "2026-12-29",
+      "tokens": {
+        "input": 8054592,
+        "output": 10627687,
+        "cache_read": 1419872452,
+        "cache_write": 54786613,
+        "total": 1493341344
+      },
+      "cost_usd": 851.39,
+      "by_provider": [
+        {
+          "provider": "anthropic",
+          "label": "Anthropic",
+          "tokens": {
+            "input": 1098286,
+            "output": 8936967,
+            "cache_read": 1326814145,
+            "cache_write": 54786613,
+            "total": 1391636011
+          },
+          "cost_usd": 796.07,
+          "models": [
+            {
+              "model": "claude-opus-5.6",
+              "tokens_total": 1383066191,
+              "cost_usd": 792.51
+            },
+            {
+              "model": "claude-sonnet-5.6",
+              "tokens_total": 5413098,
+              "cost_usd": 2.81
+            },
+            {
+              "model": "claude-haiku-5.5",
+              "tokens_total": 3156722,
+              "cost_usd": 0.75
+            }
+          ]
+        },
+        {
+          "provider": "google",
+          "label": "Google",
+          "tokens": {
+            "input": 6414666,
+            "output": 1654323,
+            "cache_read": 86114072,
+            "cache_write": 0,
+            "total": 94183061
+          },
+          "cost_usd": 50.13,
+          "models": [
+            {
+              "model": "gemini-4-helium",
+              "tokens_total": 90850025,
+              "cost_usd": 48.3
+            },
+            {
+              "model": "gemini-4-neon",
+              "tokens_total": 3333036,
+              "cost_usd": 1.83
+            }
+          ]
+        },
+        {
+          "provider": "openai",
+          "label": "OpenAI",
+          "tokens": {
+            "input": 541640,
+            "output": 36397,
+            "cache_read": 6944235,
+            "cache_write": 0,
+            "total": 7522272
+          },
+          "cost_usd": 5.19,
+          "models": [
+            {
+              "model": "gpt-6.3-astra",
+              "tokens_total": 7050434,
+              "cost_usd": 5.14
+            },
+            {
+              "model": "gpt-6-luna",
+              "tokens_total": 471838,
+              "cost_usd": 0.04
+            }
+          ]
+        },
+        {
+          "provider": "xai",
+          "label": "xAI",
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "total": 0
+          },
+          "cost_usd": 0.0,
+          "models": [
+            {
+              "model": "grok",
+              "tokens_total": 0,
+              "cost_usd": 0.0
+            }
+          ]
+        }
+      ],
+      "by_agent": [
+        {
+          "agent": "claude",
+          "label": "Claude Code",
+          "tokens_total": 1391636011,
+          "cost_usd": 796.07,
+          "models": [
+            "claude-opus-5.6",
+            "claude-sonnet-5.6",
+            "claude-haiku-5.5"
+          ]
+        },
+        {
+          "agent": "antigravity",
+          "label": "Antigravity",
+          "tokens_total": 94183061,
+          "cost_usd": 50.13,
           "models": [
             "gemini-4-helium",
             "gemini-4-neon"
           ]
         },
         {
-          "agent": "grok",
-          "label": "Grok CLI",
-          "tokens_total": 109206325,
-          "cost_usd": 62.98,
+          "agent": "codex",
+          "label": "Codex CLI",
+          "tokens_total": 7522272,
+          "cost_usd": 5.19,
           "models": [
-            "grok-4.7"
+            "gpt-6.3-astra",
+            "gpt-6-luna"
           ]
         },
         {
-          "agent": "codex",
-          "label": "Codex CLI",
-          "tokens_total": 29908771,
-          "cost_usd": 16.68,
+          "agent": "grok",
+          "label": "Grok CLI",
+          "tokens_total": 0,
+          "cost_usd": 0.0,
           "models": [
-            "gpt-6.3-astra"
+            "grok"
           ]
         }
       ],
       "top_models": [
         {
-          "model": "claude-opus-5-6",
+          "model": "claude-opus-5.6",
           "provider": "anthropic",
-          "tokens_total": 304529983,
-          "cost_usd": 166.4
-        },
-        {
-          "model": "claude-sonnet-5.5",
-          "provider": "anthropic",
-          "tokens_total": 220225948,
-          "cost_usd": 58.88
+          "tokens_total": 1383066191,
+          "cost_usd": 792.51
         },
         {
           "model": "gemini-4-helium",
           "provider": "google",
-          "tokens_total": 163200078,
-          "cost_usd": 108.09
-        },
-        {
-          "model": "grok-4.7",
-          "provider": "xai",
-          "tokens_total": 109206325,
-          "cost_usd": 62.98
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "provider": "anthropic",
-          "tokens_total": 94614683,
-          "cost_usd": 32.36
+          "tokens_total": 90850025,
+          "cost_usd": 48.3
         },
         {
           "model": "gpt-6.3-astra",
           "provider": "openai",
-          "tokens_total": 29908771,
-          "cost_usd": 16.68
+          "tokens_total": 7050434,
+          "cost_usd": 5.14
+        },
+        {
+          "model": "claude-sonnet-5.6",
+          "provider": "anthropic",
+          "tokens_total": 5413098,
+          "cost_usd": 2.81
         },
         {
           "model": "gemini-4-neon",
           "provider": "google",
-          "tokens_total": 14173,
-          "cost_usd": 0.05
+          "tokens_total": 3333036,
+          "cost_usd": 1.83
+        },
+        {
+          "model": "claude-haiku-5.5",
+          "provider": "anthropic",
+          "tokens_total": 3156722,
+          "cost_usd": 0.75
+        },
+        {
+          "model": "gpt-6-luna",
+          "provider": "openai",
+          "tokens_total": 471838,
+          "cost_usd": 0.04
+        },
+        {
+          "model": "grok",
+          "provider": "xai",
+          "tokens_total": 0,
+          "cost_usd": 0.0
         }
       ],
       "models_used": [
-        "claude-opus-5-6",
-        "claude-sonnet-5-6",
-        "claude-sonnet-5.5",
+        "claude-haiku-5.5",
+        "claude-opus-5.6",
+        "claude-sonnet-5.6",
         "gemini-4-helium",
         "gemini-4-neon",
+        "gpt-6-luna",
         "gpt-6.3-astra",
-        "grok-4.7"
+        "grok"
       ]
     }
   ]
