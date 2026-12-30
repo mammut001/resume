@@ -126,7 +126,7 @@ function Shot({
   sizes: string;
   className?: string;
 }) {
-  const src = `/kanjo/screenshots/${name}.webp`;
+  const src = `/kanjo/screenshots/2026-12/${name}.webp`;
   return (
     <a href={src} className={`kj-shot ${className}`}>
       <Image src={src} alt={alt} width={width} height={height} sizes={sizes} />
@@ -232,8 +232,8 @@ export default async function KanjoPage() {
           </ul>
           <p className="kj-note">
             <T
-              en="An illustration with sample data. Today's apps draw the same windows as bars."
-              zh="示意图，使用示例数据。目前的 App 用进度条显示同样的额度。"
+              en="An illustration with sample data."
+              zh="示意图，使用示例数据。"
             />
           </p>
 
@@ -354,30 +354,31 @@ export default async function KanjoPage() {
             </h2>
             <p className="kj-lead">
               <T
-                en="Open a repo to see its tokens by type, agent, model, day and branch. Copy the share card when you want to show someone."
-                zh="点开一个仓库，看它按类型、工具、模型、日期和分支拆分的 token。想给别人看，就复制一张分享图。"
+                en="Open a repo to see its tokens by type, agent, model, day and branch. The Agents tab shows what is left of each plan."
+                zh="点开一个仓库，看它按类型、工具、模型、日期和分支拆分的 token。切到 Agent 页，看每个套餐还剩多少额度。"
               />
             </p>
             <Shot
-              name="share"
-              alt="Kanjo share card: total cost, project mosaic, per-agent tokens and token totals"
-              width={1280}
-              height={856}
+              name="agents-dark"
+              alt="Kanjo for Mac agents view: cost by agent and the quota left on each plan"
+              width={720}
+              height={1666}
               sizes={WIDE_SIZES}
+              className="kj-shot-crop"
             />
           </div>
           <Shot
-            name="overview-dark"
+            name="overview-light"
             alt="Kanjo for Mac overview: total cost, a treemap of repositories by cost and the project list"
             width={720}
-            height={1620}
+            height={1716}
             sizes={PANEL_SIZES}
           />
           <Shot
             name="detail-light"
             alt="Kanjo for Mac project detail: tokens by type, agent and model"
             width={720}
-            height={1680}
+            height={1738}
             sizes={PANEL_SIZES}
           />
 
@@ -385,14 +386,14 @@ export default async function KanjoPage() {
             name="windows-overview-dark"
             alt="Kanjo for Windows overview: total cost, treemap and project list"
             width={720}
-            height={1538}
+            height={1540}
             sizes={PANEL_SIZES}
           />
           <Shot
-            name="windows-agents-dark"
-            alt="Kanjo for Windows agents view: tokens, cost, value multiplier and quota windows"
+            name="windows-project-dark"
+            alt="Kanjo for Windows project detail: tokens by type, agent and model"
             width={720}
-            height={1472}
+            height={1540}
             sizes={PANEL_SIZES}
           />
           <div className="kj-screens-copy">
@@ -409,7 +410,7 @@ export default async function KanjoPage() {
               name="disk-light"
               alt="Kanjo for Mac disk page: how much space each agent's logs and caches take"
               width={720}
-              height={1608}
+              height={1860}
               sizes={WIDE_SIZES}
               className="kj-shot-crop"
             />
@@ -534,8 +535,8 @@ export default async function KanjoPage() {
               </p>
               <p className="kj-body">
                 <T
-                  en="Free to download. Kanjo Pro is a one-time US$0.99 purchase (price may vary by region) that unlocks Home and Lock Screen widgets, widget order, the share image, and time ranges other than today and all time."
-                  zh="免费下载。Kanjo Pro 为一次性买断，售价 US$0.99（各地区价格可能不同），解锁主屏和锁屏小组件、小组件排序、分享图片，以及今天和全部时间以外的时间范围。"
+                  en="Free to download. Kanjo Pro is a one-time US$7.99 purchase (price may vary by region) that unlocks Home and Lock Screen widgets, widget order, the share image, and time ranges other than today and all time."
+                  zh="免费下载。Kanjo Pro 为一次性买断，售价 US$7.99（各地区价格可能不同），解锁主屏和锁屏小组件、小组件排序、分享图片，以及今天和全部时间以外的时间范围。"
                 />
               </p>
               {APP_STORE_LIVE ? (

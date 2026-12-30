@@ -1027,7 +1027,7 @@
   }
 
   .kj-root .kj-shot-crop img {
-    aspect-ratio: 720 / 560;
+    aspect-ratio: 720 / 612;
     object-fit: cover;
     object-position: top;
   }
