@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "@/components/kanjo/kanjo.css";
 import Footer from "@/components/kanjo/Footer";
+import { LanguageScript, T } from "@/components/kanjo/Language";
 import Navbar, { type NavLink } from "@/components/kanjo/Navbar";
+import { kanjoFont } from "@/components/kanjo/font";
 import { getReleases } from "@/components/kanjo/releases";
 import { CHANGELOG_PATH, KANJO_PATH, OG_IMAGE, RELEASES_URL } from "@/components/kanjo/site";
 
@@ -30,62 +32,58 @@ export const metadata: Metadata = {
 };
 
 const NAV_LINKS: NavLink[] = [
-  { href: `${KANJO_PATH}#features`, label: "Features · 功能" },
-  { href: `${KANJO_PATH}#how`, label: "How · 原理" },
-  { href: `${KANJO_PATH}#privacy`, label: "Privacy · 隐私" },
-  { href: `${KANJO_PATH}#screens`, label: "Screens · 截图" },
-  { href: `${KANJO_PATH}#get`, label: "Get · 获取" },
+  { href: `${KANJO_PATH}#features`, en: "Plans", zh: "额度" },
+  { href: `${KANJO_PATH}#how`, en: "How it works", zh: "原理" },
+  { href: `${KANJO_PATH}#screens`, en: "Screens", zh: "截图" },
+  { href: `${KANJO_PATH}#privacy`, en: "Privacy", zh: "隐私" },
+  { href: `${KANJO_PATH}#get`, en: "Get Kanjo", zh: "获取" },
 ];
 
 export default async function KanjoChangelogPage() {
   const releases = await getReleases();
 
   return (
-    <div className="kj-root">
+    <div className={`kj-root ${kanjoFont.variable}`}>
+      <LanguageScript />
       <a href="#main-content" className="kj-skip-link">
-        Skip to content · 跳到正文
+        <T en="Skip to content" zh="跳到正文" />
       </a>
 
       <Navbar
         links={NAV_LINKS}
-        cta={{ href: KANJO_PATH, label: "Kanjo" }}
+        cta={{ href: `${KANJO_PATH}#get`, en: "Get Kanjo", zh: "获取 Kanjo" }}
         themeLabel="Toggle theme · 切换主题"
         menuLabel="Menu · 菜单"
       />
 
       <main id="main-content">
-        <section className="kj-wrap kj-section kj-hero">
-          <p className="kj-kicker">Kanjo</p>
+        <section className="kj-wrap kj-page-head">
           <h1 className="kj-h1">
-            Changelog
-            <br />
-            <span className="kj-h1-accent" lang="zh-CN">更新日志</span>
+            <T en="Changelog" zh="更新日志" />
           </h1>
           <p className="kj-lead">
-            Recent Kanjo releases, newest first, straight from GitHub Releases. Some notes are in English only.
+            <T
+              en="Recent Kanjo releases, newest first, straight from GitHub Releases. Some notes are in English only."
+              zh="近期的 Kanjo 版本，最新的在最上面，直接来自 GitHub Releases。部分说明只有英文。"
+            />
           </p>
-          <p className="kj-lead-zh" lang="zh-CN">近期的 Kanjo 版本，最新的在最上面，直接来自 GitHub Releases。部分说明只有英文。</p>
         </section>
 
-        <section className="kj-wrap kj-section" aria-labelledby="releases-heading">
-          <p className="kj-kicker">Releases</p>
-          <h2 className="kj-h2" id="releases-heading">
-            Releases · 版本记录
-          </h2>
-
+        <section className="kj-wrap kj-releases" aria-label="Releases">
           {releases.length > 0 ? (
             <div className="kj-rows">
               {releases.map((release) => (
                 <article className="kj-row" key={release.version}>
                   <div>
-                    <h3 className="kj-row-head">{release.version}</h3>
+                    <h2 className="kj-row-head">{release.version}</h2>
                     <time className="kj-body" dateTime={release.date}>
                       {release.date}
                     </time>
                   </div>
                   <div className="kj-row-body">
+                    {/* Notes written in one language only are shown to everyone. */}
                     {release.en.length > 0 ? (
-                      <ul className="list-disc space-y-2 pl-5">
+                      <ul className={release.zh.length > 0 ? "kj-notes kj-en" : "kj-notes"}>
                         {release.en.map((note) => (
                           <li className="kj-body" key={note}>
                             {note}
@@ -94,7 +92,7 @@ export default async function KanjoChangelogPage() {
                       </ul>
                     ) : null}
                     {release.zh.length > 0 ? (
-                      <ul className="mt-4 list-disc space-y-2 pl-5" lang="zh-CN">
+                      <ul className={release.en.length > 0 ? "kj-notes kj-zh" : "kj-notes"} lang="zh-CN">
                         {release.zh.map((note) => (
                           <li className="kj-body" key={note}>
                             {note}
@@ -104,7 +102,7 @@ export default async function KanjoChangelogPage() {
                     ) : null}
                     <p className="kj-body mt-4">
                       <a href={release.url} target="_blank" rel="noopener noreferrer" className="kj-link">
-                        Release notes · 发布说明
+                        <T en="Release notes" zh="发布说明" />
                       </a>
                     </p>
                   </div>
@@ -112,14 +110,11 @@ export default async function KanjoChangelogPage() {
               ))}
             </div>
           ) : (
-            <p className="kj-body mt-10 max-w-[62ch]">
-              The releases could not be loaded right now. Read them on{" "}
+            <p className="kj-body max-w-[62ch]">
+              <T en="The releases could not be loaded right now. Read them on" zh="版本记录暂时加载不出来，请到这里查看：" />{" "}
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="kj-link">
                 GitHub Releases
               </a>
-              .
-              <br />
-              <span lang="zh-CN">版本记录暂时加载不出来，请到 GitHub Releases 查看。</span>
             </p>
           )}
         </section>

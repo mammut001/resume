@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { T } from "./Language";
 import {
   APPS_URL,
   CHANGELOG_PATH,
+  GITHUB_URL,
   ICON_SRC,
   ISSUES_URL,
   KANJO_PATH,
@@ -17,71 +19,82 @@ export default function Footer() {
   return (
     <footer className="kj-footer">
       <div className="kj-wrap kj-footer-grid">
-        <div>
-          <div className="flex items-center gap-2.5 font-semibold">
-            <Image src={ICON_SRC} alt="" width={28} height={28} className="size-7 rounded-[7px]" />
+        <div className="kj-footer-about">
+          <p className="kj-brand">
+            <Image src={ICON_SRC} alt="" width={32} height={32} className="size-8 rounded-[9px]" />
             Kanjo 勘定
-          </div>
-          <p className="kj-body mt-3 max-w-[42ch]">
-            AI coding cost per repo. Free and open source (MIT), synced through your own iCloud.
           </p>
-          <p className="kj-body max-w-[42ch]">
-            每个 git 仓库的 AI 成本账本。免费开源（MIT），通过你自己的 iCloud 同步。
+          <p className="kj-body">
+            <T
+              en="AI coding cost per repo. Free and open source (MIT). A personal project by Payton Pei."
+              zh="每个 git 仓库的 AI 成本账本。免费开源（MIT）。Payton Pei 的个人项目。"
+            />
           </p>
         </div>
 
-        <div>
-          <p className="kj-kicker">Product · 产品</p>
-          <ul>
-            <li>
-              <Link href={section("features")}>Features · 功能</Link>
-            </li>
-            <li>
-              <Link href={section("how")}>How it works · 工作方式</Link>
-            </li>
-            <li>
-              <Link href={section("screens")}>Screenshots · 截图</Link>
-            </li>
-            <li>
-              <Link href={CHANGELOG_PATH}>Changelog · 更新日志</Link>
-            </li>
-          </ul>
-        </div>
+        <ul>
+          <li>
+            <Link href={section("features")}>
+              <T en="Plans and quotas" zh="订阅与额度" />
+            </Link>
+          </li>
+          <li>
+            <Link href={section("how")}>
+              <T en="How it works" zh="工作方式" />
+            </Link>
+          </li>
+          <li>
+            <Link href={section("screens")}>
+              <T en="Screenshots" zh="截图" />
+            </Link>
+          </li>
+          <li>
+            <Link href={section("get")}>
+              <T en="Get Kanjo" zh="获取 Kanjo" />
+            </Link>
+          </li>
+        </ul>
 
-        <div>
-          <p className="kj-kicker">Support · 支持</p>
-          <ul>
-            <li>
-              <a href={ISSUES_URL} rel="noopener noreferrer" target="_blank">
-                GitHub issues
-              </a>
-            </li>
-            <li>
-              <a href={RELEASES_URL} rel="noopener noreferrer" target="_blank">
-                Releases · 下载
-              </a>
-            </li>
-            <li>
-              <Link href={PRIVACY_PATH}>Privacy · 隐私政策</Link>
-            </li>
-          </ul>
-        </div>
+        <ul>
+          <li>
+            <Link href={CHANGELOG_PATH}>
+              <T en="Changelog" zh="更新日志" />
+            </Link>
+          </li>
+          <li>
+            <a href={RELEASES_URL} rel="noopener noreferrer" target="_blank">
+              <T en="Releases" zh="全部安装包" />
+            </a>
+          </li>
+          <li>
+            <a href={GITHUB_URL} rel="noopener noreferrer" target="_blank">
+              <T en="Source code" zh="源代码" />
+            </a>
+          </li>
+          <li>
+            <a href={ISSUES_URL} rel="noopener noreferrer" target="_blank">
+              <T en="Support" zh="反馈与支持" />
+            </a>
+          </li>
+        </ul>
 
-        <div>
-          <p className="kj-kicker">More · 更多</p>
-          <ul>
-            <li>
-              <Link href={APPS_URL}>All apps · 全部应用</Link>
-            </li>
-            <li>
-              <Link href={RESUME_URL}>Résumé</Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="kj-wrap kj-footer-note">
-        Kanjo is a personal project by Payton Pei. 所有金额为 API 等价估算，不是实际订阅支出。
+        <ul>
+          <li>
+            <Link href={PRIVACY_PATH}>
+              <T en="Privacy policy" zh="隐私政策" />
+            </Link>
+          </li>
+          <li>
+            <Link href={APPS_URL}>
+              <T en="All apps" zh="全部应用" />
+            </Link>
+          </li>
+          <li>
+            <Link href={RESUME_URL}>
+              <T en="Résumé" zh="简历" />
+            </Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );
