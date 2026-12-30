@@ -1,8 +1,9 @@
 import type { Dictionary } from './dictionaries/en';
 import { WatchScreenshot } from './DeviceFrame';
 import Tide from './Tide';
+import type { Locale } from './site';
 
-export default function WatchSection({ dict }: { dict: Dictionary['watch'] }) {
+export default function WatchSection({ dict, lang }: { dict: Dictionary['watch']; lang: Locale }) {
   return (
     <section id="watch" className="lm-section scroll-mt-16 px-5 sm:px-8">
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -19,12 +20,12 @@ export default function WatchSection({ dict }: { dict: Dictionary['watch'] }) {
           </dl>
         </div>
         <div className="lm-wash flex min-h-[400px] items-center justify-center gap-5 bg-(--lm-focus-wash) px-6 py-12 sm:gap-8">
-          <Tide level={0.4} color="var(--lm-focus-water)" />
+          <Tide level={0.4} color="var(--lm-focus)" />
           <div className="relative w-[42%] max-w-[210px]">
-            <WatchScreenshot shot="now" alt={dict.watchAlt} />
+            <WatchScreenshot shot="work" lang={lang} alt={dict.watchAlt} />
           </div>
           <div className="relative mt-20 w-[42%] max-w-[210px]">
-            <WatchScreenshot shot="summary" alt="" />
+            <WatchScreenshot shot="focus" lang={lang} alt="" />
           </div>
         </div>
       </div>

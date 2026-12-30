@@ -138,9 +138,9 @@ const SHOWCASE: ShowcaseApp[] = [
     privacy: "/lifemint/privacy",
     support: "/lifemint/support",
     screenshots: [
-      { src: "/lifemint/screenshots/iphone/home.webp", alt: "LifeMint home", width: 720, height: 1560 },
-      { src: "/lifemint/screenshots/iphone/records-analytics.webp", alt: "LifeMint earnings analytics", width: 720, height: 1560 },
-      { src: "/lifemint/screenshots/iphone/pay-schedule.webp", alt: "LifeMint pay schedule", width: 720, height: 1560 },
+      { src: "/lifemint/screenshots/en/pay.webp", alt: "LifeMint pay, with wages and tips", width: 780, height: 1696 },
+      { src: "/lifemint/screenshots/en/home.webp", alt: "LifeMint home", width: 780, height: 1696 },
+      { src: "/lifemint/screenshots/en/week.webp", alt: "LifeMint weekly records", width: 780, height: 1696 },
     ],
     highlights: [
       {
@@ -152,8 +152,8 @@ const SHOWCASE: ShowcaseApp[] = [
         zh: "实时活动和桌面组件，StoreKit 2 内购。",
       },
       {
-        en: "Earnings, goals and pay schedules in three languages: English, French and Chinese.",
-        zh: "收入、目标和发薪周期，支持中英法三种语言。",
+        en: "Tips, shifts, paychecks and goals in seven languages, from English and Chinese to Hindi.",
+        zh: "小费、班次、工资单和目标，支持中文、英语、印地语等七种语言。",
       },
     ],
     stack: ["Swift", "SwiftUI", "StoreKit 2", "WidgetKit", "Live Activities", "WatchConnectivity", "watchOS"],

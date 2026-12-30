@@ -67,8 +67,8 @@ export const es: Dictionary = {
   },
   day: {
     title: "Y el resto de tu día",
-    description: "El trabajo es solo una parte. Elige lo que te importa y Hoy lo pone primero.",
-    homeAlt: "La página Hoy de LifeMint",
+    description: "El trabajo es solo una parte. Elige lo que te importa e Inicio lo pone primero.",
+    homeAlt: "La página Inicio de LifeMint",
     items: [
       { id: "focus", title: "Enfoque", desc: "Inicia un temporizador para estudiar o lo que quieras. ¿Lo olvidaste? Agrega la sesión después." },
       { id: "earn", title: "Ingresos", desc: "Marca tu entrada y mira cómo suma el turno. Ponte una meta y ve cuánto llevas." },
@@ -80,7 +80,7 @@ export const es: Dictionary = {
     title: "Novedades de la versión 1.8.0",
     items: [
       { title: "Comparte sin mostrar montos", desc: "Las imágenes no muestran montos por defecto. También puedes ocultarlos con puntos o mostrarlos." },
-      { title: "Guías en la página real", desc: "Cada función se aprende donde se usa, y Hoy sugiere las que aún no has probado." },
+      { title: "Guías en la página real", desc: "Cada función se aprende donde se usa, e Inicio sugiere las que aún no has probado." },
       { title: "Agrega una sesión o un turno pasado", desc: "Elige la duración y la hora de inicio ya no cambia. También puedes poner notas." },
       { title: "Objetivos que se repiten", desc: "Cada día, cada semana o cada mes." },
       { title: "Hoja de horas, horas extra e ingresos del año", desc: "Tres páginas nuevas para llevar tus cuentas." },

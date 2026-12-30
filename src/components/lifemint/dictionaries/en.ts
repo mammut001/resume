@@ -139,8 +139,8 @@ export const en: Dictionary = {
   },
   day: {
     title: "And the rest of your day",
-    description: "Work is one part of it. Pick what matters to you and Today puts it first.",
-    homeAlt: "The Today page in LifeMint",
+    description: "Work is one part of it. Pick what matters to you and Home puts it first.",
+    homeAlt: "The Home page in LifeMint",
     items: [
       { id: "focus", title: "Focus", desc: "Start a timer for studying or anything else. Forgot to start it? Add the session afterwards." },
       { id: "earn", title: "Earn", desc: "Clock in and watch the shift add up. Set an income goal and see how far along you are." },
@@ -152,7 +152,7 @@ export const en: Dictionary = {
     title: "New in 1.8.0",
     items: [
       { title: "Sharing that keeps amounts private", desc: "Shared pictures leave amounts out by default. You can also mask them or show them." },
-      { title: "Guides on the real page", desc: "Each feature is taught where you use it, and Today suggests ones you haven’t tried." },
+      { title: "Guides on the real page", desc: "Each feature is taught where you use it, and Home suggests ones you haven’t tried." },
       { title: "Add a past session or shift", desc: "Pick a length and the start time stays where you set it. Notes work too." },
       { title: "Goals that repeat", desc: "Every day, every week or every month." },
       { title: "Timesheet, overtime and yearly pay", desc: "Three new pages for the money side." },

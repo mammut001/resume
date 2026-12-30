@@ -67,10 +67,10 @@ export const fr: Dictionary = {
   },
   day: {
     title: "Et le reste de votre journée",
-    description: "Le travail n’en est qu’une partie. Choisissez ce qui compte et Aujourd’hui le met en premier.",
-    homeAlt: "La page Aujourd’hui de LifeMint",
+    description: "Le travail n’en est qu’une partie. Choisissez ce qui compte et l’Accueil le met en premier.",
+    homeAlt: "La page Accueil de LifeMint",
     items: [
-      { id: "focus", title: "Concentration", desc: "Lancez un minuteur pour étudier ou autre chose. Oublié ? Ajoutez la session après coup." },
+      { id: "focus", title: "Focus", desc: "Lancez un minuteur pour étudier ou autre chose. Oublié ? Ajoutez la session après coup." },
       { id: "earn", title: "Revenus", desc: "Pointez et voyez le quart s’additionner. Fixez un objectif et suivez votre avancée." },
       { id: "spend", title: "Dépenses", desc: "Notez vos achats, fixez un budget et voyez chaque dépense en heures de travail." },
       { id: "move", title: "Mouvement", desc: "Les séances viennent d’Apple Santé, ou notez les vôtres avec un objectif par semaine." },
@@ -80,7 +80,7 @@ export const fr: Dictionary = {
     title: "Nouveau dans la version 1.8.0",
     items: [
       { title: "Un partage plus privé", desc: "Les images partagées n’affichent aucun montant par défaut. Vous pouvez aussi les masquer ou les afficher." },
-      { title: "Des guides sur la vraie page", desc: "Chaque fonction s’apprend là où elle sert, et Aujourd’hui propose celles que vous n’avez pas essayées." },
+      { title: "Des guides sur la vraie page", desc: "Chaque fonction s’apprend là où elle sert, et l’Accueil propose celles que vous n’avez pas essayées." },
       { title: "Ajoutez une session ou un quart passé", desc: "Choisissez une durée, l’heure de début ne bouge plus. Les notes sont possibles aussi." },
       { title: "Des objectifs qui se répètent", desc: "Chaque jour, chaque semaine ou chaque mois." },
       { title: "Feuille de temps, heures sup. et paie de l’année", desc: "Trois nouvelles pages pour suivre votre argent." },

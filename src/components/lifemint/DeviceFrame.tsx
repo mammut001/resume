@@ -6,15 +6,15 @@ import type { Locale } from './site';
 export default function PhoneScreenshot({ shot, lang, alt, priority = false }: { shot: PhoneShot; lang: Locale; alt: string; priority?: boolean }) {
   return (
     <div className="lm-frame">
-      <Image src={phoneShot(shot, lang)} alt={alt} width={780} height={1695} unoptimized priority={priority} />
+      <Image src={phoneShot(shot, lang)} alt={alt} width={780} height={1696} unoptimized priority={priority} />
     </div>
   );
 }
 
-export function WatchScreenshot({ shot, alt }: { shot: WatchShot; alt: string }) {
+export function WatchScreenshot({ shot, lang, alt }: { shot: WatchShot; lang: Locale; alt: string }) {
   return (
     <div className="lm-watch">
-      <Image src={watchShot(shot)} alt={alt} width={416} height={496} unoptimized />
+      <Image src={watchShot(shot, lang)} alt={alt} width={416} height={496} unoptimized />
     </div>
   );
 }

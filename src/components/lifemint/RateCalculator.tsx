@@ -59,7 +59,7 @@ export default function RateCalculator({ dict }: { dict: Dictionary['rate'] }) {
           </div>
 
           <div className="lm-wash min-h-[330px] bg-(--lm-earn-wash) p-7 sm:p-9">
-            <Tide level={share} color="var(--lm-earn-water)" />
+            <Tide level={share} color="var(--lm-earn)" />
             <div className="relative flex h-full flex-col justify-between gap-8" aria-live="polite">
               {hours > 0 ? (
                 <>

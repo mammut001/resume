@@ -37,8 +37,6 @@
     --lm-earn-wash: #ceedde;
     --lm-spend-wash: #e6e0fb;
     --lm-move-wash: #fee1e0;
-    --lm-focus-water: rgba(0, 122, 255, 0.11);
-    --lm-earn-water: rgba(31, 128, 92, 0.13);
 
     --lm-frame: #0b1519;
 
@@ -75,8 +73,6 @@
     --lm-earn-wash: #112e25;
     --lm-spend-wash: #252040;
     --lm-move-wash: #3a1c21;
-    --lm-focus-water: rgba(90, 174, 255, 0.14);
-    --lm-earn-water: rgba(77, 199, 140, 0.15);
 
     --lm-frame: #1d3239;
   }
@@ -113,7 +109,7 @@
   /* ── Type ───────────────────────────────────────────────── */
 
   .lm-root .lm-h1 {
-    font-size: clamp(44px, 7vw, 84px);
+    font-size: clamp(44px, 6.2vw, 84px);
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.025em;
@@ -242,6 +238,8 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    /* On the whole layer, so the crest and the block under it can overlap without a darker seam. */
+    opacity: 0.13;
     animation: lm-drift 11s linear infinite;
   }
   .lm-root .lm-wave + .lm-wave {
@@ -254,8 +252,7 @@
     flex: none;
     width: 100%;
     height: 18px;
-    /* Hides the hairline between the crest and the block under it. */
-    margin-bottom: -0.5px;
+    margin-bottom: -1px;
   }
   .lm-root .lm-wave > div {
     flex: 1;
