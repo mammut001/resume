@@ -44,13 +44,13 @@ export default function LanguageSwitcher({ current, label, onLanguageChange, isM
     const buttonTone =
         tone === 'dark'
             ? 'text-white/80 hover:text-white hover:bg-white/10'
-            : 'text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-5)';
+            : 'text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint)';
 
     return (
         <div className="relative inline-block text-left" ref={dropdownRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`flex items-center gap-1 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-colors min-h-[36px] ${buttonTone}`}
+                className={`flex items-center gap-1 px-2.5 py-1.5 text-sm font-semibold rounded-full transition-colors min-h-[44px] ${buttonTone}`}
                 aria-label={label}
                 aria-expanded={isOpen}
             >
@@ -67,13 +67,13 @@ export default function LanguageSwitcher({ current, label, onLanguageChange, isM
             {isOpen && (
                 <>
                     <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-                    <div className={`absolute ${isMobile ? 'left-0' : 'right-0'} top-full mt-2 w-28 py-1 rounded-xl bg-(--lm-white) border border-(--lm-border) z-50 overflow-hidden max-h-64 overflow-y-auto`}>
+                    <div className={`absolute ${isMobile ? 'left-0' : 'right-0'} top-full mt-2 w-28 py-1 rounded-[18px] bg-(--lm-surface) border border-(--lm-border) z-50 overflow-hidden max-h-64 overflow-y-auto`}>
                         {LOCALES.map((code) => (
                             <button
                                 key={code}
                                 lang={code === 'zh' ? 'zh-CN' : code}
                                 onClick={() => switchLanguage(code)}
-                                className={`w-full px-3 py-2 text-sm text-left hover:bg-(--lm-tint-5) transition-colors ${current === code ? 'text-(--lm-brand-text) font-semibold bg-(--lm-brand-soft-50)' : 'text-(--lm-text-secondary)'}`}
+                                className={`w-full px-3 py-2 text-sm text-left hover:bg-(--lm-tint) transition-colors ${current === code ? 'text-(--lm-text-primary) font-bold bg-(--lm-inset)' : 'text-(--lm-text-secondary)'}`}
                             >
                                 {LANGUAGE_LABELS[code]}
                             </button>

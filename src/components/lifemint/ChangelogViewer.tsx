@@ -50,10 +50,10 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
     };
 
     return (
-        <div className="w-full max-w-4xl mx-auto px-6 py-12">
+        <div className="w-full max-w-4xl mx-auto px-5 sm:px-8 py-8">
             <div className="space-y-8">
                 <div>
-                    <h1 className="lm-h1">{dict.title}</h1>
+                    <h1 className="lm-h2">{dict.title}</h1>
                     <p className="lm-lead mt-2">{dict.description}</p>
                 </div>
 
@@ -64,7 +64,7 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
                         </p>
                     ) : (
                         <div>
-                            <p className="lm-kicker border-b border-(--lm-border) pb-4">
+                            <p className="mb-3 font-bold">
                                 {type === 'releases' ? dict.releases : dict.commits}
                             </p>
 
@@ -77,15 +77,15 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
                                 return (
                                     <article
                                         key={isRelease ? release.id : commit.sha}
-                                        className="border-b border-(--lm-border) py-6"
+                                        className="lm-card mb-3"
                                     >
                                         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                                             {isRelease ? (
-                                                <h2 className="lm-row-title text-lg">
+                                                <h2 className="lm-h3">
                                                     {release.name || release.tag_name}
                                                 </h2>
                                             ) : (
-                                                <h2 className="lm-row-title font-mono text-sm break-all">
+                                                <h2 className="font-bold font-mono text-sm break-all">
                                                     {commit.commit.message.split('\n')[0]}
                                                 </h2>
                                             )}
@@ -95,7 +95,7 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
                                         </div>
 
                                         {isRelease ? (
-                                            <p className="mt-3 max-w-[62ch] text-sm leading-relaxed whitespace-pre-wrap text-(--lm-text-secondary)">
+                                            <p className="lm-body mt-3 max-w-[62ch] whitespace-pre-wrap">
                                                 {release.localized_bodies?.[lang] ?? release.body}
                                             </p>
                                         ) : (
@@ -119,7 +119,7 @@ export default function ChangelogViewer({ dict, lang }: ChangelogViewerProps) {
                                             href={item.html_url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="mt-3 inline-block text-sm text-(--lm-brand-text) underline underline-offset-4"
+                                            className="mt-3 inline-block text-sm font-semibold text-(--lm-earn) underline underline-offset-4"
                                         >
                                             {dict.viewOnAppStore}
                                         </a>

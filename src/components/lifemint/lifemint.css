@@ -1,143 +1,99 @@
 @layer theme, base, components, utilities;
 
 /*
- * The LifeMint page's own styles. Everything is scoped to .lm-root (the page wrapper) and every variable and class is
- * prefixed with lm-, so nothing here touches the résumé or the other pages of the site.
+ * The LifeMint page's own styles, in the app's look ("tide" UI): a sea-glass canvas, flat cards told apart by tone alone,
+ * rounded type, deep-sea ink pills, and water whose level means something. The colours are the app's own values, from
+ * LifeMintTheme, SeaWash and Color.mintBackground in the FocusApp repository. No shadows, gradients or glow: the app has none.
  *
- * The light values are the standalone LifeMint site's palette (its tailwind.config.ts and globals.css, which mirror
- * LifeMintPalette in the app). Dark values follow the site's next-themes class on <html>.
+ * Everything is scoped to .lm-root (the page wrapper) and every variable and class is prefixed with lm-, so nothing here
+ * touches the résumé or the other pages. Dark values follow the site's next-themes class on <html>.
  *
- * The layout is document-like on purpose: hairline rows and plain type instead of card grids, pills and glow, so the
- * page reads like a product sheet rather than a landing-page template. The drawn phone screens keep their own cards.
- *
- * Everything lives inside @layer components: unlayered rules would beat Tailwind's utilities and silently win over the
- * py-*, mt-* and px-* overrides the sections use on top of these classes. The order statement above has to come first in
- * the file: a chunk that declares a layer before Tailwind's own import would give that layer the lowest priority, and
- * preflight's `padding: 0` would then beat these rules.
+ * Everything lives inside @layer components: unlayered rules would beat Tailwind's utilities. The order statement above has
+ * to come first in the file: a chunk that declares a layer before Tailwind's own import would give that layer the lowest
+ * priority, and preflight's `padding: 0` would then beat these rules.
  */
 @layer components {
   .lm-root {
     color-scheme: light;
-    /* White text sits on this fill, so it has to clear 4.5:1. */
-    --lm-brand: #268550;
-    --lm-brand-hover: #1f803c;
-    /* Brand green used as text, on the page and on cards. */
-    --lm-brand-text: #1c7a3a;
-    --lm-brand-dark-text: #1f803c;
-    --lm-brand-deep: #0f3324;
-    --lm-brand-soft: #dff3e6;
-    --lm-brand-softer: #edf8f2;
-
-    /* Domain fills (white text sits on them), their text colour on the page, and their tint. */
-    --lm-domain-focus: #2f6fe0;
-    --lm-domain-earn: #1f803c;
-    --lm-domain-move: #f24d4d;
-    --lm-domain-spend: #8c57ad;
-    --lm-domain-focus-text: #2f6fe0;
-    --lm-domain-earn-text: #1f803c;
-    --lm-domain-move-text: #f24d4d;
-    --lm-domain-spend-text: #8c57ad;
-    --lm-domain-focus-soft: rgba(47, 111, 224, 0.12);
-    --lm-domain-earn-soft: rgba(31, 128, 60, 0.12);
-    --lm-domain-move-soft: rgba(255, 77, 77, 0.12);
-    --lm-domain-spend-soft: rgba(140, 87, 173, 0.12);
-
-    --lm-bg: #f3f6ef;
+    --lm-bg: #e9f2f1;
     --lm-surface: #ffffff;
-    /* The source's bg-white sections and cards. */
-    --lm-white: #ffffff;
+    --lm-inset: #f1f7f6;
+    --lm-text-primary: #082128;
+    --lm-text-secondary: #37545c;
+    --lm-text-tertiary: #526f76;
+    --lm-border: rgba(8, 33, 40, 0.1);
+    --lm-tint: rgba(8, 33, 40, 0.06);
 
-    --lm-text-primary: #172019;
-    --lm-text-secondary: #5d675f;
-    --lm-text-tertiary: #5f6860;
+    /* The solid pill, and the text on it. */
+    --lm-ink: #082b34;
+    --lm-on-ink: #ffffff;
+    --lm-deep: #082b34;
 
-    --lm-border: rgba(23, 32, 25, 0.09);
-    --lm-border-strong: rgba(23, 32, 25, 0.15);
+    --lm-focus: #0a6fe0;
+    --lm-earn: #1f805c;
+    --lm-spend: #7a4fd6;
+    --lm-move: #d23a4a;
+    --lm-focus-wash: #d8eafc;
+    --lm-earn-wash: #ceedde;
+    --lm-spend-wash: #e6e0fb;
+    --lm-move-wash: #fee1e0;
+    --lm-focus-water: rgba(0, 122, 255, 0.11);
+    --lm-earn-water: rgba(31, 128, 92, 0.13);
 
-    /* The source's black/5, black/10 … overlays. */
-    --lm-tint-4: rgba(0, 0, 0, 0.04);
-    --lm-tint-5: rgba(0, 0, 0, 0.05);
-    --lm-tint-10: rgba(0, 0, 0, 0.1);
-    --lm-tint-15: rgba(0, 0, 0, 0.15);
-    --lm-tint-25: rgba(0, 0, 0, 0.25);
-    --lm-ring-track: rgba(23, 32, 25, 0.06);
-
-    /* The bezel around the phone and watch screenshots. */
-    --lm-frame: #121212;
-
-    /* Mixes the source made with Tailwind's opacity modifiers. */
-    --lm-brand-soft-50: color-mix(in srgb, var(--lm-brand-soft) 50%, transparent);
+    --lm-frame: #0b1519;
 
     background: var(--lm-bg);
     color: var(--lm-text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+    font-family:
+      ui-rounded, 'SF Pro Rounded', var(--font-lm-rounded), 'PingFang SC', 'Hiragino Maru Gothic ProN', 'Apple SD Gothic Neo',
+      'Noto Sans CJK SC', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* The source hid horizontal overflow on <body>; never let a wide strip scroll the page sideways. */
+    /* Never let a wide strip scroll the page sideways. */
     overflow-x: clip;
   }
 
   .dark .lm-root {
     color-scheme: dark;
-    --lm-brand: #268550;
-    --lm-brand-hover: #1f803c;
-    --lm-brand-text: #4cc584;
-    --lm-brand-dark-text: #6fd49a;
-    --lm-brand-deep: #0b2a1c;
-    --lm-brand-soft: #173a27;
-    --lm-brand-softer: #0f1f16;
+    --lm-bg: #071317;
+    --lm-surface: #0e2126;
+    --lm-inset: #162d33;
+    --lm-text-primary: #eaf5f3;
+    --lm-text-secondary: #b0c8cb;
+    --lm-text-tertiary: #92adb1;
+    --lm-border: rgba(234, 245, 243, 0.12);
+    --lm-tint: rgba(234, 245, 243, 0.08);
+    --lm-ink: #ddf1ee;
+    --lm-on-ink: #071317;
+    --lm-deep: #132e35;
 
-    --lm-domain-focus: #2f6fe0;
-    --lm-domain-earn: #1f803c;
-    --lm-domain-move: #e04545;
-    --lm-domain-spend: #8c57ad;
-    --lm-domain-focus-text: #7aa6f5;
-    --lm-domain-earn-text: #5fcb86;
-    --lm-domain-move-text: #ff7d7d;
-    --lm-domain-spend-text: #c39ae0;
-    --lm-domain-focus-soft: rgba(90, 145, 240, 0.18);
-    --lm-domain-earn-soft: rgba(60, 180, 100, 0.18);
-    --lm-domain-move-soft: rgba(255, 100, 100, 0.18);
-    --lm-domain-spend-soft: rgba(175, 125, 210, 0.2);
+    --lm-focus: #5aaeff;
+    --lm-earn: #4dc78c;
+    --lm-spend: #ad8bff;
+    --lm-move: #ff7882;
+    --lm-focus-wash: #10283f;
+    --lm-earn-wash: #112e25;
+    --lm-spend-wash: #252040;
+    --lm-move-wash: #3a1c21;
+    --lm-focus-water: rgba(90, 174, 255, 0.14);
+    --lm-earn-water: rgba(77, 199, 140, 0.15);
 
-    --lm-bg: #0e1410;
-    --lm-surface: #18221b;
-    --lm-white: #141d17;
+    --lm-frame: #1d3239;
+  }
 
-    --lm-text-primary: #e9f0ea;
-    --lm-text-secondary: #a8b4aa;
-    --lm-text-tertiary: #84918a;
-
-    --lm-border: rgba(233, 240, 234, 0.1);
-    --lm-border-strong: rgba(233, 240, 234, 0.18);
-
-    --lm-tint-4: rgba(255, 255, 255, 0.05);
-    --lm-tint-5: rgba(255, 255, 255, 0.07);
-    --lm-tint-10: rgba(255, 255, 255, 0.12);
-    --lm-tint-15: rgba(255, 255, 255, 0.18);
-    --lm-tint-25: rgba(255, 255, 255, 0.3);
-    --lm-ring-track: rgba(233, 240, 234, 0.1);
-
-    --lm-frame: #000000;
+  /* The site's base styles set a heading font; the page keeps one rounded face throughout. */
+  .lm-root :is(h1, h2, h3, button, input) {
+    font-family: inherit;
   }
 
   .lm-root ::selection {
-    background: var(--lm-brand-soft);
-    color: var(--lm-brand-deep);
-  }
-  .dark .lm-root ::selection {
+    background: var(--lm-earn-wash);
     color: var(--lm-text-primary);
   }
 
-  .lm-root ::-webkit-scrollbar { width: 6px; }
-  .lm-root ::-webkit-scrollbar-track { background: transparent; }
-  .lm-root ::-webkit-scrollbar-thumb { background: var(--lm-border-strong); border-radius: 3px; }
-  .lm-root ::-webkit-scrollbar-thumb:hover { background: var(--lm-text-tertiary); }
-
   .lm-root :focus-visible {
-    outline: 2px solid var(--lm-brand);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: 3px solid var(--lm-earn);
+    outline-offset: 3px;
   }
 
   .lm-root .lm-skip-link {
@@ -145,11 +101,10 @@
     left: 16px;
     top: -60px;
     z-index: 100;
-    padding: 10px 16px;
-    border-radius: 8px;
+    padding: 12px 18px;
+    border-radius: 14px;
     background: var(--lm-surface);
-    color: var(--lm-text-primary);
-    font-weight: 600;
+    font-weight: 700;
   }
   .lm-root .lm-skip-link:focus {
     top: 12px;
@@ -157,232 +112,236 @@
 
   /* ── Type ───────────────────────────────────────────────── */
 
-  .lm-root .lm-kicker {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--lm-text-secondary);
-  }
-
   .lm-root .lm-h1 {
-    font-size: clamp(34px, 5.4vw, 56px);
-    font-weight: 600;
+    font-size: clamp(44px, 7vw, 84px);
+    font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.025em;
-    color: var(--lm-text-primary);
+    text-wrap: balance;
   }
-
   .lm-root .lm-h2 {
-    font-size: clamp(22px, 2.4vw, 28px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    color: var(--lm-text-primary);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
   }
-
+  .lm-root .lm-h3 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
   .lm-root .lm-lead {
-    max-width: 58ch;
-    font-size: 17px;
-    line-height: 1.6;
+    max-width: 54ch;
+    font-size: 18px;
+    line-height: 1.55;
     color: var(--lm-text-secondary);
+    text-wrap: pretty;
+  }
+  .lm-root .lm-body {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--lm-text-secondary);
+    text-wrap: pretty;
+  }
+  /* CJK sets its own line breaks: tighter tracking and balanced lines hurt it. */
+  .lm-root:is(:lang(zh), :lang(ja), :lang(ko)) :is(.lm-h1, .lm-h2) {
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  .lm-root:lang(ko) {
+    word-break: keep-all;
+  }
+  .lm-root:lang(ja) :is(.lm-h1, .lm-h2, .lm-h3) {
+    word-break: auto-phrase;
   }
 
-  /* ── Buttons and links ──────────────────────────────────── */
+  /* ── Pills ──────────────────────────────────────────────── */
 
-  .lm-root .lm-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 20px;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1;
-    color: #fff;
-    background: var(--lm-brand);
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    transition: background 0.15s ease;
-    text-decoration: none;
-  }
-  .lm-root .lm-btn-primary:hover {
-    background: var(--lm-brand-hover);
-  }
-
+  .lm-root .lm-btn-primary,
   .lm-root .lm-btn-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 26px;
+    border-radius: 27px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+  }
+  .lm-root .lm-btn-primary {
+    background: var(--lm-ink);
+    color: var(--lm-on-ink);
+  }
+  .lm-root .lm-btn-secondary {
+    background: color-mix(in srgb, var(--lm-surface) 82%, transparent);
+    color: var(--lm-text-primary);
+  }
+  .lm-root .lm-btn-on-deep {
+    background: #ffffff;
+    color: #082128;
+  }
+  .lm-root .lm-btn-small {
     min-height: 44px;
-    padding: 8px 0;
+    padding: 0 20px;
     font-size: 15px;
-    font-weight: 600;
-    color: var(--lm-brand-text);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: var(--lm-border-strong);
-    text-underline-offset: 4px;
-    transition: text-decoration-color 0.15s ease;
   }
-  .lm-root .lm-btn-secondary:hover {
-    text-decoration-color: var(--lm-brand-text);
+  .lm-root :is(.lm-btn-primary, .lm-btn-secondary):active {
+    transform: scale(0.96);
   }
 
-  /* ── Sections ───────────────────────────────────────────── */
+  /* ── Cards ──────────────────────────────────────────────── */
 
+  .lm-root .lm-card {
+    position: relative;
+    border-radius: 28px;
+    background: var(--lm-surface);
+    padding: 24px;
+  }
+  .lm-root .lm-wash {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+  }
   .lm-root .lm-section {
-    padding-block: 56px;
+    padding-block: 44px;
   }
-
-  .lm-root .lm-section + .lm-section {
-    border-top: 1px solid var(--lm-border);
-  }
-
   @media (min-width: 768px) {
+    .lm-root .lm-card {
+      padding: 28px;
+    }
     .lm-root .lm-section {
-      padding-block: 80px;
+      padding-block: 60px;
     }
   }
 
-  .lm-root .lm-section-hero {
-    padding-top: 104px;
-    padding-bottom: 56px;
+  /* ── Tide ───────────────────────────────────────────────── */
+
+  .lm-root .lm-tide {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
   }
-
-  @media (min-width: 768px) {
-    .lm-root .lm-section-hero {
-      padding-top: 136px;
-      padding-bottom: 80px;
-    }
+  .lm-root .lm-tide-body {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 100%;
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
   }
-
-  /* ── Hairline rows ──────────────────────────────────────── */
-
-  .lm-root .lm-rows {
-    border-bottom: 1px solid var(--lm-border);
-  }
-
-  .lm-root .lm-row {
-    display: grid;
-    /* An implicit auto column is sized to max-content, which a long word or a wide child would push past the page. */
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px 32px;
-    border-top: 1px solid var(--lm-border);
-    padding-block: 20px;
-  }
-
-  @media (min-width: 768px) {
-    .lm-root .lm-row {
-      grid-template-columns: 220px minmax(0, 1fr);
-      padding-block: 24px;
-    }
-  }
-
-  .lm-root .lm-row-head {
-    font-weight: 600;
-    color: var(--lm-text-primary);
-  }
-
-  .lm-root .lm-row-body {
-    max-width: 62ch;
-    color: var(--lm-text-secondary);
-    line-height: 1.6;
-  }
-
-  .lm-root .lm-row-title {
-    font-weight: 600;
-    color: var(--lm-text-primary);
-  }
-
-  .lm-root .lm-row-index {
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    color: var(--lm-brand-text);
-  }
-
-  /* ── Inline facts ───────────────────────────────────────── */
-
-  .lm-root .lm-meta {
+  .lm-root .lm-wave {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200%;
+    height: 100%;
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    font-size: 14px;
-    color: var(--lm-text-secondary);
+    flex-direction: column;
+    animation: lm-drift 11s linear infinite;
+  }
+  .lm-root .lm-wave + .lm-wave {
+    top: -8px;
+    animation-duration: 17s;
+    animation-direction: reverse;
+  }
+  .lm-root .lm-wave > svg {
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 18px;
+    /* Hides the hairline between the crest and the block under it. */
+    margin-bottom: -0.5px;
+  }
+  .lm-root .lm-wave > div {
+    flex: 1;
+  }
+  @keyframes lm-drift {
+    to { transform: translateX(-50%); }
   }
 
-  .lm-root .lm-meta > * + *::before {
-    content: "·";
-    margin-right: 10px;
-    color: var(--lm-border-strong);
-  }
+  /* ── Creatures ──────────────────────────────────────────── */
 
-  /* ── Tabs ───────────────────────────────────────────────── */
-
-  .lm-root .lm-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
-    border-bottom: 1px solid var(--lm-border);
+  .lm-root .lm-bob {
+    animation: lm-bob 5s ease-in-out infinite;
   }
-
-  .lm-root .lm-tab {
-    margin-bottom: -1px;
-    padding: 12px 0;
-    border-bottom: 2px solid transparent;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--lm-text-secondary);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .lm-root .lm-tab:hover {
-    color: var(--lm-text-primary);
-  }
-  .lm-root .lm-tab[aria-selected='true'],
-  .lm-root .lm-tab[aria-pressed='true'] {
-    color: var(--lm-text-primary);
-    border-bottom-color: var(--lm-brand);
+  @keyframes lm-bob {
+    50% { transform: translateY(-7px) rotate(-3deg); }
   }
 
   /* ── Screens ────────────────────────────────────────────── */
 
   .lm-root .lm-frame {
-    border-radius: 36px;
+    overflow: hidden;
+    border-radius: 13.5% / 6.2%;
     background: var(--lm-frame);
-    padding: 8px;
+    padding: 2.6%;
+  }
+  .lm-root .lm-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 11.6% / 5.35%;
+  }
+  .lm-root .lm-watch {
+    border-radius: 27% / 23%;
+    background: var(--lm-frame);
+    padding: 5%;
+  }
+  .lm-root .lm-watch img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 23% / 19%;
   }
 
-  .lm-root .lm-caption {
-    margin-top: 10px;
-    font-size: 14px;
-    color: var(--lm-text-secondary);
-  }
+  /* ── Slider ─────────────────────────────────────────────── */
 
-  /* ── Motion ─────────────────────────────────────────────── */
-
-  /* Panel and screenshot swaps inside the interactive sections, not entrance animations. */
-  @keyframes lm-domain-fade {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+  .lm-root .lm-range {
+    --fill: 50%;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 14px;
   }
-  @keyframes lm-screenshot-enter {
-    from { opacity: 0; transform: translateX(10px) scale(0.99); }
-    to { opacity: 1; transform: translateX(0) scale(1); }
+  .lm-root .lm-range::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(to right, var(--lm-earn) var(--fill), var(--lm-tint) var(--fill));
   }
-
-  .lm-root .lm-domain-panel-enter { animation: lm-domain-fade 280ms ease-out both; }
-  .lm-root .lm-screenshot-enter { animation: lm-screenshot-enter 320ms ease-out both; }
+  .lm-root .lm-range::-moz-range-track {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(to right, var(--lm-earn) var(--fill), var(--lm-tint) var(--fill));
+  }
+  .lm-root .lm-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -9px;
+    border: 3px solid var(--lm-surface);
+    border-radius: 14px;
+    background: var(--lm-ink);
+  }
+  .lm-root .lm-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--lm-surface);
+    border-radius: 14px;
+    background: var(--lm-ink);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .lm-root *,
     .lm-root *::before,
     .lm-root *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+      animation: none !important;
       transition-duration: 0.01ms !important;
     }
   }

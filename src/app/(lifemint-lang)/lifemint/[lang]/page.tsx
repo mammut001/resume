@@ -2,15 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/lifemint/Navbar';
 import Hero from '@/components/lifemint/Hero';
-import ProductCredibility from '@/components/lifemint/ProductCredibility';
-import LifeRingSection from '@/components/lifemint/LifeRingSection';
-import InteractiveTimerDemo from '@/components/lifemint/InteractiveTimerDemo';
-import PaycheckSection from '@/components/lifemint/PaycheckSection';
-import ProductStory from '@/components/lifemint/ProductStory';
-import AppleEcosystemSection from '@/components/lifemint/AppleEcosystemSection';
-import ProductGallery from '@/components/lifemint/ProductGallery';
-import FeatureExplorer from '@/components/lifemint/FeatureExplorer';
-import SupportingFeatures from '@/components/lifemint/SupportingFeatures';
+import RateCalculator from '@/components/lifemint/RateCalculator';
+import PaySection from '@/components/lifemint/PaySection';
+import DaySection from '@/components/lifemint/DaySection';
+import NewsSection from '@/components/lifemint/NewsSection';
+import WatchSection from '@/components/lifemint/WatchSection';
 import ProSection from '@/components/lifemint/ProSection';
 import DownloadCTA from '@/components/lifemint/DownloadCTA';
 import Footer from '@/components/lifemint/Footer';
@@ -83,16 +79,12 @@ export default async function LifeMintPage({ params }: { params: Params }) {
       <HashScroll />
       <Navbar dict={dict.navbar} lang={lang} languageLabel={dict.footer.language} />
       <main id="main-content" className="min-h-screen">
-        <Hero dict={dict.hero} />
-        <ProductCredibility dict={dict.credibility} />
-        <LifeRingSection dict={dict.ring} />
-        <InteractiveTimerDemo dict={dict.timerDemo} />
-        <PaycheckSection dict={dict.paycheck} />
-        <ProductStory dict={dict.story} />
-        <AppleEcosystemSection dict={dict.ecosystem} />
-        <ProductGallery dict={dict.productGallery} />
-        <FeatureExplorer dict={dict.explorer} />
-        <SupportingFeatures dict={dict.supporting} />
+        <Hero dict={dict.hero} lang={lang} />
+        <RateCalculator dict={dict.rate} />
+        <PaySection dict={dict.pay} lang={lang} />
+        <DaySection dict={dict.day} lang={lang} />
+        <NewsSection dict={dict.news} lang={lang} />
+        <WatchSection dict={dict.watch} />
         <ProSection dict={dict.pro} />
         <DownloadCTA dict={dict.download} />
       </main>

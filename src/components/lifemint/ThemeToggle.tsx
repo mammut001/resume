@@ -3,8 +3,8 @@
 import { useEffect } from 'react';
 import { useTheme } from 'next-themes';
 
-// The page's background in each theme; kept in step with the viewport themeColor in app/lifemint/[lang]/layout.tsx.
-const CHROME = { light: '#f3f6ef', dark: '#0e1410' } as const;
+// The page's background in each theme; kept in step with the viewport themeColor in the [lang] layout.
+const CHROME = { light: '#e9f2f1', dark: '#071317' } as const;
 
 /** Switches the cv site's light and dark theme (next-themes), which the LifeMint palette follows. */
 export default function ThemeToggle({ label }: { label: string }) {
@@ -25,7 +25,7 @@ export default function ThemeToggle({ label }: { label: string }) {
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       aria-label={label}
       title={label}
-      className="w-9 h-9 grid place-items-center rounded-lg text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint-5) transition-colors"
+      className="w-11 h-11 grid place-items-center rounded-full text-(--lm-text-secondary) hover:text-(--lm-text-primary) hover:bg-(--lm-tint) transition-colors"
     >
       {/* Both icons are rendered; the theme class on <html> picks one, so the server and client markup match. */}
       <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] dark:hidden" fill="none" stroke="currentColor" strokeWidth={1.9} aria-hidden="true">
