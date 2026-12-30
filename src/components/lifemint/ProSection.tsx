@@ -1,47 +1,49 @@
-'use client';
-
 import type { Dictionary } from './dictionaries/en';
+import SeaCreature from './SeaCreature';
 
-function CheckIcon({ className = 'w-4 h-4' }: { className?: string }) {
+function Items({ items }: { items: string[] }) {
   return (
-    <svg aria-hidden="true" className={`${className} shrink-0 mt-0.5`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
+    <ul className="mt-4 space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 leading-snug">
+          <svg className="mt-[3px] h-4 w-4 shrink-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 6.500l2.700 2.700L10 3.300" />
+          </svg>
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 
+/** The one night-water panel, as on the app's Pro page: dark in both themes. */
 export default function ProSection({ dict }: { dict: Dictionary['pro'] }) {
-  const tiers = [
-    { ...dict.free, price: null },
-    { ...dict.lifetime, price: dict.lifetime.price },
-  ];
-
   return (
-    <section id="pro" className="lm-section px-6 lg:px-8 scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto">
-        <h2 className="lm-h2">{dict.title}</h2>
-        <p className="lm-lead mt-3">{dict.subtitle}</p>
-
-        <div className="lm-rows mt-10">
-          {tiers.map((tier) => (
-            <div className="lm-row" key={tier.title}>
-              <div>
-                <h3 className="lm-row-head">{tier.title}</h3>
-                {tier.price && <p className="lm-row-index mt-1 text-base">{tier.price}</p>}
-              </div>
-              <ul className="space-y-2.5 max-w-[62ch]">
-                {tier.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-(--lm-text-secondary)">
-                    <CheckIcon className="w-4 h-4 text-(--lm-brand-dark-text)" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+    <section id="pro" className="scroll-mt-20 px-3 py-8 sm:px-5">
+      <div className="lm-wash mx-auto max-w-[1360px] bg-(--lm-deep) text-[#eaf5f3]">
+        <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 md:py-20">
+          <div className="flex items-start justify-between gap-6">
+            <div className="min-w-0">
+              <h2 className="lm-h2">{dict.title}</h2>
+              <p className="lm-lead mt-4 !text-[#b0c8cb]">{dict.description}</p>
             </div>
-          ))}
+            <SeaCreature name="manta" className="lm-bob hidden w-36 shrink-0 sm:block md:w-44" />
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <div className="rounded-[24px] bg-white/[0.07] p-7">
+              <h3 className="lm-h3">{dict.freeTitle}</h3>
+              <Items items={dict.free} />
+            </div>
+            <div className="rounded-[24px] bg-[#ddf1ee] p-7 text-[#082128]">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="lm-h3">{dict.proTitle}</h3>
+                <p className="text-lg font-bold tabular-nums">{dict.price}</p>
+              </div>
+              <Items items={dict.proItems} />
+            </div>
+          </div>
+          <p className="mt-5 text-[15px] text-[#92adb1]">{dict.footnote}</p>
         </div>
-
-        <p className="text-xs text-(--lm-text-tertiary) mt-6">{dict.footnote}</p>
       </div>
     </section>
   );

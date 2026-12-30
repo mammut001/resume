@@ -5,29 +5,28 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { GITHUB_URL, ICON_SRC, pageUrl, privacyUrl, supportUrl, type Locale } from './site';
 
 export default function Footer({ dict, lang }: { dict: Dictionary['footer']; lang: Locale }) {
-  const linkClass = 'text-sm text-(--lm-text-secondary) hover:text-(--lm-text-primary)';
+  const linkClass = 'text-[15px] text-(--lm-text-secondary) hover:text-(--lm-text-primary)';
   return (
     <footer className="border-t border-(--lm-border)">
-      <div className="mx-auto max-w-[1280px] px-6 py-12 lg:px-8">
+      <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 xl:px-0">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="mb-3 flex items-center gap-2.5">
               <Image src={ICON_SRC} alt="" width={28} height={28} className="h-7 w-7 rounded-md object-cover" />
-              <span className="text-base font-semibold text-(--lm-text-primary)">LifeMint</span>
+              <span className="text-lg font-bold text-(--lm-text-primary)">LifeMint</span>
             </div>
             <p className="max-w-xs text-sm text-(--lm-text-secondary)">{dict.description}</p>
           </div>
           <div>
-            <h2 className="lm-kicker mb-3">{dict.product}</h2>
+            <h2 className="mb-3 text-[15px] font-bold">{dict.product}</h2>
             <ul className="space-y-2">
-              <li><Link href={`${pageUrl(lang)}#pillars`} className={linkClass}>{dict.features}</Link></li>
-              <li><Link href={`${pageUrl(lang)}#paycheck`} className={linkClass}>{dict.paycheck}</Link></li>
+              <li><Link href={`${pageUrl(lang)}#paycheck`} className={linkClass}>{dict.features}</Link></li>
               <li><Link href={`${pageUrl(lang)}#interactive-demo`} className={linkClass}>{dict.tryDemo}</Link></li>
               <li><Link href={pageUrl(lang, '/changelog')} className={linkClass}>{dict.changelog}</Link></li>
             </ul>
           </div>
           <div>
-            <h2 className="lm-kicker mb-3">{dict.support}</h2>
+            <h2 className="mb-3 text-[15px] font-bold">{dict.support}</h2>
             <ul className="space-y-2">
               <li><a href={supportUrl(lang)} className={linkClass} data-link="support">{dict.supportPage}</a></li>
               <li><a href={privacyUrl(lang)} className={linkClass} data-link="privacy">{dict.privacyPolicy}</a></li>
