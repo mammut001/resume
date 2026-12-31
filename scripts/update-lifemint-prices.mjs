@@ -1,66 +1,131 @@
-// Reads the LifeMint Pro price from the public App Store page of every storefront and writes
-// src/components/lifemint/prices.json. Run it after changing a price in App Store Connect:
-//   node scripts/update-lifemint-prices.mjs
-import { writeFile } from 'node:fs/promises';
+// Reads the LifeMint Pro price for every storefront from the App Store Connect API and writes
+// src/components/lifemint/prices.json. It only sends GET requests.
+//   ASC_KEY_ID=... ASC_ISSUER_ID=... node scripts/update-lifemint-prices.mjs [--dry-run]
+// The private key stays outside the repository, by default in
+// ~/.appstoreconnect/private_keys/AuthKey_<key id>.p8 (set ASC_KEY_PATH for another place).
+import { sign } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 const APP = '6759029810';
+const LIFETIME = 'com.doge.focus.pro.lifetime.v2';
+const API = 'https://api.appstoreconnect.apple.com';
 const OUT = new URL('../src/components/lifemint/prices.json', import.meta.url);
-const STOREFRONTS = `ae af ag ai al am ao ar at au az ba bb be bf bg bh bj bm bn bo br bs bt bw by bz ca cd cg ch ci cl cm cn
-co cr cv cy cz de dk dm do dz ec ee eg es fi fj fm fr ga gb gd ge gh gm gr gt gw gy hk hn hr hu id ie il in iq is it jm jo jp
-ke kg kh kn kr kw ky kz la lb lc lk lr lt lu lv ly ma md me mg mk ml mm mn mo mr ms mt mu mv mw mx my mz na ne ng ni nl no np
-nr nz om pa pe pg ph pk pl pt pw py qa ro rs ru rw sa sb sc se sg si sk sl sn sr st sv sz tc td th tj tm tn to tr tt tw tz ua
-ug us uy uz vc ve vg vn vu xk ye za zm zw`.split(/\s+/);
 
-async function get(url, tries = 4) {
-  for (let i = 1; ; i++) {
-    const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Macintosh) Safari/605' } }).catch(() => null);
-    if (r?.ok) return r.text();
-    if (r?.status === 404 || i === tries) throw new Error(`${url}: ${r?.status ?? 'network error'}`);
-    await new Promise((done) => setTimeout(done, 3000 * i));
-  }
-}
-
-/** "R$ 199,90" → 199.9, "¥4,500" → 4500: a final separator followed by one or two digits is the decimal mark.
- * Indonesia writes thousands as a word: "Rp 299ribu" → 299000. */
-function amount(text) {
-  const digits = text.replace(/[^\d.,]/g, '').replace(/^[.,]+|[.,]+$/g, '');
-  const [, whole, cents = '0'] = digits.match(/^(.*?)(?:[.,](\d{1,2}))?$/);
-  return Number(`${whole.replace(/[.,]/g, '')}.${cents}`) * (/ribu/i.test(text) ? 1000 : 1);
-}
-
-async function read(cc) {
-  const [page, lookup] = await Promise.all([
-    get(`https://apps.apple.com/${cc}/app/id${APP}?l=en`),
-    get(`https://itunes.apple.com/lookup?id=${APP}&country=${cc}`),
-  ]);
-  const currency = JSON.parse(lookup).results[0]?.currency;
-  // The tip-jar coffees are listed next to Pro. Only the Pro purchase has "Pro" in its name, in every language.
-  const pairs = [...page.matchAll(/"leadingText":"([^"]*\bPro\b[^"]*)","trailingText":"([^"]+)"/g)];
-  const found = [...new Map(pairs.map((m) => [m[1], m[2]])).entries()];
-  if (!currency || found.length !== 1) throw new Error(`${cc}: ${currency}, ${found.length} prices`);
-  const lifetime = amount(found[0][1]);
-  if (!(lifetime > 0)) throw new Error(`${cc}: ${found}`);
-  return { row: [currency, lifetime], found };
-}
-
-const prices = {};
-const failed = [];
-const queue = [...STOREFRONTS];
-await Promise.all(
-  Array.from({ length: 5 }, async () => {
-    for (let cc; (cc = queue.shift()); ) {
-      try {
-        const { row, found } = await read(cc);
-        prices[cc.toUpperCase()] = row;
-        if (process.argv.includes('--verbose')) console.log(cc, ...row, found.join(' / '));
-      } catch (error) {
-        failed.push(error.message);
-      }
-    }
-  }),
+// App Store Connect names territories with three letters, the site with two.
+const TERRITORIES = Object.fromEntries(
+  `ARE:AE AFG:AF ATG:AG AIA:AI ALB:AL ARM:AM AGO:AO ARG:AR AUT:AT AUS:AU AZE:AZ BIH:BA BRB:BB BEL:BE BFA:BF
+BGR:BG BHR:BH BEN:BJ BMU:BM BRN:BN BOL:BO BRA:BR BHS:BS BTN:BT BWA:BW BLR:BY BLZ:BZ CAN:CA COD:CD COG:CG
+CHE:CH CIV:CI CHL:CL CMR:CM CHN:CN COL:CO CRI:CR CPV:CV CYP:CY CZE:CZ DEU:DE DNK:DK DMA:DM DOM:DO DZA:DZ
+ECU:EC EST:EE EGY:EG ESP:ES FIN:FI FJI:FJ FSM:FM FRA:FR GAB:GA GBR:GB GRD:GD GEO:GE GHA:GH GMB:GM GRC:GR
+GTM:GT GNB:GW GUY:GY HKG:HK HND:HN HRV:HR HUN:HU IDN:ID IRL:IE ISR:IL IND:IN IRQ:IQ ISL:IS ITA:IT JAM:JM
+JOR:JO JPN:JP KEN:KE KGZ:KG KHM:KH KNA:KN KOR:KR KWT:KW CYM:KY KAZ:KZ LAO:LA LBN:LB LCA:LC LKA:LK LBR:LR
+LTU:LT LUX:LU LVA:LV LBY:LY MAR:MA MDA:MD MNE:ME MDG:MG MKD:MK MLI:ML MMR:MM MNG:MN MAC:MO MRT:MR MSR:MS
+MLT:MT MUS:MU MDV:MV MWI:MW MEX:MX MYS:MY MOZ:MZ NAM:NA NER:NE NGA:NG NIC:NI NLD:NL NOR:NO NPL:NP NRU:NR
+NZL:NZ OMN:OM PAN:PA PER:PE PNG:PG PHL:PH PAK:PK POL:PL PRT:PT PLW:PW PRY:PY QAT:QA ROU:RO SRB:RS RUS:RU
+RWA:RW SAU:SA SLB:SB SYC:SC SWE:SE SGP:SG SVN:SI SVK:SK SLE:SL SEN:SN SUR:SR STP:ST SLV:SV SWZ:SZ TCA:TC
+TCD:TD THA:TH TJK:TJ TKM:TM TUN:TN TON:TO TUR:TR TTO:TT TWN:TW TZA:TZ UKR:UA UGA:UG USA:US URY:UY UZB:UZ
+VCT:VC VEN:VE VGB:VG VNM:VN VUT:VU XKS:XK YEM:YE ZAF:ZA ZMB:ZM ZWE:ZW`
+    .split(/\s+/)
+    .map((pair) => pair.split(':')),
 );
+
+const { ASC_KEY_ID: keyId, ASC_ISSUER_ID: issuer } = process.env;
+if (!keyId || !issuer) throw new Error('Set ASC_KEY_ID and ASC_ISSUER_ID');
+const key = await readFile(
+  process.env.ASC_KEY_PATH ?? join(homedir(), '.appstoreconnect', 'private_keys', `AuthKey_${keyId}.p8`),
+  'utf8',
+);
+
+function token() {
+  const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  const now = Math.floor(Date.now() / 1000);
+  const body = `${part({ alg: 'ES256', kid: keyId, typ: 'JWT' })}.${part({
+    iss: issuer,
+    iat: now,
+    exp: now + 600,
+    aud: 'appstoreconnect-v1',
+  })}`;
+  return `${body}.${sign('sha256', Buffer.from(body), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url')}`;
+}
+const authorization = `Bearer ${token()}`;
+
+async function get(path) {
+  const r = await fetch(`${API}${path}`, { headers: { authorization } });
+  const body = await r.json().catch(() => ({}));
+  if (r.ok) return body;
+  const why = body.errors?.map((e) => `${e.code}: ${e.detail}`).join('; ');
+  throw new Error(`${r.status} for ${path} ${why ?? ''}`);
+}
+
+/** Every page of a list, with the included records of all pages. */
+async function list(path) {
+  const data = [];
+  const included = new Map();
+  for (let next = path; next; ) {
+    const page = await get(next);
+    data.push(...page.data);
+    for (const item of page.included ?? []) included.set(`${item.type}/${item.id}`, item);
+    const link = page.links?.next;
+    if (link && !link.startsWith(`${API}/`)) throw new Error(`Unexpected address in a page link: ${link}`);
+    next = link?.slice(API.length);
+  }
+  return { data, included };
+}
+
+function only(items, productId) {
+  const found = items.filter((item) => item.attributes.productId === productId);
+  if (found.length !== 1) throw new Error(`${found.length} products named ${productId}`);
+  return found[0].id;
+}
+
+const today = new Date().toISOString().slice(0, 10);
+
+/** Territory → [currency, price] that a new customer pays today. Future prices are ignored. */
+function current({ data, included }) {
+  const best = new Map();
+  for (const { attributes, relationships } of data) {
+    const { startDate, endDate } = attributes;
+    if ((startDate && startDate > today) || (endDate && endDate <= today)) continue;
+    const territory = relationships.territory.data.id;
+    const known = best.get(territory);
+    if (known && known.start >= (startDate ?? '')) continue;
+    const { currency } = included.get(`territories/${territory}`).attributes;
+    const point = relationships.inAppPurchasePricePoint.data;
+    const price = Number(included.get(`${point.type}/${point.id}`).attributes.customerPrice);
+    best.set(territory, { start: startDate ?? '', row: [currency, price] });
+  }
+  return best;
+}
+
+const purchases = await list(`/v1/apps/${APP}/inAppPurchasesV2?limit=200`);
+const { data: { id: scheduleId } } = await get(`/v2/inAppPurchases/${only(purchases.data, LIFETIME)}/iapPriceSchedule`);
+const schedule = `/v1/inAppPurchasePriceSchedules/${scheduleId}`;
+const query = 'include=territory,inAppPurchasePricePoint&limit=200';
+// A price set by hand for a country wins over the one Apple derives from the base country.
+const lifetime = new Map([
+  ...current(await list(`${schedule}/automaticPrices?${query}`)),
+  ...current(await list(`${schedule}/manualPrices?${query}`)),
+]);
+
+const before = JSON.parse(await readFile(OUT, 'utf8')).prices;
+const prices = {};
+for (const [territory, { row }] of lifetime) {
+  const code = TERRITORIES[territory];
+  if (!code) console.log(`${territory}: not in the list of countries, left out`);
+  else if (!(row[1] > 0)) console.log(`${code}: ${row.join(' ')}, left out`);
+  else prices[code] = row;
+}
 if (!prices.US) throw new Error('No US price, nothing written');
-const rows = Object.keys(prices).sort().map((cc) => `    "${cc}": ${JSON.stringify(prices[cc])}`);
-const checked = new Date().toISOString().slice(0, 10);
-await writeFile(OUT, `{\n  "checked": "${checked}",\n  "prices": {\n${rows.join(',\n')}\n  }\n}\n`);
-console.log(rows.length, 'storefronts written.', failed.length, 'without prices:', failed.join('\n'));
+
+for (const code of new Set([...Object.keys(before), ...Object.keys(prices)])) {
+  const [was, now] = [before[code], prices[code]].map((row) => row?.join(' ') ?? 'none');
+  if (was !== now) console.log(`${code}: ${was} → ${now}`);
+}
+const rows = Object.keys(prices).sort().map((code) => `    "${code}": ${JSON.stringify(prices[code])}`);
+if (process.argv.includes('--dry-run')) console.log(rows.length, 'storefronts read, nothing written.');
+else {
+  await writeFile(OUT, `{\n  "checked": "${today}",\n  "prices": {\n${rows.join(',\n')}\n  }\n}\n`);
+  console.log(rows.length, 'storefronts written.');
+}
