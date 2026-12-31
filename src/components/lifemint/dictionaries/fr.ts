@@ -101,7 +101,7 @@ export const fr: Dictionary = {
   pro: {
     title: "Gratuit à l’usage. Pro, un seul achat.",
     description: "Sans abonnement, sans compte et sans publicité. LifeMint ne collecte pas vos données.",
-    price: "4,99 $, une fois",
+    price: "{price}, une fois",
     freeTitle: "Gratuit",
     free: [
       "Quarts, pourboires et objectifs de revenus",
@@ -117,7 +117,7 @@ export const fr: Dictionary = {
       "Prévision de paie selon vos quarts planifiés",
       "Import CSV et devise principale au choix",
     ],
-    footnote: "Prix de l’App Store américain. Si vous aviez LifeMint 1.3.0 ou une version antérieure, vous gardez Pro.",
+    footnote: "Prix de l’App Store ({country}). Le prix de l’App Store fait foi. Si vous aviez LifeMint 1.3.0 ou une version antérieure, vous gardez Pro.",
   },
   download: {
     title: "Commencez au prochain quart",

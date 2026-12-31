@@ -101,7 +101,7 @@ export const ja: Dictionary = {
   pro: {
     title: "無料で使えて、Pro は買い切り",
     description: "サブスクリプションも、アカウントも、広告もありません。LifeMint はデータを収集しません。",
-    price: "$4.99 の買い切り",
+    price: "{price} の買い切り",
     freeTitle: "無料",
     free: [
       "シフト、チップ、収入の目標",
@@ -117,7 +117,7 @@ export const ja: Dictionary = {
       "予定したシフトからの給料予測",
       "CSV インポートと基本通貨の選択",
     ],
-    footnote: "価格は米国の App Store のものです。1.3.0 以前から使っている方は、引き続き Pro を使えます。",
+    footnote: "App Store の価格（{country}）です。正確な価格は App Store でご確認ください。1.3.0 以前から使っている方は、引き続き Pro を使えます。",
   },
   download: {
     title: "次のシフトから始めよう",

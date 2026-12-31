@@ -101,7 +101,7 @@ export const zh: Dictionary = {
   pro: {
     title: "免费就能用，Pro 一次买断",
     description: "没有订阅，不用注册，也没有广告。LifeMint 不收集你的数据。",
-    price: "$4.99，一次付清",
+    price: "{price}，一次付清",
     freeTitle: "免费版",
     free: [
       "班次、小费和收入目标",
@@ -117,7 +117,7 @@ export const zh: Dictionary = {
       "按排班预测工资",
       "CSV 导入和自定义主币种",
     ],
-    footnote: "价格以美国 App Store 为准。用过 1.3.0 或更早版本的老用户可以一直使用 Pro。",
+    footnote: "App Store 价格（{country}），以 App Store 实际显示为准。用过 1.3.0 或更早版本的老用户可以一直使用 Pro。",
   },
   download: {
     title: "从下一个班次开始",

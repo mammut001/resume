@@ -85,7 +85,7 @@ export default async function LifeMintPage({ params }: { params: Params }) {
         <DaySection dict={dict.day} lang={lang} />
         <NewsSection dict={dict.news} lang={lang} />
         <WatchSection dict={dict.watch} lang={lang} />
-        <ProSection dict={dict.pro} />
+        <ProSection dict={dict.pro} lang={lang} />
         <DownloadCTA dict={dict.download} />
       </main>
       <Footer dict={dict.footer} lang={lang} />
