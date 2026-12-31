@@ -9,10 +9,10 @@ import {
   Section,
 } from "@/components/app-docs";
 
-const UPDATED_DATE = "2026-12-14";
+const UPDATED_DATE = "2026-12-31";
 
 const DESCRIPTION =
-  "The open-source model and data in PhotoAgent for iPhone, with their credits and license texts.";
+  "The open-source models and data in PhotoAgent for iPhone, with their credits and license texts.";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Open-Source Licenses",
@@ -37,6 +37,8 @@ export const metadata: Metadata = {
 };
 
 const siglipUrl = "https://huggingface.co/google/siglip2-base-patch16-224";
+const sfaceUrl =
+  "https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface";
 const apacheUrl = "https://www.apache.org/licenses/LICENSE-2.0";
 const apacheTextPath = "/photoagent/licenses/apache-2.0.txt";
 const geonamesUrl = "https://www.geonames.org";
@@ -66,7 +68,7 @@ export default function PhotoAgentLicensesPage() {
       dateLabel="Updated"
       zhDateLabel="更新日期"
       title="PhotoAgent Open-Source Licenses"
-      intro="PhotoAgent uses the open-source model and data below. This page gives the credit and the license text that each one asks for."
+      intro="PhotoAgent uses the open-source models and data below. This page gives the credit and the license text that each one asks for."
       zhTitle="PhotoAgent 开源许可（中文）"
       zhIntro="PhotoAgent 使用了下列开源模型和数据。本页按各自许可的要求，列出署名和许可文本。"
       zhChildren={
@@ -89,6 +91,29 @@ export default function PhotoAgentLicensesPage() {
                   ，全文见本页下方。
                 </>,
                 "修改：为在设备上运行，模型被转换为 Core ML 格式，文字编码器的权重被量化为 8 位；应用内的短语向量表也由同一模型计算得到。模型没有重新训练。",
+              ]}
+            />
+          </Section>
+
+          <Section title="SFace（人脸模型）">
+            <List
+              items={[
+                <>
+                  OpenCV Zoo 发布的 SFace 模型{" "}
+                  <ExternalLink href={sfaceUrl}>
+                    face_recognition_sface_2021dec
+                  </ExternalLink>
+                  ，由 Yaoyao Zhong 贡献。1.3.0
+                  之后的版本用它在设备上“按人脸找”照片。
+                </>,
+                <>
+                  许可：
+                  <ExternalLink href={apacheUrl}>
+                    Apache License 2.0
+                  </ExternalLink>
+                  ，全文见本页下方。
+                </>,
+                "修改：为在设备上运行，模型被转换为 Core ML 格式，权重被量化为 8 位。模型没有重新训练。",
               ]}
             />
           </Section>
@@ -145,6 +170,28 @@ export default function PhotoAgentLicensesPage() {
               {". The full text is at the end of this page."}
             </>,
             "Changes: the model is converted to Core ML to run on the device, and the text encoder's weights are quantized to 8 bits. A table of phrase vectors in the app is computed with the same model. The model is not retrained.",
+          ]}
+        />
+      </Section>
+
+      <Section title="SFace (face model)">
+        <List
+          items={[
+            <>
+              {"The SFace model from OpenCV Zoo, "}
+              <ExternalLink href={sfaceUrl}>
+                face_recognition_sface_2021dec
+              </ExternalLink>
+              {
+                ', contributed by Yaoyao Zhong. Versions after 1.3.0 use it for "Find by Face", on the device.'
+              }
+            </>,
+            <>
+              {"License: "}
+              <ExternalLink href={apacheUrl}>Apache License 2.0</ExternalLink>
+              {". The full text is at the end of this page."}
+            </>,
+            "Changes: the model is converted to Core ML to run on the device, and its weights are quantized to 8 bits. The model is not retrained.",
           ]}
         />
       </Section>
