@@ -173,7 +173,7 @@ export const en: Dictionary = {
   pro: {
     title: "Free to use. Pro is one purchase.",
     description: "No subscription, no account and no ads. LifeMint does not collect your data.",
-    price: "$4.99, once",
+    price: "{price}, once",
     freeTitle: "Free",
     free: [
       "Shifts, tips and income goals",
@@ -189,7 +189,7 @@ export const en: Dictionary = {
       "Pay forecast from your planned shifts",
       "CSV import and your own base currency",
     ],
-    footnote: "Price in the US App Store. If you had LifeMint 1.3.0 or earlier, you keep Pro.",
+    footnote: "App Store price ({country}). The App Store has the final price. If you had LifeMint 1.3.0 or earlier, you keep Pro.",
   },
   download: {
     title: "Start with your next shift",

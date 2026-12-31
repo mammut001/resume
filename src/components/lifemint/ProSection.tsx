@@ -1,4 +1,7 @@
 import type { Dictionary } from './dictionaries/en';
+import LocalPrice from './LocalPrice';
+import { priceFor } from './prices';
+import type { Locale } from './site';
 import SeaCreature from './SeaCreature';
 
 function Items({ items }: { items: string[] }) {
@@ -17,7 +20,8 @@ function Items({ items }: { items: string[] }) {
 }
 
 /** The one night-water panel, as on the app's Pro page: dark in both themes. */
-export default function ProSection({ dict }: { dict: Dictionary['pro'] }) {
+export default function ProSection({ dict, lang }: { dict: Dictionary['pro']; lang: Locale }) {
+  const initial = priceFor(lang);
   return (
     <section id="pro" className="scroll-mt-20 px-3 py-8 sm:px-5">
       <div className="lm-wash mx-auto max-w-[1360px] bg-(--lm-deep) text-[#eaf5f3]">
@@ -37,12 +41,16 @@ export default function ProSection({ dict }: { dict: Dictionary['pro'] }) {
             <div className="rounded-[24px] bg-[#ddf1ee] p-7 text-[#082128]">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="lm-h3">{dict.proTitle}</h3>
-                <p className="text-lg font-bold tabular-nums">{dict.price}</p>
+                <p className="text-lg font-bold tabular-nums">
+                  <LocalPrice lang={lang} text={dict.price} initial={initial} />
+                </p>
               </div>
               <Items items={dict.proItems} />
             </div>
           </div>
-          <p className="mt-5 text-[15px] text-[#92adb1]">{dict.footnote}</p>
+          <p className="mt-5 text-[15px] text-[#92adb1]">
+            <LocalPrice lang={lang} text={dict.footnote} initial={initial} />
+          </p>
         </div>
       </div>
     </section>

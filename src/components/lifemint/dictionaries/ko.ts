@@ -101,7 +101,7 @@ export const ko: Dictionary = {
   pro: {
     title: "무료로 쓰고, Pro는 한 번만 구매",
     description: "구독도, 계정도, 광고도 없습니다. LifeMint는 데이터를 수집하지 않습니다.",
-    price: "$4.99, 한 번 결제",
+    price: "{price}, 한 번 결제",
     freeTitle: "무료",
     free: [
       "근무, 팁, 수입 목표",
@@ -117,7 +117,7 @@ export const ko: Dictionary = {
       "계획한 근무에 따른 급여 예측",
       "CSV 가져오기와 기본 통화 선택",
     ],
-    footnote: "미국 App Store 기준 가격입니다. 1.3.0 이하 버전부터 사용한 분은 Pro를 계속 쓸 수 있습니다.",
+    footnote: "App Store 가격({country})입니다. 정확한 가격은 App Store에서 확인하세요. 1.3.0 이하 버전부터 사용한 분은 Pro를 계속 쓸 수 있습니다.",
   },
   download: {
     title: "다음 근무부터 시작하세요",
