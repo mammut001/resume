@@ -66,7 +66,7 @@ export default async function LifeMintPage({ params }: { params: Params }) {
     '@type': 'MobileApplication',
     name: 'LifeMint',
     operatingSystem: 'iOS, iPadOS, watchOS',
-    applicationCategory: 'ProductivityApplication',
+    applicationCategory: 'FinanceApplication',
     url: `${SITE_URL}${pageUrl(lang)}`,
     image: `${SITE_URL}${OG_IMAGE}`,
     downloadUrl: APP_STORE_URL,

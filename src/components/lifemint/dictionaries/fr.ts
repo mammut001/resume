@@ -2,7 +2,7 @@ import type { Dictionary } from './en';
 
 export const fr: Dictionary = {
   metadata: {
-    title: "LifeMint : pourboires, quarts et vrai taux horaire",
+    title: "LifeMint : suivi des pourboires, quarts et taux horaire",
     description: "LifeMint est conçu pour les serveurs, les barmans et tous ceux qui travaillent par quarts avec des pourboires. Notez vos quarts et vos pourboires, ajoutez votre paie et voyez votre vrai taux horaire. iPhone, iPad et Apple Watch.",
     ogTitle: "LifeMint : connaissez votre vraie paie",
     ogDescription: "Notez vos quarts et vos pourboires, ajoutez votre paie et voyez votre vrai taux horaire.",

@@ -2,7 +2,7 @@ import type { Dictionary } from './en';
 
 export const zh: Dictionary = {
   metadata: {
-    title: "LifeMint：小费、排班和真实时薪",
+    title: "LifeMint：记小费、排班、算真实时薪的 App",
     description: "LifeMint 专为服务员、调酒师和靠小费打工的人设计。记下班次和小费，录入工资单，就能看到每小时到底赚了多少。支持 iPhone、iPad 和 Apple Watch。",
     ogTitle: "LifeMint：看清你的真实收入",
     ogDescription: "记下班次和小费，录入工资单，就能看到每小时到底赚了多少。",

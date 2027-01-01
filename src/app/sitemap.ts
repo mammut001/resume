@@ -23,6 +23,10 @@ import {
   LOCALES as LIFEMINT_LOCALES,
   pageUrl as lifemintPageUrl,
 } from "@/components/lifemint/site";
+import {
+  TIP_TRACKER_DATE,
+  TIP_TRACKER_SUBPATH,
+} from "@/components/lifemint/tip-tracker";
 import { PAGE_PATH as PIPISHRIMP_PATH } from "@/components/pipishrimp/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -94,16 +98,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  // The LifeMint page and its changelog in each of its six languages.
+  // The LifeMint page, its free tip log and its changelog in each of its six languages.
   const lifemintEntries: MetadataRoute.Sitemap = (
     [
-      { subpath: "", priority: 0.6 },
-      { subpath: "/changelog", priority: 0.4 },
-    ] as const
-  ).flatMap(({ subpath, priority }) =>
+      { subpath: "", priority: 0.6, date: TIP_TRACKER_DATE },
+      { subpath: TIP_TRACKER_SUBPATH, priority: 0.6, date: TIP_TRACKER_DATE },
+      { subpath: "/changelog", priority: 0.4, date: "2026-12-30" },
+    ]
+  ).flatMap(({ subpath, priority, date }) =>
     LIFEMINT_LOCALES.map((lang) => ({
       url: `${baseUrl}${lifemintPageUrl(lang, subpath)}`,
-      lastModified: new Date(subpath === "/changelog" ? "2026-12-01" : "2026-11-25"),
+      lastModified: new Date(date),
       changeFrequency: "monthly" as const,
       priority,
       alternates: {

@@ -2,7 +2,7 @@ import type { Dictionary } from './en';
 
 export const es: Dictionary = {
   metadata: {
-    title: "LifeMint: propinas, turnos y tu tarifa real por hora",
+    title: "LifeMint: registro de propinas, turnos y pago por hora",
     description: "LifeMint es para meseros, bartenders y cualquiera que trabaje por turnos con propinas. Registra turnos y propinas, agrega tu pago y mira cuánto ganas de verdad por hora. iPhone, iPad y Apple Watch.",
     ogTitle: "LifeMint: conoce tu pago real",
     ogDescription: "Registra turnos y propinas, agrega tu pago y mira cuánto ganas de verdad por hora.",
