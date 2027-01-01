@@ -119,6 +119,14 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
                 {zh ? '看东京实测结果，下载 8 张旅行样本' : 'See the Tokyo results and download the eight sample photos'}
               </a>
             )}
+            {g.slug === 'siri-photo-shortcuts' && (
+              <a
+                className="mb-6 block font-semibold underline"
+                href={guidePath('delete-old-screenshots', lang) + '#sample'}
+              >
+                {zh ? '用样片核对一年前的截图筛选结果' : 'Check the one-year filter with sample screenshots'}
+              </a>
+            )}
             {sample && <ScreenshotExperiment zh={zh} />}
             <aside className="pa-clay p-5">
               <h2 className="font-bold">{g.question}</h2>

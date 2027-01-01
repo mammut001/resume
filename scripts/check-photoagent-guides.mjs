@@ -116,6 +116,15 @@ for (const lang of ["en", "zh"]) {
       ),
     );
     assert(html.includes(lang === "en" ? "Copy guide link" : "复制指南链接"));
+    if (path.endsWith("/siri-photo-shortcuts")) {
+      const content = visibleHtml(html);
+      const phrases = lang === "zh"
+        ? ["问问 PhotoAgent", "用 PhotoAgent 清理旧截图", "用 PhotoAgent 找重复照片", "用 PhotoAgent 找大视频"]
+        : ["ask PhotoAgent", "Clean up old screenshots with PhotoAgent", "Find duplicates with PhotoAgent", "Find large videos with PhotoAgent"];
+      for (const phrase of phrases) assert(content.includes(phrase), phrase);
+      assert(content.includes('href="/photoagent/' + lang + '/guides/delete-old-screenshots#sample"'));
+    }
+    if (path.endsWith("/delete-old-screenshots")) assert(visibleHtml(html).includes('id="sample"'));
     if (path.endsWith("/iphone-photo-organizer")) {
       assert(html.includes('href="/photoagent/' + lang + '/demo"'));
       assert(html.includes("iOS 26"));

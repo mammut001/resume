@@ -31,20 +31,24 @@ export const guides = [
     slug: 'siri-photo-shortcuts',
     title: 'How do I search iPhone photos with Siri and Shortcuts?',
     answer:
-      'Say “Hey Siri, ask PhotoAgent.” When Siri asks what to find, say “screenshots older than a year.” PhotoAgent opens on your iPhone so you can review the results.',
+      'Say “Hey Siri, ask PhotoAgent” and tell Siri what to find, such as “photos in Tokyo in March 2016”. For a recurring task, use one of the built-in shortcuts below. Each opens PhotoAgent so you can review the results.',
     shot: 'home',
     steps: [
       [
-        'Start in PhotoAgent',
-        'Open the app and give it access to the pictures you want to search. Try the request by typing it first. If indexing is still running, some pictures may be missing.',
+        'Try a search in PhotoAgent first',
+        'Allow access to the photos you want to search and wait for indexing. If Siri misses a name or date, open Ask PhotoAgent in Shortcuts and enter the request there.',
       ],
       [
-        'Choose a shortcut',
-        'For an open-ended search, use Ask PhotoAgent in Shortcuts. For a repeat task, try Clean Up Old Screenshots, Find Duplicates or Find Large Videos.',
+        '“Clean up old screenshots with PhotoAgent”',
+        'Clean Up Old Screenshots finds screenshots older than one year. Check the dates and set aside receipts and tickets before selecting anything to delete.',
       ],
       [
-        'Check the matches',
-        'Try “Hey Siri, clean up old screenshots with PhotoAgent.” The shortcut opens the app in the foreground. Review the selection and cancel if you only want to see the results.',
+        '“Find duplicates with PhotoAgent”',
+        'Find Duplicates can include similar shots. Zoom in to check faces and focus before deciding which ones to keep.',
+      ],
+      [
+        '“Find large videos with PhotoAgent”',
+        'Find Large Videos lets you review space taken up by videos. Play a clip before deciding whether to remove it.',
       ],
     ],
     question: 'Can Siri delete the matches while my phone is locked?',
@@ -273,16 +277,23 @@ export const chineseGuides = {
   'siri-photo-shortcuts': {
     title: '如何用 Siri 和快捷指令在 iPhone 上搜索照片？',
     answer:
-      '在“快捷指令”中找到 PhotoAgent 的“问问 PhotoAgent”，把“一年前的截图”作为请求。运行后会打开 App 供你查看。',
+      '唤起 Siri，说“问问 PhotoAgent”，等 Siri 追问时再说“2016 年 3 月在东京拍的照片”。如果经常清理截图、重复照片或大视频，可以直接说下面的口令。每条指令都会打开 PhotoAgent 供你核对结果。',
     steps: [
-      ['先在 App 里试一次', '允许 PhotoAgent 访问要查找的照片。输入“截图”检查结果，等待索引就绪。'],
       [
-        '选择快捷指令',
-        '想每次说出不同条件时，选择“问问 PhotoAgent”。固定任务可以使用“清理旧截图”“查找重复照片”或“查找大视频”。',
+        '先在 PhotoAgent 里试搜',
+        '授权访问想搜索的照片，等索引完成。若 Siri 听错了地名或日期，可以在“快捷指令”中打开“问问 PhotoAgent”，输入搜索条件。',
       ],
       [
-        '让 Siri 运行',
-        '使用快捷指令的名称唤起它。若设备使用英文 Siri，可以试试“Hey Siri, ask PhotoAgent”，然后说出搜索条件。',
+        '“用 PhotoAgent 清理旧截图”',
+        '“清理旧截图”会找出超过一年的截图。先检查日期，保留还要用的收据和票据，再选择想删除的截图。',
+      ],
+      [
+        '“用 PhotoAgent 找重复照片”',
+        '“查找重复照片”也可能找到相似照片。可以放大看看人物表情和对焦是否清晰，再决定保留哪张。',
+      ],
+      [
+        '“用 PhotoAgent 找大视频”',
+        '“查找大视频”可以帮你检查视频占用的空间。先播放确认内容，再决定是否删除。',
       ],
     ],
     question: 'Siri 能在锁屏时直接删掉照片吗？',
@@ -316,6 +327,7 @@ export const chineseGuides = {
 // Keep these dates tied to content changes, independent of the build clock.
 export function guideDates(slug: string, lang: GuideLanguage) {
   if (slug === 'iphone-photo-organizer') return { published: '2026-12-26', modified: '2026-12-26' };
-  const added = lang === 'zh' || ['siri-photo-shortcuts', 'offline-photo-organizer'].includes(slug);
+  if (slug === 'siri-photo-shortcuts') return { published: '2026-12-25', modified: '2027-01-01' };
+  const added = lang === 'zh' || slug === 'offline-photo-organizer';
   return { published: added ? '2026-12-25' : '2026-12-24', modified: '2026-12-25' };
 }
