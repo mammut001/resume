@@ -176,8 +176,12 @@ for (const lang of ["fr", "ja", "ko", "es"]) {
 for (const lang of ["en", "zh", "pt", "es"]) {
   const path = "/photoagent/" + lang + "/demo";
   assert((await read("/photoagent/" + lang)).includes('href="' + path + '"'));
-  assert(sitemap.includes("<loc>" + site + path + "</loc>"));
-  const demo = (await read(path)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const entry = sitemap.split("<url>").find((xml) => xml.includes("<loc>" + site + path + "</loc>"));
+  const modified = entry?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+  assert(Date.parse(modified) >= Date.parse("2027-01-01"), path + " lastmod after Maps clarification");
+  const demo = visibleHtml(await read(path));
+  const support = "/photoagent/support" + (lang === "zh" ? "#zh" : "");
+  assert(demo.includes('href="' + support + '"'), path + " support link");
   for (const [locale, code] of Object.entries({ en: "en", zh: "zh-CN", pt: "pt-BR", es: "es" })) {
     assert(demo.includes('hrefLang="' + code + '" href="' + site + '/photoagent/' + locale + '/demo"'));
   }

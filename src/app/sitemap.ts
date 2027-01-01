@@ -237,7 +237,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...demoLocales.map(lang => ({
       url: baseUrl + "/photoagent/" + lang + "/demo",
-      lastModified: new Date("2026-12-27"),
+      lastModified: new Date("2027-01-01"),
       alternates: { languages: Object.fromEntries(demoLocales.map(l => [HREFLANG[l], baseUrl + pageUrl(l, "/demo")])) },
     })),
     {
