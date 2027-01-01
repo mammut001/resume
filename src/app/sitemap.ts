@@ -242,13 +242,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${baseUrl}/photoagent/privacy`,
-      lastModified: new Date("2026-12-19"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/photoagent/support`,
-      lastModified: new Date("2026-11-25"),
+      lastModified: new Date("2027-01-01"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

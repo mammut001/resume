@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_IMAGE } from "@/components/photoagent/site";
+import { OG_IMAGE, pageUrl, privacyUrl } from "@/components/photoagent/site";
 import {
   AppDocPage,
   List,
@@ -10,10 +10,10 @@ import {
 } from "@/components/app-docs";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const EFFECTIVE_DATE = "2026-11-25";
+const UPDATED = "2027-01-01";
 
 const DESCRIPTION =
-  "Help with PhotoAgent for iPhone: undo a deletion, photo access, downloading the image model, restoring a purchase, and how to contact us. 含中文说明。";
+  "PhotoAgent support for iPhone and iPad. Find photos by month and location, check photo access, recover deleted photos or restore a purchase. 含中文说明。";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Support",
@@ -42,11 +42,21 @@ export default function PhotoAgentSupportPage() {
 
   return (
     <AppDocPage
-      date={EFFECTIVE_DATE}
+      date={UPDATED}
+      dateLabel="Updated"
+      zhDateLabel="更新日期"
       title="PhotoAgent Support"
-      intro="PhotoAgent is an iPhone app that finds photos from a typed or spoken request and helps you delete, save to albums, favorite or hide the ones you confirm, with all photo analysis running on your device."
+      intro={
+        <>
+          <TextLink href={pageUrl("en")}>PhotoAgent</TextLink> for iPhone and iPad finds photos from a typed or spoken request and helps you delete, save to albums, favorite or hide the ones you confirm, with all photo analysis running on your device.
+        </>
+      }
       zhTitle="PhotoAgent 支持（中文）"
-      zhIntro="PhotoAgent 是一款 iPhone 应用，可根据输入或语音请求查找照片，并协助你删除、存入相册、收藏或隐藏经你确认的照片，所有照片分析均在设备本地完成。"
+      zhIntro={
+        <>
+          <TextLink href={pageUrl("zh")}>PhotoAgent</TextLink> 支持 iPhone 和 iPad，可根据输入或语音请求查找照片，并协助你删除、存入相册、收藏或隐藏经你确认的照片，所有照片分析均在设备本地完成。
+        </>
+      }
       zhChildren={
         <>
           <Section title="联系方式">
@@ -72,6 +82,18 @@ export default function PhotoAgentSupportPage() {
                   本地分析仍在进行中。分析会在应用打开期间继续运行，也会在
                   iPhone 充电时于后台继续进行。
                 </Question>,
+                <Question key="pending" q="Why are some photos not matched yet?">
+              On-device analysis is still running. It continues while the app is
+              open, and in the background while your iPhone charges.
+            </Question>,
+            <Question key="search" q="按月份和地点找旅行照，为什么有些照片搜不到？">
+                  例如，先搜“东京的照片”，再搜“2016 年 3 月在东京拍的照片”。
+                  如果少了某张照片，先确认 PhotoAgent 有权读取它，并等本机索引完成。
+                  再到系统“照片”里核对拍摄日期和位置。没有位置信息时，可以只搜月份和年份。
+                  <TextLink href={pageUrl("zh", "/demo")}>
+                    用 8 张样片对照两次搜索结果
+                  </TextLink>
+                </Question>,
                 <Question key="model" q="如何下载图像模型？">
                   在“设置”中保持“画面理解”开启。如果模型还没有下载，下方会出现“下载模型”按钮，点按即可（约
                   172 MB，来自 Apple
@@ -93,7 +115,7 @@ export default function PhotoAgentSupportPage() {
           <Section title="隐私政策">
             <p>
               请查看{" "}
-              <TextLink href="/photoagent/privacy">
+              <TextLink href={privacyUrl("zh")}>
                 PhotoAgent 隐私政策
               </TextLink>{" "}
               了解应用如何在设备本地处理数据。
@@ -127,6 +149,16 @@ export default function PhotoAgentSupportPage() {
             <Question key="pending" q="Why are some photos not matched yet?">
               On-device analysis is still running. It continues while the app is
               open, and in the background while your iPhone charges.
+            </Question>,
+            <Question key="search" q="Why are photos missing when I search by month and place?">
+              Try “photos in Tokyo” and then “photos in Tokyo in March 2016”.
+              If a photo you expect is missing, check that PhotoAgent can access
+              it and let on-device indexing finish. Check the date and location
+              in Apple Photos. If the photo has no location, try just the month
+              and year.{" "}
+              <TextLink href={pageUrl("en", "/demo")}>
+                Compare both searches with eight sample photos
+              </TextLink>
             </Question>,
             <Question key="model" q="How do I download the image model?">
               In Settings, keep Image understanding on. If the model is not

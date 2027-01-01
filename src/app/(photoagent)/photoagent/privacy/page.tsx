@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_IMAGE } from "@/components/photoagent/site";
+import { OG_IMAGE, pageUrl, supportUrl } from "@/components/photoagent/site";
 import {
   AppDocPage,
   ExternalLink,
@@ -44,9 +44,17 @@ export default function PhotoAgentPrivacyPage() {
     <AppDocPage
       date={EFFECTIVE_DATE}
       title="PhotoAgent Privacy Policy"
-      intro="PhotoAgent is an iPhone app that finds photos from a typed or spoken request and helps you delete, save to albums, favorite or hide the ones you confirm. There is no account, no developer server, and no analytics, advertising or tracking SDKs. The developer receives no data from the app."
+      intro={
+        <>
+          <TextLink href={pageUrl("en")}>PhotoAgent</TextLink> is an iPhone app that finds photos from a typed or spoken request and helps you delete, save to albums, favorite or hide the ones you confirm. There is no account, no developer server, and no analytics, advertising or tracking SDKs. The developer receives no data from the app.
+        </>
+      }
       zhTitle="PhotoAgent 隐私政策（中文）"
-      zhIntro="PhotoAgent 是一款 iPhone 应用，可根据输入或语音请求查找照片，并协助你删除、存入相册、收藏或隐藏经你确认的照片。应用没有账号，没有开发者服务器，不含任何统计分析、广告或追踪 SDK。开发者不会从应用中接收任何数据。"
+      zhIntro={
+        <>
+          <TextLink href={pageUrl("zh")}>PhotoAgent</TextLink> 是一款 iPhone 应用，可根据输入或语音请求查找照片，并协助你删除、存入相册、收藏或隐藏经你确认的照片。应用没有账号，没有开发者服务器，不含任何统计分析、广告或追踪 SDK。开发者不会从应用中接收任何数据。
+        </>
+      }
       zhChildren={
         <>
           <Section title="照片与本地分析">
@@ -174,7 +182,7 @@ export default function PhotoAgentPrivacyPage() {
             <p>
               对本政策有疑问，请发邮件至 <MailLink email={email} />
               ，或访问{" "}
-              <TextLink href="/photoagent/support">
+              <TextLink href={supportUrl("zh")}>
                 PhotoAgent 支持页面
               </TextLink>
               。
