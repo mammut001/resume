@@ -24,6 +24,9 @@ export const comparison = {
       ],
     ],
     proof: 'Try the same eight photos',
+    searches: 'Recorded searches in PhotoAgent',
+    filters:
+      'The Tokyo search includes cherry blossoms photographed in April 2014. The March 2016 search includes a view of Mount Fuji taken outside Tokyo. Only three photos match both filters.',
     result:
       'In the recorded English search, Tokyo returned four photos. Adding March 2016 excluded a cherry blossom photo taken in April 2014. The other three remained.',
     sample: 'Download the travel photos (ZIP)',
@@ -50,6 +53,9 @@ export const comparison = {
       ],
     ],
     proof: '用同一组旅行照试试',
+    searches: 'PhotoAgent 搜索实测',
+    filters:
+      '只搜东京，会多出一张 2014 年 4 月拍的樱花照。只搜 2016 年 3 月，会多出一张在东京以外拍的富士山照片。同时限定时间和地点，才是这次旅行的 3 张东京照片。',
     result:
       '实测中先搜“东京的照片”，得到 4 张。加上“2016 年 3 月”后，2014 年 4 月拍的樱花照被排除，剩下 3 张。',
     sample: '下载旅行样本（ZIP）',
@@ -76,6 +82,9 @@ export const comparison = {
       ],
     ],
     proof: 'Teste com 8 fotos de viagem',
+    searches: 'Buscas reais no PhotoAgent em inglês',
+    filters:
+      'A busca por Tóquio inclui uma foto das cerejeiras de abril de 2014. A busca por março de 2016 inclui uma foto do Monte Fuji tirada fora de Tóquio. Só três fotos atendem aos dois critérios.',
     result:
       'Na busca gravada em inglês, apareceram 4 fotos de Tóquio. Ao limitar a busca a março de 2016, sobraram 3. A foto das cerejeiras era de abril de 2014.',
     sample: 'Baixar as fotos da viagem (ZIP)',
@@ -102,6 +111,9 @@ export const comparison = {
       ],
     ],
     proof: 'Haz la prueba con 8 fotos de viaje',
+    searches: 'Búsquedas reales en PhotoAgent en inglés',
+    filters:
+      'La búsqueda por Tokio incluye una foto de los cerezos de abril de 2014. La búsqueda por marzo de 2016 incluye una foto del monte Fuji tomada fuera de Tokio. Solo tres fotos cumplen ambos criterios.',
     result:
       'La búsqueda grabada en inglés encontró 4 fotos de Tokio. Al limitarla a marzo de 2016, quedaron 3. La foto de los cerezos se había tomado en abril de 2014.',
     sample: 'Descargar las fotos del viaje (ZIP)',
@@ -128,6 +140,9 @@ export const comparison = {
       ],
     ],
     proof: '同じ 8 枚の写真で試す',
+    searches: 'PhotoAgent での検索結果（英語）',
+    filters:
+      '東京だけで検索すると、2014年4月の桜の写真も含まれます。2016年3月だけなら、東京以外で撮った富士山の写真も含まれます。両方の条件に合うのは3枚です。',
     result:
       '英語で記録した検索では、「東京」で 4 枚見つかりました。「2016年3月」を加えると、2014年4月に撮った桜の写真が外れ、3 枚になりました。',
     sample: '旅行写真をダウンロード（ZIP）',
@@ -154,6 +169,9 @@ export const comparison = {
       ],
     ],
     proof: '같은 사진 8장으로 해 보기',
+    searches: 'PhotoAgent 검색 결과(영어)',
+    filters:
+      '도쿄만 검색하면 2014년 4월에 찍은 벚꽃 사진도 나옵니다. 2016년 3월만 검색하면 도쿄 밖에서 찍은 후지산 사진도 나옵니다. 두 조건을 모두 만족하는 사진은 3장입니다.',
     result:
       '영어로 기록한 검색에서 ‘도쿄’는 사진 4장을 찾았습니다. ‘2016년 3월’을 더하자 2014년 4월에 찍은 벚꽃 사진이 빠지고 3장이 남았습니다.',
     sample: '여행 사진 다운로드(ZIP)',
@@ -180,6 +198,9 @@ export const comparison = {
       ],
     ],
     proof: 'Essayez avec les mêmes huit photos',
+    searches: 'Recherches effectuées dans PhotoAgent en anglais',
+    filters:
+      'La recherche sur Tokyo inclut une photo de cerisiers prise en avril 2014. Celle de mars 2016 inclut une vue du mont Fuji prise hors de Tokyo. Seules trois photos répondent aux deux critères.',
     result:
       'Dans la recherche enregistrée en anglais, Tokyo donnait quatre photos. En ajoutant mars 2016, la photo des cerisiers prise en avril 2014 a disparu, et trois sont restées.',
     sample: 'Télécharger les photos de voyage (ZIP)',
