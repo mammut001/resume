@@ -8,6 +8,7 @@ import {
   comparisonPath,
 } from '@/components/photoagent/comparison';
 import { HREFLANG, LANGUAGE_NAMES, LOCALES, isLocale, localeAlternates, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
+import { hasDemo } from '@/components/photoagent/examples';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
 import { applePhotos, applePhotosSource } from '@/components/photoagent/apple-photos';
 import { comparisonFaq } from '@/components/photoagent/comparison-questions';
@@ -31,7 +32,7 @@ function language(lang: string) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = language((await params).lang);
-  const { metaTitle: title, intro: description } = comparison[lang];
+  const { title, intro: description } = comparison[lang];
   const url = comparisonPath(lang);
   return {
     title,
@@ -170,7 +171,7 @@ export default async function ComparePage({ params }: Props) {
           <h2 className="text-3xl font-bold">{copy.proof}</h2>
           <p>{copy.result}</p>
           <div className="flex flex-wrap gap-5 underline">
-            <a href={lang === 'pt' || lang === 'es' ? pageUrl(lang, '#search') : pageUrl(lang === 'zh' ? 'zh' : 'en', '/demo')}>{copy.more}</a>
+            <a href={pageUrl(hasDemo(lang) ? lang : 'en', '/demo')}>{copy.more}</a>
             <a href="/photoagent/demo/japan.zip" download>
               {copy.sample}
             </a>

@@ -242,6 +242,12 @@ for (const [lang, tag] of Object.entries({
   assert(
     page.includes("support.apple.com/") && page.includes("www.hashphotos.app/"),
   );
+  const title = page.match(/<title>(.*?)<\/title>/)?.[1];
+  assert(title?.includes("HashPhotos") && title.includes("PhotoAgent"), path);
+  assert.equal(page.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1], title, path);
+  assert(page.includes('property="og:title" content="' + title + '"'), path);
+  const demoLang = ["en", "zh", "pt", "es"].includes(lang) ? lang : "en";
+  assert(visibleHtml(page).includes('href="/photoagent/' + demoLang + '/demo"'), path);
   assert(page.includes(store) && page.includes('data-placement="compare"'));
   for (const id of ["1510944943", "1277110040", "1583884012"])
     assert(page.includes("https://apps.apple.com/us/app/") && page.includes("/id" + id + '"'));
