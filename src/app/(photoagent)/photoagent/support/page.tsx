@@ -75,18 +75,20 @@ export default function PhotoAgentSupportPage() {
                   可以。被删除的照片会移入系统“照片”应用的“最近删除”相簿，在 30
                   天内可以恢复。
                 </Question>,
-                <Question key="access" q="为什么需要完整照片访问权限？">
-                  完整访问权限用于搜索整个照片图库；受限访问同样可用，应用只会在你所选的照片中搜索。
+                <Question key="access" q="可以只让 PhotoAgent 搜索我选的照片吗？">
+                  可以。授权时只选想搜索的照片即可。要调整范围，在首页的受限访问提示中点“选择照片”。
+                  如果想搜索整个图库，再授予完整访问权限。
+                </Question>,
+                <Question key="free" q="免费版每天只能搜索 5 张照片吗？">
+                  搜索、查看和查重不限次数。加入相册、收藏、取消收藏、隐藏和删除共用每天 5 张的额度，
+                  只计算实际改动的照片。例如，今天第一次操作把 3 张照片加入相册，还可以改动 2 张。
+                  额度按设备当地日期每天重置。
                 </Question>,
                 <Question key="pending" q="为什么有些照片还没有被匹配到？">
                   本地分析仍在进行中。分析会在应用打开期间继续运行，也会在
                   iPhone 充电时于后台继续进行。
                 </Question>,
-                <Question key="pending" q="Why are some photos not matched yet?">
-              On-device analysis is still running. It continues while the app is
-              open, and in the background while your iPhone charges.
-            </Question>,
-            <Question key="search" q="按月份和地点找旅行照，为什么有些照片搜不到？">
+                <Question key="search" q="按月份和地点找旅行照，为什么有些照片搜不到？">
                   例如，先搜“东京的照片”，再搜“2016 年 3 月在东京拍的照片”。
                   如果少了某张照片，先确认 PhotoAgent 有权读取它，并等本机索引完成。
                   再到系统“照片”里核对拍摄日期和位置。没有位置信息时，可以只搜月份和年份。
@@ -99,9 +101,10 @@ export default function PhotoAgentSupportPage() {
                   172 MB，来自 Apple
                   的服务器）。使用蜂窝网络或开启了“低数据模式”时，应用会先询问你。
                 </Question>,
-                <Question key="streets" q="如何关闭街道和地标名称？">
-                  在“设置”中关闭“显示街道和地标名称”。关闭后不再向 Apple
-                  地图发送照片地点的坐标，已保存的地址也会被删除。
+                <Question key="streets" q="PhotoAgent 会把哪些信息发给 Apple 地图？">
+                  “显示街道和地标名称”会从每个约 200 米范围的区域选取一张照片，将其坐标发送给 Apple 地图以查询地址。
+                  “搜索你输入的地点”在内置列表找不到地点时只发送地名。两项默认开启，都可以在“设置”中单独关闭。
+                  关闭前一项还会删除已保存的地址。照片本身不会发送。
                 </Question>,
                 <Question key="restore" q="如何恢复购买或管理订阅？">
                   在“设置”的 PhotoAgent Pro 部分点按“恢复购买”，并使用购买时的
@@ -142,9 +145,17 @@ export default function PhotoAgentSupportPage() {
               Yes. Deleted photos move to Recently Deleted in the Photos app,
               where you can recover them for up to 30 days.
             </Question>,
-            <Question key="access" q="Why does it need full photo access?">
-              Full access lets PhotoAgent search your whole photo library.
-              Limited access also works, using only the photos you select.
+            <Question key="access" q="Can I search only the photos I choose?">
+              Yes. Grant limited access and select the photos you want to search.
+              To change the selection, tap Choose Photos in the limited access
+              banner on the Home screen. Grant full access to search your entire library.
+            </Question>,
+            <Question key="free" q="Does the free version limit searches to five photos a day?">
+              You can search, view photos and check for duplicates as often as you like.
+              Adding to albums, marking or unmarking favorites, hiding and deleting
+              share a daily allowance of five photos. Only actual changes count.
+              If you start the day by adding three new photos to an album, you can
+              still change two more. The allowance resets each day in your local time zone.
             </Question>,
             <Question key="pending" q="Why are some photos not matched yet?">
               On-device analysis is still running. It continues while the app is
@@ -168,11 +179,14 @@ export default function PhotoAgentSupportPage() {
             </Question>,
             <Question
               key="streets"
-              q="How do I turn off street and landmark names?"
+              q="What does PhotoAgent send to Apple Maps?"
             >
-              Turn off Show street and landmark names in Settings. Photo spot
-              coordinates are then no longer sent to Apple Maps, and the saved
-              addresses are deleted.
+              Show street and landmark names sends the coordinates of one photo
+              per area of about 200 meters to look up an address. Search places
+              you type sends only the place name when it is missing from the
+              built-in lists. Neither sends photos. Both are on by default.
+              You can turn them off separately in Settings. Turning off street
+              and landmark names also removes saved addresses.
             </Question>,
             <Question
               key="restore"
