@@ -17,6 +17,20 @@ assert(
     root.includes("screenshots older than a year"),
 );
 const visibleHtml = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+for (const doc of ["privacy", "support"]) {
+  const html = visibleHtml(await read("/photoagent/" + doc));
+  const other = doc === "privacy" ? "support" : "privacy";
+  for (const lang of ["en", "zh"]) {
+    const section = html.split('<article id="' + lang + '"')[1]?.split("</article>")[0];
+    assert(section?.includes('href="/photoagent/' + lang + '"'), doc + " home " + lang);
+    const anchor = lang === "zh" ? "#zh" : "";
+    assert(section.includes('href="/photoagent/' + other + anchor + '"'), doc + " cross-link " + lang);
+    if (doc === "support") {
+      assert(section.includes('href="/photoagent/' + lang + '/demo"'), "demo " + lang);
+    }
+  }
+}
+console.log("OK English and Chinese PhotoAgent privacy and support links");
 const directory = visibleHtml(await read("/apps"));
 for (const lang of ["en", "zh"]) {
   assert(directory.includes('href="/photoagent/' + lang + '/demo"'));
