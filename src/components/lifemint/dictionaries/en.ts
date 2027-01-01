@@ -74,7 +74,7 @@ export type Dictionary = {
 
 export const en: Dictionary = {
   metadata: {
-    title: "LifeMint: tips, shifts and your real hourly rate",
+    title: "LifeMint: Tip Tracker and Shift Log for Servers",
     description: "LifeMint is for servers, bartenders and anyone working shifts for tips. Log shifts and tips, add your paycheck, and see what you really make per hour. iPhone, iPad and Apple Watch.",
     ogTitle: "LifeMint: know your real pay",
     ogDescription: "Log shifts and tips, add your paycheck, and see what you really make per hour.",

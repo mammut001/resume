@@ -2,7 +2,7 @@ import type { Dictionary } from './en';
 
 export const ko: Dictionary = {
   metadata: {
-    title: "LifeMint: 팁, 근무, 실제 시급",
+    title: "LifeMint: 팁과 근무를 기록하고 실제 시급을 보는 앱",
     description: "LifeMint는 서버, 바텐더 등 팁을 받으며 교대로 일하는 분을 위한 앱입니다. 근무와 팁을 기록하고 급여를 입력하면 실제 시급을 볼 수 있습니다. iPhone, iPad, Apple Watch 지원.",
     ogTitle: "LifeMint: 진짜 수입을 확인하세요",
     ogDescription: "근무와 팁을 기록하고 급여를 입력하면 실제 시급을 볼 수 있습니다.",

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Dictionary } from './dictionaries/en';
 import LanguageSwitcher from './LanguageSwitcher';
+import { TIP_TRACKER_SUBPATH, tipTracker } from './tip-tracker';
 import { GITHUB_URL, ICON_SRC, pageUrl, privacyUrl, supportUrl, type Locale } from './site';
 
 export default function Footer({ dict, lang }: { dict: Dictionary['footer']; lang: Locale }) {
@@ -22,6 +23,7 @@ export default function Footer({ dict, lang }: { dict: Dictionary['footer']; lan
             <ul className="space-y-2">
               <li><Link href={`${pageUrl(lang)}#paycheck`} className={linkClass}>{dict.features}</Link></li>
               <li><Link href={`${pageUrl(lang)}#interactive-demo`} className={linkClass}>{dict.tryDemo}</Link></li>
+              <li><Link href={pageUrl(lang, TIP_TRACKER_SUBPATH)} className={linkClass}>{tipTracker[lang].link}</Link></li>
               <li><Link href={pageUrl(lang, '/changelog')} className={linkClass}>{dict.changelog}</Link></li>
             </ul>
           </div>

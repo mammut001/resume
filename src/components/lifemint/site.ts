@@ -12,9 +12,9 @@ export const PAGE_PATH = '/lifemint';
 export const ICON_SRC = '/lifemint/lifemint-icon.webp';
 export const OG_IMAGE = '/lifemint/og-image.jpg';
 
-/** LifeMint on the App Store (Apple ID 6759029810). */
+/** LifeMint on the App Store. The link names no country, so it opens the visitor's own store. */
 export const APP_STORE_ID = '6759029810';
-export const APP_STORE_URL = 'https://apps.apple.com/us/app/focus-mint-focus-timer-study/id6759029810';
+export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
 /** The site's source, now part of the cv repository. */
 export const GITHUB_URL = 'https://github.com/mammut001/resume';

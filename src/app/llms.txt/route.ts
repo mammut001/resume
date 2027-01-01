@@ -1,6 +1,8 @@
 import { comparisonPath } from '@/components/photoagent/comparison';
 import { homeFaq } from '@/components/photoagent/questions';
 import { toolList, toolPath } from '@/components/photoagent/tools';
+import { LOCALES as LIFEMINT_LOCALES, pageUrl as lifemintUrl } from '@/components/lifemint/site';
+import { TIP_TRACKER_SUBPATH, tipTracker } from '@/components/lifemint/tip-tracker';
 import { guidePath, guides } from '@/components/photoagent/guides';
 import { APP_STORE_URL, LANGUAGE_NAMES, LOCALES, SITE_URL, pageUrl } from '@/components/photoagent/site';
 
@@ -49,7 +51,8 @@ export function GET() {
     '',
     link('All apps', '/apps'),
     link('Dogether', '/dogether/en', 'shared plans for families and friends'),
-    link('LifeMint', '/lifemint/en'),
+    link('LifeMint', '/lifemint/en', 'iPhone, iPad and Apple Watch app for servers and bartenders to log tips and shifts and see their real hourly rate'),
+    ...LIFEMINT_LOCALES.map((l) => link(tipTracker[l].title, lifemintUrl(l, TIP_TRACKER_SUBPATH), l === 'en' ? 'log tips and hours in the browser, see tips per hour, download a CSV' : undefined)),
     link('Kanjo', '/kanjo'),
     link('Résumé', '/'),
     link('Posts', '/posts'),

@@ -2,7 +2,7 @@ import type { Dictionary } from './en';
 
 export const ja: Dictionary = {
   metadata: {
-    title: "LifeMint：チップ、シフト、本当の時給",
+    title: "LifeMint：チップとシフトを記録し、本当の時給がわかるアプリ",
     description: "LifeMint は、サーバー、バーテンダー、チップのあるシフト勤務の方のためのアプリです。シフトとチップを記録し、給料を入力すれば、本当の時給がわかります。iPhone、iPad、Apple Watch に対応。",
     ogTitle: "LifeMint：本当の収入が見える",
     ogDescription: "シフトとチップを記録し、給料を入力すれば、本当の時給がわかります。",
