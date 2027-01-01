@@ -12,6 +12,7 @@ import {
   ICON_SRC,
   OG_IMAGE,
   pageUrl,
+  supportUrl,
   LANGUAGE_NAMES,
   HREFLANG,
   isLocale,
@@ -52,8 +53,9 @@ const copy = {
     label: 'Teste de busca de fotos',
     download: 'Baixar amostras',
     instructions: 'Instruções para o simulador',
+    help: 'Acesso às fotos e consultas ao Mapas da Apple (em inglês)',
     privacy:
-      'O PhotoAgent analisa as fotos no iPhone sem enviá-las à nuvem. Ao consultar nomes de locais, o app pode enviar uma localização aproximada ao Mapas da Apple. Você pode desativar essa consulta nos ajustes. Se o original estiver só no iCloud, pode ser necessário baixá-lo.',
+      'O PhotoAgent analisa as fotos no iPhone sem enviá-las à nuvem. Por padrão, para identificar ruas e pontos de referência, o app envia ao Mapas da Apple as coordenadas de uma foto por área de cerca de 200 metros. Você pode desativar essa opção nos ajustes. Se o original estiver só no iCloud, pode ser necessário baixá-lo.',
   },
   es: {
     title: '¿Cómo buscar fotos en el iPhone por fecha y lugar sin subirlas a la nube?',
@@ -79,15 +81,17 @@ const copy = {
     label: 'Prueba de búsqueda de fotos',
     download: 'Descargar muestras',
     instructions: 'Instrucciones para el simulador',
+    help: 'Acceso a las fotos y consultas a Mapas de Apple (en inglés)',
     privacy:
-      'PhotoAgent analiza las fotos en el iPhone sin subirlas a la nube. Al consultar nombres de lugares, puede enviar una ubicación aproximada a Mapas de Apple. Puedes desactivar esa consulta en los ajustes. Si el original solo está en iCloud, quizá tengas que descargarlo.',
+      'PhotoAgent analiza las fotos en el iPhone sin subirlas a la nube. Por defecto, para identificar calles y lugares de interés, la app envía a Mapas de Apple las coordenadas de una foto por cada zona de unos 200 metros. Puedes desactivar esta opción en los ajustes. Si el original solo está en iCloud, quizá tengas que descargarlo.',
   },
   en: {
     label: 'Photo search test',
     download: 'Download samples',
     instructions: 'Simulator instructions',
+    help: 'Photo access and Apple Maps settings',
     privacy:
-      'PhotoAgent analyzes photos on your iPhone without uploading them. Optional place name lookups may send an approximate location to Apple Maps. You can disable these lookups in Settings. Originals stored only in iCloud may need to download first.',
+      'PhotoAgent analyzes photos on your iPhone without uploading them. To identify streets and landmarks, it sends Apple Maps the coordinates of one photo per area of about 200 meters by default. You can turn this off in Settings. Originals stored only in iCloud may need to download first.',
     title: 'Find iPhone photos by place and month',
     description:
       'Four of these real travel photos were taken in Tokyo. Add March 2016 and three remain. Compare the recorded PhotoAgent searches in English and Chinese, then try the same files.',
@@ -114,8 +118,9 @@ const copy = {
     label: '相册搜索实测',
     download: '下载测试图片',
     instructions: '模拟器导入方法',
+    help: '如何调整照片权限和 Apple 地图设置',
     privacy:
-      'PhotoAgent 在 iPhone 上分析照片，不上传照片。查询地名时可能会向 Apple 地图发送大致位置，可在设置中关闭这项查询。仅存于 iCloud 的原图可能需要先下载。',
+      'PhotoAgent 在 iPhone 上分析照片，不上传照片。为了显示街道和地标名称，应用默认从每个约 200 米范围的区域选取一张照片，将其坐标发给 Apple 地图。你可以在设置中关闭这项功能。仅存于 iCloud 的原图可能需要先下载。',
     title: '试试按地点和月份找 iPhone 照片',
     description:
       '用真实旅行照片测试：搜东京找到 4 张，限定到 2016 年 3 月后剩下 3 张。切换中英文请求，对照 PhotoAgent 当时的结果，也可以下载同一套图片自己试。',
@@ -249,7 +254,10 @@ export default async function Demo(props: Props) {
           <section id="samples" className="mt-10 max-w-3xl scroll-mt-5 space-y-4 leading-relaxed">
             <h2 className="pa-h2">{t.try}</h2>
             <p>{t.steps}</p>
-            <p>{t.privacy}</p>
+            <p>
+              {t.privacy}{' '}
+              <a className="underline" href={supportUrl(lang)}>{t.help}</a>
+            </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <a className="pa-clay p-5 font-semibold underline" href="/photoagent/demo/japan.zip" download>
                 {t.travel} ↓ ZIP
