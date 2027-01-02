@@ -7,13 +7,14 @@ export const hasDemo = (lang: Locale): lang is DemoLocale => demoLocales.some((l
 
 // Captured separately on 2026-12-25. Each row links to that request's actual results.
 export const examples = [
-  { group: 'travel', lang: 'en', text: 'Photos in Tokyo', count: 4, image: '/photoagent/demo/travel-0.webp' },
-  { group: 'travel', lang: 'zh', text: '东京的照片', count: 4, image: '/photoagent/demo/travel-1.webp' },
+  { group: 'travel', lang: 'en', text: 'Photos in Tokyo', count: 4, filter: 'place', image: '/photoagent/demo/travel-0.webp' },
+  { group: 'travel', lang: 'zh', text: '东京的照片', count: 4, filter: 'place', image: '/photoagent/demo/travel-1.webp' },
   {
     group: 'travel',
     lang: 'en',
     text: 'Photos in Tokyo in March 2016',
     count: 3,
+    filter: 'both',
     image: '/photoagent/demo/travel-2.webp',
   },
   {
@@ -21,6 +22,7 @@ export const examples = [
     lang: 'zh',
     text: '2016年3月在东京拍的照片',
     count: 3,
+    filter: 'both',
     image: '/photoagent/demo/travel-3.webp',
   },
   {
@@ -28,9 +30,10 @@ export const examples = [
     lang: 'en',
     text: 'Photos in March 2016',
     count: 4,
+    filter: 'month',
     image: '/photoagent/demo/travel-6.webp',
   },
-  { group: 'travel', lang: 'zh', text: '2016年3月的照片', count: 4, image: '/photoagent/demo/travel-7.webp' },
+  { group: 'travel', lang: 'zh', text: '2016年3月的照片', count: 4, filter: 'month', image: '/photoagent/demo/travel-7.webp' },
   { group: 'travel', lang: 'en', text: 'Photos in Nara', count: 1, image: '/photoagent/demo/travel-4.webp' },
   { group: 'travel', lang: 'en', text: 'Photos in Osaka', count: 1, image: '/photoagent/demo/travel-5.webp' },
   {

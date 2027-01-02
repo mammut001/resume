@@ -8,6 +8,7 @@ import {
   comparisonPath,
 } from '@/components/photoagent/comparison';
 import { HREFLANG, LANGUAGE_NAMES, LOCALES, isLocale, localeAlternates, pageUrl, OG_IMAGE } from '@/components/photoagent/site';
+import { examples, hasDemo } from '@/components/photoagent/examples';
 import { getDictionary } from '@/components/photoagent/get-dictionary';
 import { applePhotos, applePhotosSource } from '@/components/photoagent/apple-photos';
 import { comparisonFaq } from '@/components/photoagent/comparison-questions';
@@ -31,7 +32,7 @@ function language(lang: string) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = language((await params).lang);
-  const { metaTitle: title, intro: description } = comparison[lang];
+  const { title, intro: description } = comparison[lang];
   const url = comparisonPath(lang);
   return {
     title,
@@ -44,6 +45,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ComparePage({ params }: Props) {
   const lang = language((await params).lang);
   const copy = comparison[lang];
+  const recorded = lang === 'zh' ? 'zh' : 'en';
+  const order = { place: 0, month: 1, both: 2 };
+  const searches = examples
+    .filter((item) => 'filter' in item)
+    .filter((item) => item.lang === recorded)
+    .sort((a, b) => order[a.filter] - order[b.filter]);
   const pricing = cleaners[lang];
   const dict = await getDictionary(lang);
   const apple = applePhotos[lang];
@@ -168,9 +175,24 @@ export default async function ComparePage({ params }: Props) {
         </section>
         <section className="mt-14 max-w-3xl space-y-5">
           <h2 className="text-3xl font-bold">{copy.proof}</h2>
-          <p>{copy.result}</p>
+          <p>{copy.filters}</p>
+          <table className="w-full text-left">
+            <caption className="pb-2 text-left font-semibold">{copy.searches}</caption>
+            <tbody>
+              {searches.map((item) => (
+                <tr className="border-t border-current/20" key={item.image}>
+                  <th scope="row" className="py-3 font-normal">
+                    <a href={item.image} lang={recorded} className="underline underline-offset-4">
+                      {item.text}
+                    </a>
+                  </th>
+                  <td className="pl-4 text-right font-semibold tabular-nums">{item.count}/8</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <div className="flex flex-wrap gap-5 underline">
-            <a href={lang === 'pt' || lang === 'es' ? pageUrl(lang, '#search') : pageUrl(lang === 'zh' ? 'zh' : 'en', '/demo')}>{copy.more}</a>
+            <a href={pageUrl(hasDemo(lang) ? lang : 'en', '/demo')}>{copy.more}</a>
             <a href="/photoagent/demo/japan.zip" download>
               {copy.sample}
             </a>

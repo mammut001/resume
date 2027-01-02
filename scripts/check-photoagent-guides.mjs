@@ -60,6 +60,13 @@ for (const [language, expected] of [
   assert.equal(target, "/photoagent/" + expected + "?pa_test=1#guides");
 }
 const sitemap = await read("/sitemap.xml");
+for (const doc of ["licenses", "support"]) {
+  const path = "/photoagent/" + doc;
+  const date = visibleHtml(await read(path)).match(/<time dateTime="(\d{4}-\d{2}-\d{2})"/i)?.[1];
+  assert(date, path + " visible date");
+  const entry = sitemap.split("<url>").find((xml) => xml.includes("<loc>" + site + path + "</loc>"));
+  assert(entry?.includes("<lastmod>" + date), path + " sitemap must match visible date");
+}
 const appId = site + "/photoagent#app";
 for (const lang of ["", "en", "zh", "es", "pt", "ja", "ko", "fr"]) {
   const html = lang ? await read("/photoagent/" + lang) : root;
@@ -242,6 +249,21 @@ for (const [lang, tag] of Object.entries({
   assert(
     page.includes("support.apple.com/") && page.includes("www.hashphotos.app/"),
   );
+  const title = page.match(/<title>(.*?)<\/title>/)?.[1];
+  assert(title?.includes("HashPhotos") && title.includes("PhotoAgent"), path);
+  assert.equal(page.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1], title, path);
+  assert(page.includes('property="og:title" content="' + title + '"'), path);
+  const captures = lang === "zh" ? [1, 3, 7] : [0, 2, 6];
+  const rows = visibleHtml(page).match(/<tr[^>]*>.*?<\/tr>/gs) ?? [];
+  for (const [i, image] of captures.entries()) {
+    const path = "/photoagent/demo/travel-" + image + ".webp";
+    const row = rows.find((r) => r.includes('href="' + path + '"'));
+    const count = row?.match(/<td[^>]*>(.*?)<\/td>/s)?.[1].replace(/<!--.*?-->/gs, "").trim();
+    assert.equal(count, i === 1 ? "3/8" : "4/8", lang + " " + path);
+    assert.equal((await fetch(new URL(path, origin), { method: "HEAD" })).status, 200);
+  }
+  const demoLang = ["en", "zh", "pt", "es"].includes(lang) ? lang : "en";
+  assert(visibleHtml(page).includes('href="/photoagent/' + demoLang + '/demo"'), path);
   assert(page.includes(store) && page.includes('data-placement="compare"'));
   for (const id of ["1510944943", "1277110040", "1583884012"])
     assert(page.includes("https://apps.apple.com/us/app/") && page.includes("/id" + id + '"'));
