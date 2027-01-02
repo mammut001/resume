@@ -10,10 +10,10 @@ import {
 } from "@/components/app-docs";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const UPDATED = "2027-01-01";
+const UPDATED = "2027-01-02";
 
 const DESCRIPTION =
-  "PhotoAgent support for iPhone and iPad. Find photos by month and location, check photo access, recover deleted photos or restore a purchase. 含中文说明。";
+  "PhotoAgent support for iPhone and iPad. Find photos by month and location, create albums with limited access, recover deleted photos or restore a purchase. 含中文说明。";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Support",
@@ -79,6 +79,14 @@ export default function PhotoAgentSupportPage() {
                   可以。授权时只选想搜索的照片即可。要调整范围，在首页的受限访问提示中点“选择照片”。
                   如果想搜索整个图库，再授予完整访问权限。
                 </Question>,
+                <Question key="albums" q="只授权几张照片，能把搜索结果存到苹果「照片」的相册里吗？">
+                  可以。选中搜索结果，加入一个新相册，再打开系统「照片」查看。
+                  在受限访问下，PhotoAgent 可以更新自己创建的相册，但可能看不到你在其他应用里创建的同名相册。
+                  第一次试用时，建议起个新名字，例如“东京旅行精选”，以免建出两个同名相册。{" "}
+                  <TextLink href="https://developer.apple.com/cn/videos/play/wwdc2021/10046/">
+                    Apple 对受限访问和相册的说明
+                  </TextLink>
+                </Question>,
                 <Question key="free" q="免费版每天只能搜索 5 张照片吗？">
                   搜索、查看和查重不限次数。加入相册、收藏、取消收藏、隐藏和删除共用每天 5 张的额度，
                   只计算实际改动的照片。例如，今天第一次操作把 3 张照片加入相册，还可以改动 2 张。
@@ -95,6 +103,12 @@ export default function PhotoAgentSupportPage() {
                   <TextLink href={pageUrl("zh", "/demo")}>
                     用 8 张样片对照两次搜索结果
                   </TextLink>
+                </Question>,
+                <Question key="names" q="家里有两只猫，怎么按名字找其中一只的照片？">
+                  在 PhotoAgent 的「图库」里长按一张只拍到这只猫的照片，点「这是…」，
+                  输入名字（比如「豆豆」），点「保存名字」。如果出现相似照片，只确认拍到豆豆的那几张。
+                  以后在 PhotoAgent 里搜「豆豆」，结果只包含你确认过的照片。其他相似照片会单独列出，等你确认。
+                  名字保存在这台设备上。你也可以用同样的方法给自己的车或手办起名。
                 </Question>,
                 <Question key="model" q="如何下载图像模型？">
                   在“设置”中保持“画面理解”开启。如果模型还没有下载，下方会出现“下载模型”按钮，点按即可（约
@@ -150,6 +164,16 @@ export default function PhotoAgentSupportPage() {
               To change the selection, tap Choose Photos in the limited access
               banner on the Home screen. Grant full access to search your entire library.
             </Question>,
+            <Question key="albums" q="Can I create an Apple Photos album with limited photo access?">
+              Yes. Select your search results in PhotoAgent, add them to a new
+              album, then open Apple Photos to see it. With limited access,
+              PhotoAgent can update albums it created. It may not see an album
+              you created in another app, even if the name matches. Try a
+              unique name like “Tokyo trip picks” to avoid a duplicate album.{" "}
+              <TextLink href="https://developer.apple.com/videos/play/wwdc2021/10046/?time=626">
+                How Apple handles albums with limited access
+              </TextLink>
+            </Question>,
             <Question key="free" q="Does the free version limit searches to five photos a day?">
               You can search, view photos and check for duplicates as often as you like.
               Adding to albums, marking or unmarking favorites, hiding and deleting
@@ -170,6 +194,15 @@ export default function PhotoAgentSupportPage() {
               <TextLink href={pageUrl("en", "/demo")}>
                 Compare both searches with eight sample photos
               </TextLink>
+            </Question>,
+            <Question key="names" q="I have two cats. How do I find photos of just one by name?">
+              In PhotoAgent’s Library, touch and hold a photo of just that cat.
+              Choose “This is…”, enter a name like Mochi and tap Save Name.
+              If similar photos appear, confirm only the ones that show Mochi.
+              When you search for Mochi in PhotoAgent, only confirmed photos
+              appear in the results. Other possible matches stay separate for
+              you to review. Names stay on this device. You can also name
+              things like your car or a figurine.
             </Question>,
             <Question key="model" q="How do I download the image model?">
               In Settings, keep Image understanding on. If the model is not
