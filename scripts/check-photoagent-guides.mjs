@@ -70,18 +70,25 @@ for (const doc of ["licenses", "support"]) {
   const entry = sitemap.split("<url>").find((xml) => xml.includes("<loc>" + site + path + "</loc>"));
   assert(entry?.includes("<lastmod>" + date), path + " sitemap must match visible date");
 }
+const storefrontTitles = {
+  "en": "PhotoAgent: AI Photo Assistant",
+  "zh": "PhotoAgent：AI 照片助手",
+  "pt": "PhotoAgent: Assistente de foto",
+  "es": "PhotoAgent: Asistente de fotos",
+  "ja": "PhotoAgent: AI写真アシスタント",
+  "ko": "PhotoAgent: AI 사진 도우미",
+  "fr": "PhotoAgent: Assistant photo IA"
+};
 const appId = site + "/photoagent#app";
 for (const lang of ["", "en", "zh", "es", "pt", "ja", "ko", "fr"]) {
   const html = lang ? await read("/photoagent/" + lang) : root;
   const app = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]);
   assert.equal(app["@id"], appId);
   assert.equal(app["@type"], "MobileApplication");
-  assert.equal(app.alternateName, "PhotoAgent: AI Photo Assistant");
+  assert.equal(app.alternateName, storefrontTitles[lang || "en"]);
   assert.deepEqual(app.author, { "@type": "Person", name: "DONG PEI" });
-  if (!lang || lang === "en") {
-    assert(visibleHtml(html).includes(app.alternateName));
-    assert(visibleHtml(html).includes(app.author.name));
-  }
+  assert(visibleHtml(html).includes(app.alternateName));
+  assert(visibleHtml(html).includes(app.author.name));
   assert.equal(app.downloadUrl, "https://apps.apple.com/app/id6838622854");
   assert.deepEqual(app.operatingSystem, ["iOS 26+", "iPadOS 26+"]);
   assert.equal(app.url, site + "/photoagent/" + (lang || "en"));
@@ -372,6 +379,10 @@ for (const lang of Object.keys(tags)) {
   const [app, homeFaq] = jsonLd(home);
   assert.deepEqual(app.offers.map((o) => o.price), [0, prices.US[1], prices.US[2]]);
   checkFaq(home, homeFaq);
+  assert(homeFaq.mainEntity.some(({ acceptedAnswer: { text } }) =>
+    text.includes("iCloud") && text.includes("PhotoAgent")), "iCloud sync clarification " + lang);
+  assert(homeFaq.mainEntity.some(({ acceptedAnswer: { text } }) =>
+    text.includes(app.alternateName) && text.includes(app.author.name)), "store identity " + lang);
 }
 for (const lang of Object.keys(tags)) {
   const html = await read("/photoagent/" + lang + "/compare");

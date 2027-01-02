@@ -1,6 +1,6 @@
 import { releases } from './changelog';
 import data from './prices.json';
-import { APP_STORE_NAME, APP_STORE_DEVELOPER, APP_STORE_LIVE, APP_STORE_URL, ICON_SRC, SITE_URL, pageUrl, type Locale } from './site';
+import { APP_STORE_NAMES, APP_STORE_DEVELOPER, APP_STORE_LIVE, APP_STORE_URL, ICON_SRC, SITE_URL, pageUrl, type Locale } from './site';
 
 const [currency, yearly, lifetime] = data.prices.US as [string, number, number];
 
@@ -10,7 +10,7 @@ export function photoAgentApplication(lang: Locale) {
     '@type': 'MobileApplication',
     '@id': SITE_URL + '/photoagent#app',
     name: 'PhotoAgent',
-    alternateName: APP_STORE_NAME,
+    alternateName: APP_STORE_NAMES[lang],
     author: { '@type': 'Person', name: APP_STORE_DEVELOPER },
     url: SITE_URL + pageUrl(lang),
     applicationCategory: 'PhotographyApplication',
