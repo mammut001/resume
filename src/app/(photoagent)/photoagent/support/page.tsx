@@ -104,6 +104,12 @@ export default function PhotoAgentSupportPage() {
                     用 8 张样片对照两次搜索结果
                   </TextLink>
                 </Question>,
+                <Question key="names" q="家里有两只猫，怎么按名字找其中一只的照片？">
+                  在 PhotoAgent 的「图库」里长按一张只拍到这只猫的照片，点「这是…」，
+                  输入名字（比如「豆豆」），点「保存名字」。如果出现相似照片，只确认拍到豆豆的那几张。
+                  以后在 PhotoAgent 里搜「豆豆」，结果只包含你确认过的照片。其他相似照片会单独列出，等你确认。
+                  名字保存在这台设备上。你也可以用同样的方法给自己的车或手办起名。
+                </Question>,
                 <Question key="model" q="如何下载图像模型？">
                   在“设置”中保持“画面理解”开启。如果模型还没有下载，下方会出现“下载模型”按钮，点按即可（约
                   172 MB，来自 Apple
@@ -188,6 +194,15 @@ export default function PhotoAgentSupportPage() {
               <TextLink href={pageUrl("en", "/demo")}>
                 Compare both searches with eight sample photos
               </TextLink>
+            </Question>,
+            <Question key="names" q="I have two cats. How do I find photos of just one by name?">
+              In PhotoAgent’s Library, touch and hold a photo of just that cat.
+              Choose “This is…”, enter a name like Mochi and tap Save Name.
+              If similar photos appear, confirm only the ones that show Mochi.
+              When you search for Mochi in PhotoAgent, only confirmed photos
+              appear in the results. Other possible matches stay separate for
+              you to review. Names stay on this device. You can also name
+              things like your car or a figurine.
             </Question>,
             <Question key="model" q="How do I download the image model?">
               In Settings, keep Image understanding on. If the model is not
