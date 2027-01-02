@@ -1,3 +1,4 @@
+import { limitedAlbums } from '@/components/photoagent/questions';
 import { photoAgentApplication } from '@/components/photoagent/application';
 import type { Metadata } from 'next';
 import { en } from '@/components/photoagent/dictionaries/en';
@@ -70,6 +71,11 @@ export default function PhotoAgentRoot() {
           Compare both searches and download the sample photos
         </a>
       </p>
+      <section>
+        <h2 className="text-xl font-semibold">{limitedAlbums.en.q}</h2>
+        <p>{limitedAlbums.en.a}</p>
+        <a className="underline" href={limitedAlbums.en.link.href}>{limitedAlbums.en.link.label}</a>
+      </section>
       <p>{en.pro.description}</p>
       {APP_STORE_LIVE && (
         <a className="inline-block rounded-lg bg-orange-800 px-5 py-3 text-white" href={APP_STORE_URL}>

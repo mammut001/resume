@@ -36,15 +36,17 @@ export function List({ items }: { items: React.ReactNode[] }) {
 }
 
 export function Question({
+  id,
   q,
   children,
 }: {
+  id?: string;
   q: string;
   children: React.ReactNode;
 }) {
   return (
     <>
-      <strong className="font-medium text-foreground">{q}</strong> {children}
+      <strong id={id} className="scroll-mt-6 font-medium text-foreground">{q}</strong> {children}
     </>
   );
 }

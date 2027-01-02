@@ -79,7 +79,7 @@ export default function PhotoAgentSupportPage() {
                   可以。授权时只选想搜索的照片即可。要调整范围，在首页的受限访问提示中点“选择照片”。
                   如果想搜索整个图库，再授予完整访问权限。
                 </Question>,
-                <Question key="albums" q="只授权几张照片，能把搜索结果存到苹果「照片」的相册里吗？">
+                <Question key="albums" id="limited-albums-zh" q="只授权几张照片，能把搜索结果存到苹果「照片」的相册里吗？">
                   可以。选中搜索结果，加入一个新相册，再打开系统「照片」查看。
                   在受限访问下，PhotoAgent 可以更新自己创建的相册，但可能看不到你在其他应用里创建的同名相册。
                   第一次试用时，建议起个新名字，例如“东京旅行精选”，以免建出两个同名相册。{" "}
@@ -164,7 +164,7 @@ export default function PhotoAgentSupportPage() {
               To change the selection, tap Choose Photos in the limited access
               banner on the Home screen. Grant full access to search your entire library.
             </Question>,
-            <Question key="albums" q="Can I create an Apple Photos album with limited photo access?">
+            <Question key="albums" id="limited-albums" q="Can I create an Apple Photos album with limited photo access?">
               Yes. Select your search results in PhotoAgent, add them to a new
               album, then open Apple Photos to see it. With limited access,
               PhotoAgent can update albums it created. It may not see an album

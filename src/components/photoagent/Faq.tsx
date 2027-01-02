@@ -14,10 +14,15 @@ export default function Faq({
     <section id="faq" className={`pa-section scroll-mt-16 ${className}`}>
       <h2 className="pa-h2 mb-6">{title}</h2>
       <div className="pa-rows">
-        {items.map(({ q, a }) => (
+        {items.map(({ q, a, link }) => (
           <div key={q} className="border-t border-(--pa-card-border) py-5">
             <h3 className="pa-row-head">{q}</h3>
             <p className="pa-row-body mt-1">{a}</p>
+            {link && (
+              <a className="mt-2 inline-block underline underline-offset-4" href={link.href}>
+                {link.label}
+              </a>
+            )}
           </div>
         ))}
       </div>

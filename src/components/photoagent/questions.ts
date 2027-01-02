@@ -1,7 +1,20 @@
 import { priceFor, type LocalPrice } from './prices';
 import { APP_STORE_NAMES, APP_STORE_DEVELOPER, LOCALES, type Locale } from './site';
 
-export type FaqItem = { q: string; a: string };
+export type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
+
+export const limitedAlbums = {
+  en: {
+    q: 'Can I create an Apple Photos album with access to selected photos only?',
+    a: 'Yes. With limited access, PhotoAgent can create a new album in Apple Photos from the photos you select. It can update its own albums but may not see albums created in other apps.',
+    link: { href: '/photoagent/support#limited-albums', label: 'How to save your results without creating a duplicate album' },
+  },
+  zh: {
+    q: '只授权几张照片，能在苹果「照片」里新建相册吗？',
+    a: '可以。只开放部分照片时，PhotoAgent 可以把你选中的照片存入系统「照片」的新相册，也可以更新自己创建的相册。其他应用创建的相册可能不会显示。',
+    link: { href: '/photoagent/support#limited-albums-zh', label: '查看操作步骤，避免创建同名相册' },
+  },
+} satisfies Record<'en' | 'zh', FaqItem>;
 
 /** US prices, written the way each language writes them. */
 const prices = Object.fromEntries(LOCALES.map((lang) => [lang, priceFor(lang)])) as Record<Locale, LocalPrice>;
@@ -15,6 +28,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: 'How much is PhotoAgent Pro?', a: `In the US, Pro is ${prices.en.yearly} a year with a 7-day free trial for new subscribers, or ${prices.en.lifetime} once. There is no weekly subscription. Prices differ by country.` },
       { q: 'Does PhotoAgent upload my photos?', a: 'No. PhotoAgent analyzes photos on your iPhone or iPad without an account. If iCloud Photos is on, Apple still syncs your library. To show street and landmark names, the location of a photo can be sent to Apple Maps. You can turn that off in Settings.' },
       { q: 'How is PhotoAgent different from Apple Photos?', a: 'PhotoAgent lets you describe a batch in one sentence, review it, then delete it or save it as an album. Apple Photos already searches and merges duplicates, so start there if that covers what you need.' },
+      limitedAlbums.en,
       { q: 'Which devices does PhotoAgent work on?', a: 'PhotoAgent needs an iPhone with iOS 26 or an iPad with iPadOS 26, or later. There is no Android or Windows version.' },
       { q: 'Why are some photos missing from the results?', a: 'The first analysis is probably still running. It continues while the app is open, and in the background while the device charges. Also check which photos you allowed PhotoAgent to read.' },
       { q: 'Can PhotoAgent delete photos by itself?', a: 'No. You choose the photos, confirm in PhotoAgent, then confirm again in the iOS prompt. Deleted photos stay in Recently Deleted for 30 days.' },
@@ -29,6 +43,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: 'PhotoAgent Pro 多少钱？', a: `美区价格是每年 ${prices.en.yearly}，新订阅可免费试用 7 天；也可以一次买断，${prices.en.lifetime}。没有周订阅，各地区价格不同。` },
       { q: 'PhotoAgent 会上传我的照片吗？', a: '不会。PhotoAgent 在 iPhone 或 iPad 上分析照片，无需注册。如果你开启了「iCloud 照片」，苹果仍会同步你的图库。为了显示街道和地标名称，照片的位置可能会发给 Apple 地图，可以在设置里关闭。' },
       { q: 'PhotoAgent 和苹果自带的“照片”有什么不同？', a: 'PhotoAgent 可以用一句话筛出一批照片，核对后再删除或存成相册。苹果“照片”本身就能搜索和合并重复项，如果够用，先用它就好。' },
+      limitedAlbums.zh,
       { q: 'PhotoAgent 支持哪些设备？', a: '需要 iOS 26 或更高版本的 iPhone，或 iPadOS 26 或更高版本的 iPad。没有安卓版和 Windows 版。' },
       { q: '为什么有些照片搜不到？', a: '多半是首次分析还没做完。打开 App 时会继续分析，设备充电时也会在后台进行。另外请检查你允许 PhotoAgent 读取哪些照片。' },
       { q: 'PhotoAgent 会自己删照片吗？', a: '不会。照片由你来选，先在 PhotoAgent 里确认，再在 iOS 的提示里确认一次。删掉的照片会在“最近删除”里保留 30 天。' },

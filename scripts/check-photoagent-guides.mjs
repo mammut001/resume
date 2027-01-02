@@ -39,6 +39,11 @@ for (const doc of ["privacy", "support"]) {
     const anchor = lang === "zh" ? "#zh" : "";
     assert(section.includes('href="/photoagent/' + other + anchor + '"'), doc + " cross-link " + lang);
     if (doc === "support") {
+      const fragment = lang === "zh" ? "limited-albums-zh" : "limited-albums";
+      assert.equal(section.split('id="' + fragment + '"').length, 2, "one album target " + lang);
+      const href = 'href="/photoagent/support#' + fragment + '"';
+      assert(visibleHtml(await read("/photoagent/" + lang)).includes(href), "album link " + lang);
+      if (lang === "en") assert(visibleHtml(root).includes(href), "root album link");
       assert(section.includes(lang === "zh" ? "保存名字" : "Save Name"), "naming action " + lang);
       assert(section.includes(lang === "zh" ? "自己创建的相册" : "albums it created"), "album scope " + lang);
       assert(section.includes("/videos/play/wwdc2021/10046/"), "Apple album guidance " + lang);
