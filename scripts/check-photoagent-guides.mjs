@@ -105,6 +105,18 @@ for (const lang of ["", "en", "zh", "es", "pt", "ja", "ko", "fr"]) {
   assert.equal(app.downloadUrl, "https://apps.apple.com/app/id6838622854");
   assert.deepEqual(app.operatingSystem, ["iOS 26+", "iPadOS 26+"]);
   assert.equal(app.url, site + "/photoagent/" + (lang || "en"));
+  if (lang) {
+    const history = visibleHtml(await read("/photoagent/" + lang + "/changelog"));
+    const entries = [...history.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(m => m[1]);
+    const firstDated = entries.find(entry => entry.includes("<time"));
+    assert(firstDated?.includes(">" + app.softwareVersion + "</h2>"), "latest published version " + lang);
+    const preview = entries.find(entry => entry.includes(">1.3.0</h2>"));
+    assert(preview?.includes("100") && preview.replaceAll("100", "").includes("10"), "1.3.0 allowance " + lang);
+    if (!preview.includes("<time")) {
+      assert.notEqual(app.softwareVersion, "1.3.0");
+      assert.match(preview, /<span[^>]*>[^<]+<\/span>/);
+    }
+  }
   assert.match(app.softwareVersion, /^\d+\.\d+/);
   const screenshotLang = lang === "zh" ? "zh" : "en";
   assert.equal(app.screenshot, site + "/photoagent/screenshots/" + screenshotLang + "/home.webp");
