@@ -60,6 +60,13 @@ for (const [language, expected] of [
   assert.equal(target, "/photoagent/" + expected + "?pa_test=1#guides");
 }
 const sitemap = await read("/sitemap.xml");
+for (const doc of ["licenses", "support"]) {
+  const path = "/photoagent/" + doc;
+  const date = visibleHtml(await read(path)).match(/<time dateTime="(\d{4}-\d{2}-\d{2})"/i)?.[1];
+  assert(date, path + " visible date");
+  const entry = sitemap.split("<url>").find((xml) => xml.includes("<loc>" + site + path + "</loc>"));
+  assert(entry?.includes("<lastmod>" + date), path + " sitemap must match visible date");
+}
 const appId = site + "/photoagent#app";
 for (const lang of ["", "en", "zh", "es", "pt", "ja", "ko", "fr"]) {
   const html = lang ? await read("/photoagent/" + lang) : root;

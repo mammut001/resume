@@ -254,7 +254,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/photoagent/licenses`,
-      lastModified: new Date("2026-12-14"),
+      lastModified: new Date("2026-12-31"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
