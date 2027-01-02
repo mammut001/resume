@@ -377,6 +377,8 @@ for (const lang of Object.keys(tags)) {
   assert.deepEqual(app.offers.map((o) => o.price), [0, prices.US[1], prices.US[2]]);
   checkFaq(home, homeFaq);
   assert(homeFaq.mainEntity.some(({ acceptedAnswer: { text } }) =>
+    text.includes("iCloud") && text.includes("PhotoAgent")), "iCloud sync clarification " + lang);
+  assert(homeFaq.mainEntity.some(({ acceptedAnswer: { text } }) =>
     text.includes(app.alternateName) && text.includes(app.author.name)), "store identity " + lang);
 }
 for (const lang of Object.keys(tags)) {
