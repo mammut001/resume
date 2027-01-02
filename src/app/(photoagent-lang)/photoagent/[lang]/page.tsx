@@ -139,7 +139,7 @@ export default async function PhotoAgentPage({ params }: { params: Params }) {
           <DownloadCTA dict={dict.download} appStore={dict.appStore} />
         </div>
         {(lang === 'en' || lang === 'zh') && (
-          <div className="px-6 pb-12"><Discovery page="home" zh={lang === 'zh'} /></div>
+          <div className="px-6 pb-12"><Discovery zh={lang === 'zh'} /></div>
         )}
       </main>
       <Footer dict={dict.footer} nav={dict.navbar} lang={lang} />

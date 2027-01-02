@@ -5,7 +5,8 @@ import Breadcrumbs from '@/components/photoagent/Breadcrumbs';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import AppStoreButton from '@/components/photoagent/AppStoreButton';
-import Discovery, { ShareGuide } from '@/components/photoagent/Discovery';
+import Discovery from './Discovery';
+import { ShareGuide } from './ShareGuide';
 import ScreenshotExperiment from './ScreenshotExperiment';
 import GuideLinks from '@/components/photoagent/GuideLinks';
 import ThemeToggle from '@/components/photoagent/ThemeToggle';
@@ -155,7 +156,7 @@ export async function Guide({ params, lang }: GuideProps & { lang: GuideLanguage
           </figure>
         </article>
         <div className="px-6">
-          <Discovery page={g.slug} zh={zh} />
+          <Discovery zh={zh} />
         </div>
         <GuideLinks lang={lang} current={g.slug} />
       </main>

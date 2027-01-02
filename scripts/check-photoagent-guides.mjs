@@ -10,6 +10,19 @@ async function read(path, expected = 200) {
   assert.equal(response.status, expected, path);
   return response.text();
 }
+const { contact } = JSON.parse(await readFile("src/data/resume-content.json", "utf8"));
+function checkFeedback(html, lang) {
+  const section = visibleHtml(html).match(/<details[^>]*>\s*<summary[^>]*>(?:How did you find PhotoAgent|你是怎么发现 PhotoAgent)[\s\S]*?<\/details>/)?.[0];
+  assert(section?.includes(lang === "zh" ? "发件地址" : "email address"), "email disclosure " + lang);
+  const links = [...section.matchAll(/href="(mailto:[^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.equal(links.length, 4);
+  for (const [, href, label] of links) {
+    const url = new URL(href.replaceAll("&amp;", "&"));
+    assert.equal(url.pathname, contact.email);
+    assert.deepEqual([...url.searchParams.keys()], ["subject", "body"]);
+    assert.equal(url.searchParams.get("body"), label);
+  }
+}
 const root = await read("/photoagent");
 assert(
   !root.includes("noindex") &&
@@ -107,6 +120,7 @@ for (const lang of ["en", "zh"]) {
       ),
     ].map((m) => m[1]),
   );
+  checkFeedback(homepage, lang);
   assert.equal(links.size, 8);
   assert(links.has("/photoagent/" + lang + "/guides/iphone-photo-organizer"));
   for (const path of links) {
@@ -122,6 +136,7 @@ for (const lang of ["en", "zh"]) {
           : "你是怎么发现 PhotoAgent 的？",
       ),
     );
+    checkFeedback(html, lang);
     assert(html.includes(lang === "en" ? "Copy guide link" : "复制指南链接"));
     if (path.endsWith("/siri-photo-shortcuts")) {
       const content = visibleHtml(html);

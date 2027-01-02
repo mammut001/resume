@@ -1,5 +1,3 @@
-'use client';
-import { recordDiscovery } from './Discovery';
 import type { Dictionary } from './dictionaries/en';
 import { APP_STORE_LIVE, APP_STORE_URL } from './site';
 import AppleLogo from './AppleLogo';
@@ -28,9 +26,6 @@ export default function AppStoreButton({
   return (
     <a
       href={APP_STORE_URL}
-      onClick={() => {
-        recordDiscovery('pa_store_click', placement);
-      }}
       className="pa-btn-primary"
       data-app-store="link"
       data-placement={placement}
