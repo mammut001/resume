@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   function productDate(lang: (typeof LOCALES)[number], subpath: string) {
     const dates = [publishedRelease];
-    if (!subpath) dates.push(...toolList.map((tool) => tool.date));
+    if (!subpath) dates.push("2027-01-02", ...toolList.map((tool) => tool.date));
     if (lang === "pt" || !subpath)
       dates.push(comparisonDate);
     if (!subpath && hasDemo(lang)) dates.push("2026-12-27");

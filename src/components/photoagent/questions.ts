@@ -1,5 +1,5 @@
 import { priceFor, type LocalPrice } from './prices';
-import { APP_STORE_NAME, LOCALES, type Locale } from './site';
+import { APP_STORE_NAMES, APP_STORE_DEVELOPER, LOCALES, type Locale } from './site';
 
 export type FaqItem = { q: string; a: string };
 
@@ -19,7 +19,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: 'Why are some photos missing from the results?', a: 'The first analysis is probably still running. It continues while the app is open, and in the background while the device charges. Also check which photos you allowed PhotoAgent to read.' },
       { q: 'Can PhotoAgent delete photos by itself?', a: 'No. You choose the photos, confirm in PhotoAgent, then confirm again in the iOS prompt. Deleted photos stay in Recently Deleted for 30 days.' },
       { q: 'What happens to Vault photos if I delete the app?', a: 'They are deleted with the app, because Vault photos are encrypted and kept only on that device. Only an encrypted device backup would still hold them, so move them back to Photos first.' },
-      { q: 'What is PhotoAgent called on the App Store?', a: `It is listed as “${APP_STORE_NAME}”.` },
+      { q: 'What is PhotoAgent called on the App Store?', a: `Look for “${APP_STORE_NAMES.en}” by ${APP_STORE_DEVELOPER}.` },
     ],
   },
   zh: {
@@ -33,7 +33,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: '为什么有些照片搜不到？', a: '多半是首次分析还没做完。打开 App 时会继续分析，设备充电时也会在后台进行。另外请检查你允许 PhotoAgent 读取哪些照片。' },
       { q: 'PhotoAgent 会自己删照片吗？', a: '不会。照片由你来选，先在 PhotoAgent 里确认，再在 iOS 的提示里确认一次。删掉的照片会在“最近删除”里保留 30 天。' },
       { q: '删掉 App 后，保险箱里的照片还在吗？', a: '会随 App 一起删除，因为保险箱的照片加密后只存在这台设备上。除了加密的设备备份，别处没有副本，所以请先把它们移回“照片”。' },
-      { q: '在 App Store 里叫什么名字？', a: `叫“${APP_STORE_NAME}”。` },
+      { q: '在 App Store 里叫什么名字？', a: `在中国大陆 App Store 搜索“${APP_STORE_NAMES.zh}”，认准开发者 ${APP_STORE_DEVELOPER}。` },
     ],
   },
   ja: {
@@ -47,7 +47,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: '見つからない写真があるのはなぜですか？', a: '最初の分析がまだ終わっていない可能性があります。分析は、アプリを開いている間と、充電中にバックグラウンドで進みます。PhotoAgent に許可した写真の範囲も確認してください。' },
       { q: '写真が勝手に削除されることはありますか？', a: 'ありません。写真を選ぶのはご自分で、PhotoAgent で確認したあと、iOS の画面でもう一度確認します。削除した写真は「最近削除した項目」に 30 日間残ります。' },
       { q: 'アプリを削除すると、保管庫の写真はどうなりますか？', a: 'アプリと一緒に削除されます。保管庫の写真は暗号化され、そのデバイスの中にしかないためです。暗号化されたデバイスのバックアップ以外にコピーはないので、先に「写真」へ戻してください。' },
-      { q: 'App Store での名前は何ですか？', a: `「${APP_STORE_NAME}」です。` },
+      { q: 'App Store での名前は何ですか？', a: `日本の App Store では「${APP_STORE_NAMES.ja}」です。デベロッパは ${APP_STORE_DEVELOPER} です。` },
     ],
   },
   ko: {
@@ -61,7 +61,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: '왜 어떤 사진은 결과에 나오지 않나요?', a: '첫 분석이 아직 끝나지 않았을 가능성이 큽니다. 분석은 앱이 열려 있는 동안, 그리고 충전 중에는 백그라운드에서 이어집니다. PhotoAgent가 읽을 수 있게 허용한 사진도 확인해 보세요.' },
       { q: 'PhotoAgent가 사진을 알아서 삭제하나요?', a: '아니요. 사진은 직접 고르고, PhotoAgent에서 확인한 다음 iOS 창에서 한 번 더 확인합니다. 삭제한 사진은 ‘최근 삭제된 항목’에 30일 동안 남습니다.' },
       { q: '앱을 삭제하면 금고 사진은 어떻게 되나요?', a: '앱과 함께 삭제됩니다. 금고 사진은 암호화되어 그 기기에만 있기 때문입니다. 암호화된 기기 백업 말고는 사본이 없으니 먼저 사진 앱으로 되돌리세요.' },
-      { q: 'App Store에서는 이름이 무엇인가요?', a: `“${APP_STORE_NAME}”입니다.` },
+      { q: 'App Store에서는 이름이 무엇인가요?', a: `한국 App Store에서 ‘${APP_STORE_NAMES.ko}’을 검색하세요. 개발자는 ${APP_STORE_DEVELOPER}입니다.` },
     ],
   },
   es: {
@@ -75,7 +75,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: '¿Por qué faltan algunas fotos en los resultados?', a: 'Lo más probable es que el primer análisis no haya terminado. Continúa mientras la app está abierta y, en segundo plano, mientras el dispositivo se carga. Comprueba también a qué fotos diste acceso.' },
       { q: '¿PhotoAgent puede borrar fotos por su cuenta?', a: 'No. Tú eliges las fotos, confirmas en PhotoAgent y vuelves a confirmar en el aviso de iOS. Las fotos borradas quedan 30 días en Eliminado recientemente.' },
       { q: '¿Qué pasa con las fotos de la Caja fuerte si borro la app?', a: 'Se borran con la app, porque están cifradas y solo se guardan en ese dispositivo. Solo quedarían en una copia de seguridad cifrada del dispositivo, así que antes devuélvelas a Fotos.' },
-      { q: '¿Cómo se llama en el App Store?', a: `Aparece como “${APP_STORE_NAME}”.` },
+      { q: '¿Cómo se llama en el App Store?', a: `Busca “${APP_STORE_NAMES.es}” de ${APP_STORE_DEVELOPER}.` },
     ],
   },
   pt: {
@@ -89,7 +89,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: 'Por que algumas fotos não aparecem nos resultados?', a: 'Provavelmente a primeira análise ainda não terminou. Ela continua enquanto o app está aberto e, em segundo plano, enquanto o aparelho carrega. Confira também a quais fotos você deu acesso.' },
       { q: 'O PhotoAgent apaga fotos sozinho?', a: 'Não. Você escolhe as fotos, confirma no PhotoAgent e confirma de novo no aviso do iOS. As fotos apagadas ficam 30 dias em Apagados.' },
       { q: 'O que acontece com as fotos do Cofre se eu apagar o app?', a: 'Elas são apagadas junto, porque ficam criptografadas e só nesse aparelho. Só restariam em um backup criptografado do aparelho, então devolva as fotos ao Fotos antes.' },
-      { q: 'Qual é o nome na App Store?', a: `Aparece como “${APP_STORE_NAME}”.` },
+      { q: 'Qual é o nome na App Store?', a: `Na App Store do Brasil, procure “${APP_STORE_NAMES.pt}”, de ${APP_STORE_DEVELOPER}.` },
     ],
   },
   fr: {
@@ -103,7 +103,7 @@ export const homeFaq: Record<Locale, { title: string; items: readonly FaqItem[] 
       { q: 'Pourquoi certaines photos manquent-elles dans les résultats ?', a: 'La première analyse n’est sans doute pas terminée. Elle continue tant que l’app est ouverte et, en arrière-plan, pendant la recharge. Vérifiez aussi les photos auxquelles vous avez donné accès.' },
       { q: 'PhotoAgent peut-il supprimer des photos tout seul ?', a: 'Non. Vous choisissez les photos, confirmez dans PhotoAgent, puis confirmez encore dans le message d’iOS. Les photos supprimées restent 30 jours dans Suppressions récentes.' },
       { q: 'Que deviennent les photos du Coffre si je supprime l’app ?', a: 'Elles sont supprimées avec l’app, car elles sont chiffrées et conservées uniquement sur cet appareil. Seule une sauvegarde chiffrée de l’appareil les contiendrait encore : remettez-les d’abord dans Photos.' },
-      { q: 'Comment s’appelle-t-il sur l’App Store ?', a: `Il y figure sous le nom « ${APP_STORE_NAME} ».` },
+      { q: 'Comment s’appelle-t-il sur l’App Store ?', a: `Recherchez « ${APP_STORE_NAMES.fr} » de ${APP_STORE_DEVELOPER} sur l’App Store.` },
     ],
   },
 };
