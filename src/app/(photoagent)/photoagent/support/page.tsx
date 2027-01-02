@@ -10,10 +10,10 @@ import {
 } from "@/components/app-docs";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const UPDATED = "2027-01-01";
+const UPDATED = "2027-01-02";
 
 const DESCRIPTION =
-  "PhotoAgent support for iPhone and iPad. Find photos by month and location, check photo access, recover deleted photos or restore a purchase. 含中文说明。";
+  "PhotoAgent support for iPhone and iPad. Find photos by month and location, create albums with limited access, recover deleted photos or restore a purchase. 含中文说明。";
 
 export const metadata: Metadata = {
   title: "PhotoAgent Support",
@@ -78,6 +78,14 @@ export default function PhotoAgentSupportPage() {
                 <Question key="access" q="可以只让 PhotoAgent 搜索我选的照片吗？">
                   可以。授权时只选想搜索的照片即可。要调整范围，在首页的受限访问提示中点“选择照片”。
                   如果想搜索整个图库，再授予完整访问权限。
+                </Question>,
+                <Question key="albums" q="只授权几张照片，能把搜索结果存到苹果「照片」的相册里吗？">
+                  可以。选中搜索结果，加入一个新相册，再打开系统「照片」查看。
+                  在受限访问下，PhotoAgent 可以更新自己创建的相册，但可能看不到你在其他应用里创建的同名相册。
+                  第一次试用时，建议起个新名字，例如“东京旅行精选”，以免建出两个同名相册。{" "}
+                  <TextLink href="https://developer.apple.com/cn/videos/play/wwdc2021/10046/">
+                    Apple 对受限访问和相册的说明
+                  </TextLink>
                 </Question>,
                 <Question key="free" q="免费版每天只能搜索 5 张照片吗？">
                   搜索、查看和查重不限次数。加入相册、收藏、取消收藏、隐藏和删除共用每天 5 张的额度，
@@ -149,6 +157,16 @@ export default function PhotoAgentSupportPage() {
               Yes. Grant limited access and select the photos you want to search.
               To change the selection, tap Choose Photos in the limited access
               banner on the Home screen. Grant full access to search your entire library.
+            </Question>,
+            <Question key="albums" q="Can I create an Apple Photos album with limited photo access?">
+              Yes. Select your search results in PhotoAgent, add them to a new
+              album, then open Apple Photos to see it. With limited access,
+              PhotoAgent can update albums it created. It may not see an album
+              you created in another app, even if the name matches. Try a
+              unique name like “Tokyo trip picks” to avoid a duplicate album.{" "}
+              <TextLink href="https://developer.apple.com/videos/play/wwdc2021/10046/?time=626">
+                How Apple handles albums with limited access
+              </TextLink>
             </Question>,
             <Question key="free" q="Does the free version limit searches to five photos a day?">
               You can search, view photos and check for duplicates as often as you like.

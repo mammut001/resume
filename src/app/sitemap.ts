@@ -248,7 +248,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/photoagent/support`,
-      lastModified: new Date("2027-01-01"),
+      lastModified: new Date("2027-01-02"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
